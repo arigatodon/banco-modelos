@@ -18,7 +18,7 @@
     {
       "tarea": "Redactar noticias (Diario)",
       "usar": "Gemma4 E2B · 4,6 GB",
-      "por_que": "Leí a mano las 18 noticias del portátil y las 4 del Rock. Gemma4 E2B fue fiel en las dos pasadas, con la cita exacta y sin agregar nada; tarda 26 s en el portátil y 21 s en el Rock. LFM3 1.7B, el que usa hoy el Diario, saca 100 % en el puntaje automático, pero invierte la cita de Ana Pérez, inventa un «Programa Nacional de Agua Potable Sustentable» y dice que llevan «semanas» sin agua.",
+      "por_que": "Leí a mano las 18 noticias del portátil y las 4 del Rock. Gemma4 E2B fue la más fiel en las dos pasadas: todos los datos y la cita exacta, sin inventar nada (en el portátil sí calificó de «estrecha» una votación 5 a 1); tarda 26 s en el portátil y 21 s en el Rock. LFM3 1.7B, el que usa hoy el Diario, saca 100 % en el puntaje automático, pero invierte la cita de Ana Pérez, inventa un «Programa Nacional de Agua Potable Sustentable» y dice que llevan «semanas» sin agua.",
       "alternativa": "lfm3-omni (6 s aquí, 17 s en el Rock): fiel en el portátil (solo puso «el concejal Ana Pérez»), pero en el Rock agregó opinión. Gemma4 E4B redacta mejor y explica bien que el APR es Agua Potable Rural, pero tarda 47 s.",
       "evitar": "LFM3 1.7B, Qwen3.5 2B (le inventa una declaración al alcalde), Nemotron y qwen3-vl (agregan hechos), gemma3 1B (cambia la cita). Siempre con el filtro de hechos del Diario."
     },
