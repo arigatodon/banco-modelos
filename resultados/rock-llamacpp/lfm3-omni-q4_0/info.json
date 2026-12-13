@@ -1,0 +1,24 @@
+{
+ "tag": "lfm3-omni-q4_0",
+ "capacidades": [
+  "completion",
+  "tools",
+  "vision"
+ ],
+ "detalles": {},
+ "catalogo": {
+  "tag": "lfm3-omni-q4_0",
+  "nombre": "LFM3-Omni 2B Q4_0 (llama.cpp)",
+  "autor": "Liquid AI",
+  "grupo": "vision",
+  "gb": 1.05,
+  "gguf": "LFM3-Omni-2B-Q4_0.gguf",
+  "mmproj": "mmproj-LFM3-Omni-2B-Q8_0.gguf",
+  "openai": "http://127.0.0.1:8096",
+  "capacidades": [
+   "completion",
+   "tools",
+   "vision"
+  ]
+ }
+}

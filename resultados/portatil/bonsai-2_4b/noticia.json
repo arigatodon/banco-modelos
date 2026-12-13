@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "166 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena aprueba compra de camión aljibe para abastecer a familias sin agua**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición de un vehículo destinado a la distribución de agua potable en zonas críticas. La decisión, take con una votación de 5 votos a favor y 1 abstención, marca un avance financiero vital para los barrios de Lo Zárate y El Turco.\n\nEl proyecto se ha financiado con fondos del Gobierno Regional y costará 85 millones de pesos. Se estima que el nuevo camión permitirá la entrega de agua a las 120 familias que actualmente no tienen acceso a un suministro seguro y sostenible. No obstante, la concejala Ana Pérez matizó la importancia del paso, aclarando que este es solo una medida transitoria y que la solución definitiva debe ser la implementación del Proyecto de Agua Rural (APR).\n\nLa entrega formal del vehículo se llevará a cabo en marzo de 2027, permitiendo que las operaciones comiencen después de los ajustes burocráticos necesarios.",
+ "error": null,
+ "modelo": "bonsai-2:4b",
+ "prueba": "noticia",
+ "segundos": 41.3,
+ "fecha": "2026-12-12T17:41:43",
+ "carga_sistema": 4.3,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 41.27538704872131,
+  "carga_s": 0.000863369,
+  "tokens_entrada": 219,
+  "s_entrada": 15.799821,
+  "tokens_salida": 227,
+  "s_salida": 25.417708
+ },
+ "ram_mb": 1710
+}

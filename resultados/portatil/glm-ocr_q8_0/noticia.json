@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": false,
+   "nota": "72 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "- El Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la compra de un camión aljibe.\n- Costo: 85 millones de pesos, con fondos del Gobierno Regional.\n- Abastecerá a 120 familias de Lo Zárate y El Turco que no tienen agua potable.\n- Votación: 5 votos a favor y 1 abstención.\n- El camión llegará en marzo de 2027.\n- La concejala Ana Pérez dijo: «Es un paso, pero la solución definitiva es el APR».",
+ "error": null,
+ "modelo": "glm-ocr:q8_0",
+ "prueba": "noticia",
+ "segundos": 7.1,
+ "fecha": "2026-12-12T18:15:06",
+ "carga_sistema": 6.58,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 7.148493051528931,
+  "carga_s": 0.00133258,
+  "tokens_entrada": 234,
+  "s_entrada": 1.991,
+  "tokens_salida": 137,
+  "s_salida": 5.071845
+ },
+ "ram_mb": 1538
+}

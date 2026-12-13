@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**Agua en el Campo: Un Desafío Crónico en Cartagena y la Esperanza de una Solución Intermedia**\n\nLa problemática del agua potable en las zonas rurales de la ciudad de Cartagena no es un fenómeno aislado, sino la consecuencia de décadas de infraestructura deficiente, abandono urbano y la difícil transición de una ciudad portuaria histórica hacia un modelo de desarrollo urbano moderno. En la perifer",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5-4b-q4_0",
+ "prueba": "velocidad",
+ "segundos": 57.1,
+ "fecha": "2026-12-13T01:32:59",
+ "carga_sistema": 4.13,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 57.13210153579712,
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "s_entrada": 34.13512,
+  "tokens_salida": 128,
+  "s_salida": 22.992428
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "entrada_tps": 24.7,
+  "tokens_salida": 128,
+  "salida_tps": 5.57
+ }
+}

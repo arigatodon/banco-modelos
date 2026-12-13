@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trap Eggs</title>
+    <style>
+        body {
+            margin: 0;
+            overflow: hidden;
+            background: #00897b;
+            font-family: Arial, sans-serif;
+        }
+        canvas {
+            background: #004d40;
+            margin: 20px;
+        }
+        #score, #lives {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            color: white;
+            font-size: 18px;
+        }
+        #end-game {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 24px;
+            text-align: center;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <canvas id="gameCanvas" width="400" height="300"></canvas>
+    <div id="score">Score: 0</div>
+    <div id="lives">Lives: 3</div>
+    <div id="end-game">Fin del juego</div>
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDiv = document.getElementById('score');
+        const livesDiv = document.getElementById('lives');
+        const endGameDiv = document.getElementById('end-game');
+        let score = 0;
+        let lives = 3;
+        const eggSpeed = 5;
+        const pointsPerEgg = 10;
+        let eggInterval = eggSpeed;
+        let gameOver = false;
+
+        class Egg {
+            constructor(x, y) {
+                this.x = x;
+                this.y = y;
+                this.speed = eggSpeed;
+                this.radius = 15;
+            }
+
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fillStyle = 'yellow';
+                ctx.fill();
+                ctx.closePath();
+            }
+
+            update() {
+                this.y += this.speed;
+                if (this.y > canvas.height) {
+                    lives--;
+                    alert(`You lost! You have ${lives} lives left.`);
+                    if (lives === 0) {
+                        gameOver = true;
+                        endGameDiv.style.display = 'block';
+                    }
+                }
+            }
+        }
+
+        function drawEggs() {
+            const eggs = [];
+            for (let i = 0; i < 3; i++) {
+                const x = Math.random() * (canvas.width - Egg.radius);
+                const y = Math.random() * (canvas.height - Egg.radius);
+                eggs.push(new Egg(x, y));
+            }
+            return eggs;
+        }
+
+        function draw() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const eggs = drawEggs();
+            for (let egg of eggs) {
+                egg.draw();
+                egg.update();
+            }
+        }
+
+        function moveBasket(e) {
+            const basket = document.getElementById('basket');
+            if (e.type === 'touchmove') {
+                const touch = e.changedTouches[0];
+                basket.style.transform = `translate(${touch.pageX - canvas.offsetLeft - 50}px, ${touch.pageY - canvas.offsetTop - 30}px)`;
+            } else if (e.type === 'mousemove') {
+                basket.style.transform = `translate(${e.clientX - canvas.offsetLeft - 50}px, ${e.clientY - canvas.offsetTop - 30}px)`;
+            }
+        }
+
+        canvas.addEventListener('touchstart', (e) => moveBasket(e));
+        canvas.addEventListener('touchmove', (e) => moveBasket(e));
+        canvas.addEventListener('mousemove', (e) => moveBasket(e));
+
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowLeft') {
+                const basket = document.getElementById('basket');
+                basket.style.transform = `translate(${basket.offsetLeft - 5}px, ${basket.offsetTop}px)`;
+            } else if (e.key === 'ArrowRight') {
+                const basket = document.getElementById('basket');
+                basket.style.transform = `translate(${basket.offsetLeft + 5}px, ${basket.offsetTop}px)`;
+            }
+        });
+
+        document.getElementById('basket').style.position = 'absolute';
+        document.getElementById('basket').style.width = '50px';
+        document.getElementById('basket').style.height = '30px';
+        document.getElementById('basket').style.background = 'rgba(0, 169, 131, 0.5)';
+        document.getElementById('basket').style.borderRadius = '50%';
+        document.getElementById('basket').style.transform = `translate(${canvas.width / 2 - 25}, ${canvas.height / 2 - 15})`;
+
+        function animate() {
+            draw();
+            if (!gameOver) {
+                requestAnimationFrame(animate);
+            }
+        }
+
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth * 0.9;
+            canvas.height = window.innerHeight * 0.9;
+        });
+        window.addEventListener('resize', () => {
+            eggSpeed = Math.min(eggSpeed + 1, 10);
+            eggInterval = eggSpeed;
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+{
+ "puntaje": 0.5833333333333334,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": true
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": false,
+   "nota": "Failed to execute 'write' on 'Document': Unexpected token ')'"
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <title>Atrapa los huevos</title>\n    <style>\n        body {\n            font-family: sans-serif;\n            display: flex;\n            justify-content: center;\n            align-items: center;\n            height: 100vh;\n",
+ "error": null,
+ "modelo": "lfm3-vl",
+ "prueba": "juego",
+ "segundos": 117.4,
+ "fecha": "2026-12-12T17:20:50",
+ "carga_sistema": 5.95,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 117.37693333625793,
+  "carga_s": 1.940802771,
+  "tokens_entrada": 213,
+  "s_entrada": 1.751394,
+  "tokens_salida": 1678,
+  "s_salida": 113.680834
+ },
+ "ram_mb": 1652,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": [
+  "Failed to execute 'write' on 'Document': Unexpected token ')'"
+ ]
+}

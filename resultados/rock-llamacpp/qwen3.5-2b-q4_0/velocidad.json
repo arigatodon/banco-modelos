@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "# El Agua de la Tierra: Una Escalada hacia la Solución Definitiva\n\nLa historia del agua en el campo colombiano no es solo un relato de desiertos y sequías, sino una crónica de la resiliencia humana frente a la deshidratación. Al analizar los datos ficticios del Concejo Municipal de Cartagena, donde el martes 9 de diciembre se aprobó la compra de un camión aljibe con 85 millones de pesos del Gobier",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5-2b-q4_0",
+ "prueba": "velocidad",
+ "segundos": 22.3,
+ "fecha": "2026-12-13T01:27:44",
+ "carga_sistema": 4.45,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 22.347938537597656,
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "s_entrada": 12.004353,
+  "tokens_salida": 128,
+  "s_salida": 10.33881
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "entrada_tps": 70.22,
+  "tokens_salida": 128,
+  "salida_tps": 12.38
+ }
+}

@@ -1,0 +1,36 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "Avísale a Karo que llego a las 8 de la noche.",
+   "ok": true,
+   "nota": "enviar_mensaje({\"destinatario\": \"Karo\", \"texto\": \"Llego a las 8 de la noche.\"})"
+  },
+  {
+   "caso": "¿Va a llover mañana en Cartagena?",
+   "ok": true,
+   "nota": "consultar_clima({\"lugar\": \"Cartagena\", \"dia\": \"mañana\"})"
+  },
+  {
+   "caso": "Anota que gasté 12.500 pesos en alimento para las gallinas.",
+   "ok": true,
+   "nota": "registrar_gasto({\"monto\": 12500, \"categoria\": \"comida\"})"
+  }
+ ],
+ "error": null,
+ "modelo": "lfm2.5-8b-a1b-q4_0",
+ "prueba": "herramientas",
+ "segundos": 49.6,
+ "fecha": "2026-12-13T01:41:41",
+ "carga_sistema": 4.99,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 49.55653524398804,
+  "carga_s": 0.0,
+  "tokens_entrada": 985,
+  "s_entrada": 18.590793,
+  "tokens_salida": 476,
+  "s_salida": 30.939569000000002
+ },
+ "ram_mb": null
+}

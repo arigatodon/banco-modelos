@@ -1,0 +1,29 @@
+{
+ "tag": "gemma4:e2b",
+ "capacidades": [
+  "audio",
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "gemma4-validation-20260929:e2b-imatrix-attention-q6-q8-draft2",
+  "format": "gguf",
+  "family": "gemma4",
+  "families": [
+   "gemma4"
+  ],
+  "parameter_size": "4.6B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "gemma4:e2b",
+  "nombre": "Gemma 4 E2B",
+  "autor": "Google",
+  "grupo": "audio",
+  "publicado": "2026-10-12",
+  "gb": 4.59
+ }
+}

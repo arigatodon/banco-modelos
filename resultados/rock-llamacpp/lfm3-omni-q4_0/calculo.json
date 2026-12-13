@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 8.68
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 6.86
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": false,
+   "nota": "dijo 197.64 (es 197640)",
+   "segundos": 12.57
+  }
+ ],
+ "salida": "Área total = 30 + 25 + 20 = 75 m²  \nLluvia = 12 mm = 0.012 m  \nVolumen de agua = 75 m² × 0.012 m = 0.9 m³  \nUtilizado = 80 % → 0.9 m³ × 0.8 = 0.72 m³  \nConvertir a litros: 0.72 m³ × 1000 L/m³ = 720 L  \n\nRESPUESTA: 720\n\n— — —\n\nEl consumo diario es 180 L + 14 × 0.25 L = 180 + 3.5 = 183.5 L.  \nEl estanque tiene 10 000 L, así que el número de días completos es 10 000 ÷ 183.5 ≈ 54.45.  \nPor lo tanto, el agua dura **54** días completos.\n\nRESPUESTA: 54\n\n— — —\n\nCosto total sin descuento: 40 × 5,490 = 219,60 pesos  \nDescuento (10 %): 219,60 × 0,10 = 21,96 pesos  \nPago final: 219,60 − 21,96 = 197,64 pesos  \nRESPUESTA: 197,64",
+ "error": null,
+ "modelo": "lfm3-omni-q4_0",
+ "prueba": "calculo",
+ "segundos": 28.1,
+ "fecha": "2026-12-13T01:22:38",
+ "carga_sistema": 3.16,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 28.113731861114502,
+  "carga_s": 0.0,
+  "tokens_entrada": 274,
+  "s_entrada": 3.389792,
+  "tokens_salida": 309,
+  "s_salida": 24.709738
+ },
+ "ram_mb": null
+}

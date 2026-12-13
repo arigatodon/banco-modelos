@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "## El Agua en el Campo: Un Pulso de Esperanza y Desafíos\n\nEl agua es, sin duda, el motor silencioso de la vida en el campo. Es la arteria que irriga la tierra, el sustento de la producción, el elemento esencial que teje la existencia de comunidades enteras y define el ritmo de la vida rural. Más allá de ser un recurso natural, el agua en el ámbito rural es un tema que entrelaza la economía, la sal",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma4-e2b-qat-q4_0",
+ "prueba": "velocidad",
+ "segundos": 19.5,
+ "fecha": "2026-12-13T01:30:01",
+ "carga_sistema": 4.2,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 19.547263383865356,
+  "carga_s": 0.0,
+  "tokens_entrada": 834,
+  "s_entrada": 6.066947,
+  "tokens_salida": 128,
+  "s_salida": 13.475275
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 834,
+  "entrada_tps": 137.47,
+  "tokens_salida": 128,
+  "salida_tps": 9.5
+ }
+}

@@ -1,0 +1,26 @@
+{
+ "tag": "d1-omni:600m",
+ "capacidades": [
+  "decision",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "d1-omni-600M-Q8_0.gguf",
+  "format": "gguf",
+  "family": "lfm2",
+  "families": [
+   "lfm2"
+  ],
+  "parameter_size": "380.73M",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "d1-omni:600m",
+  "nombre": "d1-omni 600M",
+  "autor": "Liquid AI",
+  "grupo": "decision",
+  "publicado": "2026-10-27",
+  "gb": 0.85
+ }
+}

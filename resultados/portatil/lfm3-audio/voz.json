@@ -1,0 +1,24 @@
+{
+ "puntaje": null,
+ "detalle": [],
+ "segundos_audio": 8.0,
+ "voz": "female-spanish",
+ "salida": "8.0 s de audio en 33.6 s",
+ "error": null,
+ "modelo": "lfm3-audio",
+ "prueba": "voz",
+ "segundos": 33.6,
+ "fecha": "2026-12-12T17:27:23",
+ "carga_sistema": 6.58,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 33.594537019729614,
+  "carga_s": 0.0,
+  "tokens_entrada": 0,
+  "s_entrada": 0.0,
+  "tokens_salida": 0,
+  "s_salida": 0.0
+ },
+ "ram_mb": 1389,
+ "archivo": "voz.wav"
+}

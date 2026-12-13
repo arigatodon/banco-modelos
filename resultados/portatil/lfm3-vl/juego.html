@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Atrapa los huevos</title>
+    <style>
+        body {
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        #game-container {
+            background: #f0f0f0;
+            padding: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .score {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 24px;
+            color: #333;
+        }
+        .life {
+            position: absolute;
+            top: 10px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 18px;
+            color: #333;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <div class="score">Puntos: <span id="score">0</span></div>
+        <div class="life">Vidas: <span id="lives">3</span></div>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // Configuración del juego
+        let eggs = 3;
+        let speed = 0;
+        let time = 0;
+        let gameOver = false;
+
+        // Función para mover la canasta
+        function moveCanopy() {
+            requestAnimationFrame(() => {
+                // Mover la canasta hacia abajo según el tiempo
+                if (time > 0) {
+                    speed += 0.01;
+                    // Limitar el movimiento máximo
+                    if (speed > 0.5) speed = 0.5;
+                }
+                // Mover la canasta hacia arriba cuando haya huevos
+                if (eggs === 0 && time > 0) {
+                    // Mover la canasta hacia arriba
+                    speed = -0.1;
+                }
+            });
+        }
+
+        // Función para detectar huevos cayendo
+        function checkEggsFalling() {
+            // Detectar si un huevo está cayendo
+            // Aquí es donde iría la lógica real de detección de caída
+            // Para esta implementación simplificada, asumiremos que los huevos caen constantemente
+            // y se actualizan cada frame
+        }
+
+        // Inicializar el juego
+        function startGame() {
+            // Crear las gallinas y sus huevos
+            for (let i = 0; i < eggs; i++) {
+                // Dibujar la gallina
+                ctx.fillStyle = '#ffcc00';
+                ctx.beginPath();
+                ctx.arc(50 + i * 50, 50, 15, 0, Math.PI * 2);
+                ctx.fill();
+                // Agregar el huevo
+                ctx.fillStyle = '#ffff00';
+                ctx.beginPath();
+                ctx.arc(50 + i * 50 + 25, 50 + i * 25, 4, 0, Math.PI * 2);
+                ctx.fill();
+            }
+            // Mostrar la canasta
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(100, 100, 200, 100);
+
+            // Iniciar el bucle de animación
+            requestAnimationFrame(function animate());
+        }
+
+        function animate() {
+            // Actualizar la posición de la canasta
+            moveCanopy();
+
+            // Actualizar la posición de los huevos
+            // Aquí sería la lógica real de descender/hacer subir los huevos
+            // Para esta implementación, simplemente actualizamos la posición de los huevos
+            // Por ejemplo, los huevos caen a una velocidad constante
+            // This is a placeholder for the actual logic
+            
+            // Verificar si hay huevos cayendo
+            checkEggsFalling();
+
+            // Actualizar la pantalla
+            updateScore();
+            updateLives();
+        }
+
+        // Función para actualizar la pantalla
+        function updateScore() {
+            // Obtener el valor de los puntos
+            const scoreElement = document.getElementById('score');
+            scoreElement.textContent = score;
+
+            // Obtener el valor de las vidas
+            const livesElement = document.getElementById('lives');
+            livesElement.textContent = lives;
+        }
+
+        // Función para actualizar las vidas
+        function updateLives() {
+            // Reducir las vidas por cada huevo caído
+            // Aquí es donde iría la lógica real de reducir las vidas
+            // Para esta implementación, asumimos que se pierden 1 vida por huevo caído
+            if (eggs === 0) {
+                lives -= 1;
+                if (lives <= 0) {
+                    showGameOver();
+                }
+            }
+        }
+
+        // Función para mostrar "Fin del juego"
+        function showGameOver() {
+            gameOver = true;
+            // Mostrar el mensaje de fin
+            document.body.innerHTML = `
+                <p>Fin del juego</p>
+                <button onclick="startGame()">Jugar de nuevo</button>
+            `;
+        }
+
+        // Iniciar el juego
+        startGame();
+    </script>
+</body>
+</html>

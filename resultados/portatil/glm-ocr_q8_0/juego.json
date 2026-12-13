@@ -1,0 +1,54 @@
+{
+ "puntaje": 0.0,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": false
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": false
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": false
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": false
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false
+  }
+ ],
+ "salida": "```",
+ "error": null,
+ "modelo": "glm-ocr:q8_0",
+ "prueba": "juego",
+ "segundos": 4.0,
+ "fecha": "2026-12-12T18:16:04",
+ "carga_sistema": 5.27,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 4.041483640670776,
+  "carga_s": 2.359493381,
+  "tokens_entrada": 231,
+  "s_entrada": 1.644174,
+  "tokens_salida": 2,
+  "s_salida": 0.032557
+ },
+ "ram_mb": 1863
+}

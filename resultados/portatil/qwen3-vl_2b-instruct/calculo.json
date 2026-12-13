@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 7.34
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 12.03
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": false,
+   "nota": "dijo 217640 (es 197640)",
+   "segundos": 10.89
+  }
+ ],
+ "salida": "Primero, calculamos el volumen de agua que cae en total:\n\n- 12 mm = 0.012 m  \n- Total área = 30 + 25 + 20 = 75 m²  \n- Volumen de agua caído = 75 m² × 0.012 m = 0.9 m³\n\nLuego, se aprovecha el 80% del agua:\n\n- 0.9 m³ × 0.8 = 0.72 m³\n\nConvertimos a litros: 1 m³ = 1000 L\n\n- 0.72 m³ = 720 L\n\nRESPUESTA: 720\n\n— — —\n\nPrimero, calculamos el consumo total diario:\n\n- Consumo de la familia: 180 litros  \n- Consumo de las gallinas: 14 gallinas × 0,25 litros = 3,5 litros  \n- Total diario: 180 + 3,5 = 183,5 litros\n\nEl estanque tiene 10.000 litros.  \nDías completos = 10.000 ÷ 183,5 ≈ 54,24\n\nRedondeando a días completos: 54 días\n\nRESPUESTA: 54\n\n— — —\n\nPrimero, calculamos el precio total sin descuento:  \n5.490 × 40 = 219.600 pesos\n\nLuego, aplicamos el 10% de descuento:  \n10% de 219.600 = 0.10 × 219.600 = 21.960 pesos\n\nRestamos el descuento del total:  \n219.600 − 21.960 = 217.640 pesos\n\nRESPUESTA: 217640",
+ "error": null,
+ "modelo": "qwen3-vl:2b-instruct",
+ "prueba": "calculo",
+ "segundos": 30.3,
+ "fecha": "2026-12-12T20:00:28",
+ "carga_sistema": 3.34,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 30.26812767982483,
+  "carga_s": 0.0030160250000000003,
+  "tokens_entrada": 293,
+  "s_entrada": 3.424877,
+  "tokens_salida": 435,
+  "s_salida": 26.753294000000004
+ },
+ "ram_mb": 2019
+}

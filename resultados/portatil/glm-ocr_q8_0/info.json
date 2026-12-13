@@ -1,0 +1,27 @@
+{
+ "tag": "glm-ocr:q8_0",
+ "capacidades": [
+  "completion",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "dhiltgen/glm-ocr:q8_0-llamacpp",
+  "format": "gguf",
+  "family": "glm4",
+  "families": [
+   "glm4"
+  ],
+  "parameter_size": "891.14M",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "glm-ocr:q8_0",
+  "nombre": "GLM-OCR",
+  "autor": "Zhipu",
+  "grupo": "vision",
+  "publicado": "2026-10-14",
+  "gb": 1.82
+ }
+}

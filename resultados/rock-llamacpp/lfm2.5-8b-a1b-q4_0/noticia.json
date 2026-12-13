@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.23076923076923078,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": false
+  },
+  {
+   "caso": "120 familias",
+   "ok": false
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": false
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": false
+  },
+  {
+   "caso": "El Turco",
+   "ok": false
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": false
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": false
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": false
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": false,
+   "nota": "0 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": false
+  }
+ ],
+ "salida": "",
+ "error": null,
+ "modelo": "lfm2.5-8b-a1b-q4_0",
+ "prueba": "noticia",
+ "segundos": 62.2,
+ "fecha": "2026-12-13T01:38:21",
+ "carga_sistema": 4.49,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 62.19513487815857,
+  "carga_s": 0.0,
+  "tokens_entrada": 204,
+  "s_entrada": 3.899922,
+  "tokens_salida": 700,
+  "s_salida": 58.285534
+ },
+ "ram_mb": null
+}

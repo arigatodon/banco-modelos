@@ -1,0 +1,28 @@
+{
+ "tag": "bonsai-2:2b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "Ternary-Bonsai-2-2B-Q2_0.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "1.9B",
+  "quantization_level": "Q2_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "bonsai-2:2b",
+  "nombre": "Bonsai 2 2B (ternario)",
+  "autor": "Prism ML",
+  "grupo": "texto",
+  "publicado": "2026-10-16",
+  "gb": 0.91
+ }
+}

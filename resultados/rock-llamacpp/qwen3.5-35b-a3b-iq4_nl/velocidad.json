@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "# El Agua como Eje Vital: La Lucha por el Abastecimiento en los Campos de Cartagena\n\nEl agua en el campo no es simplemente un recurso hídrico; es la sangre que irriga la vida, el sustento de las economías locales y el símbolo de la dignidad para quienes habitan las zonas rurales. Sin embargo, en muchas comunas de Chile, como es el caso de Cartagena, la realidad de los sectores agrarios se ve marca",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5-35b-a3b-iq4_nl",
+ "prueba": "velocidad",
+ "segundos": 92.7,
+ "fecha": "2026-12-13T02:06:20",
+ "carga_sistema": 3.65,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 92.73660588264465,
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "s_entrada": 65.764009999,
+  "tokens_salida": 128,
+  "s_salida": 26.967592
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 843,
+  "entrada_tps": 12.82,
+  "tokens_salida": 128,
+  "salida_tps": 4.75
+ }
+}

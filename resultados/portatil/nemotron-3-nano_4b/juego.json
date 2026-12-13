@@ -1,0 +1,66 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": true
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": true
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Atrapa los huevos</title>\n<style>\n  body { margin: 0; overflow: hidden; background: #f0f0f0; font-family: sans-serif; }\n  #scoreboard { position: absolute; top: 20px; left: 20px; color: #333; }\n  #gameover { position: abso",
+ "error": null,
+ "modelo": "nemotron-3-nano:4b",
+ "prueba": "juego",
+ "segundos": 246.1,
+ "fecha": "2026-12-12T19:10:27",
+ "carga_sistema": 4.5,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 246.11368036270142,
+  "carga_s": 7.917074543,
+  "tokens_entrada": 227,
+  "s_entrada": 11.932203,
+  "tokens_salida": 1615,
+  "s_salida": 226.257297
+ },
+ "ram_mb": 3317,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

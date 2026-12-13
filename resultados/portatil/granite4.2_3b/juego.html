@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Atrapa los huevos</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background-color: #f0f8ff;
+      font-family: sans-serif;
+    }
+    canvas {
+      background-color: #e0f7ff;
+      border-radius: 4px;
+      box-shadow: 0 0 8px rgba(0,0,0,0.1);
+    }
+    .info {
+      margin-top: 10px;
+      font-size: 14px;
+      color: #555;
+    }
+    .score {
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .lives {
+      font-size: 16px;
+      color: #d35400;
+    }
+    button {
+      margin-top: 10px;
+      padding: 8px 16px;
+      font-size: 14px;
+      background-color: #2980b9;
+      color: white;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #1c590a;
+    }
+    #game-over {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(0, 0, 0, 0.7);
+      display: none;
+      text-align: center;
+      padding-top: 20vh;
+      color: white;
+      font-size: 20px;
+    }
+    #restart {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="800" height="600"></canvas>
+  <div class="info">
+    <div class="score">Puntuación: <span id="score">0</span></div>
+    <div class="lives">Vidas: <span id="lives">3</span></div>
+  </div>
+  <div id="game-over">
+    <h2>Fin del juego</h2>
+    <p>Puntuación final: <span id="final-score">0</span></p>
+    <button id="restart">Jugar de nuevo</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const scoreSpan = document.getElementById('score');
+    const livesSpan = document.getElementById('lives');
+    const finalScoreSpan = document.getElementById('final-score');
+    const restartBtn = document.getElementById('restart');
+
+    let score = 0;
+    let lives = 3;
+    let livesCount = 3;
+    let pointsSinceLastChange = 0;
+    let lastChangeTime = 0;
+    let lastHuevosChangeInterval = 0;
+    let eggInterval = 1; // segundos entre caídas de huevos
+    let eggs = [];
+    let basket = { x: 400, y: 500, w: 120, h: 30 };
+    let isMoving = false;
+    let mouseGrab = false;
+    let mouseX, mouseY;
+    let isGameOver = false;
+    let gameOverShown = false;
+
+    // Configuración inicial
+    function init() {
+      score = 0;
+      lives = 3;
+      pointsSinceLastChange = 0;
+      lastChangeTime = Date.now();
+      lastHuevosChangeInterval = 0;
+      eggs = [];
+      isGameOver = false;
+      gameOverShown = false;
+      scoreSpan.textContent = 0;
+      livesSpan.textContent = 3;
+      finalScoreSpan.textContent = 0;
+      restartBtn.style.display = 'none';
+      gameOverShown = false;
+    }
+
+    // Actualiza puntaje y muestra fin de juego si se pierde
+    function updateScore() {
+      scoreSpan.textContent = score;
+      if (lives > 0 && score >= 10 && pointsSinceLastChange >= 10) {
+        // Cada 10 puntos los huevos caen más rápido
+        eggInterval = Math.max(0.5, eggInterval * 0.9); // reduce el intervalo
+        lastHuevosChangeInterval = Date.now();
+      }
+      if (lives > 0 && score >= 20 && pointsSinceLastChange >= 20) {
+        eggInterval = Math.max(0.3, eggInterval * 0.85);
+        lastHuevosChangeInterval = Date.now();
+      }
+      if (lives > 0 && score >= 30 && pointsSinceLastChange >= 30) {
+        eggInterval = Math.max(0.2, eggInterval * 0.8);
+        lastHuevosChangeInterval = Date.now();
+      }
+    }
+
+    // Genera huevos aleatorios y los coloca en la pantalla
+    function generateEggs() {
+      // Cada huev o cae en una posición aleatoria dentro de la pantalla
+      eggs = [];
+      for (let i = 0; i < 3; i++) {
+        // Posición aleatoria entre 0 y canvas width/height
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        // Velocidad aleatoria entre 0.2 y 1 segundo
+        const speed = Math.random() * 0.8 + 0.2;
+        eggs.push({
+          x: x,
+          y: y,
+          vx: (Math.random() - 0.5) * 2, // velocidad horizontal aleatoria
+          vy: (Math.random() - 0.5) * 2, // velocidad vertical aleatoria
+          speed: speed,
+          id: i
+        });
+      }
+    }
+
+    // Dibuja los huevos
+    function drawEggs() {
+      ctx.beginPath();
+      ctx.arc(eggs[0].x, eggs[0].y, 8, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 200, 0, 0.8)';
+      ctx.fill();
+
+      for (let i = 1; i < eggs.length; i++) {
+        ctx.beginPath();
+        ctx.arc(eggs[i].x, eggs[i].y, 8, 0, Math.PI * 2);
+        ctx.fillStyle = 'rgba(255, 200, 0, 0.8)';
+        ctx.fill();
+      }
+    }
+
+    // Dibuja la canasta
+    function drawBasket() {
+      ctx.beginPath();
+      ctx.rect(basket.x, basket.y, basket.w, basket.h);
+      ctx.strokeStyle = 'rgba(0, 0, 255, 0.7)';
+      ctx.stroke();
+      ctx.fillStyle = 'rgba(0, 0, 255, 0.3)';
+      ctx.fillRect(basket.x, basket.y, basket.w, basket.h);
+    }
+
+    // Dibuja el puntaje y vidas
+    function drawInfo() {
+      ctx.fillStyle = 'white';
+      ctx.font = '16px sans-serif';
+      ctx.fillText('Puntuación: ' + score, 20, 20);
+      ctx.fillText('Vidas: ' + lives, 20, 40);
+    }
+
+    // Verifica si los huevos han caído y si se atrapan
+    function updateEggs() {
+      // Actualiza posición de cada huevo
+      for (let egg of eggs) {
+        egg.y += egg.vy;
+        egg.x += egg.vx;
+
+        // Verifica si el huevo está fuera de la pantalla o se ha caído
+        if (egg.y < 0 || egg.y > canvas.height - basket.h - 10) {
+          // Huevo caído en el suelo → pierde una vida
+          lives--;
+          if (lives <= 0) {
+            // Fin de juego
+            gameOver();
+            return;
+          }
+          // Elimina el huevo
+          eggs.splice(egg.id, 1);
+          continue;
+        }
+
+        // Verifica si el huevo está dentro de la canasta
+        if (egg.x + 8 <= basket.x + basket.w &&
+            egg.x >= basket.x &&
+            egg.y + 8 <= basket.y + basket.h &&
+            egg.y >= basket.y) {
+          // Huevo atrapado → suma puntaje
+          score++;
+          pointsSinceLastChange++;
+          // Elimina el huevo
+          eggs.splice(egg.id, 1);
+        }
+      }
+
+      // Si no hay huevos, genera nuevos
+      if (eggs.length === 0) {
+        generateEggs();
+      }
+
+      // Verifica si se cumple la condición de cambio de velocidad
+      const now = Date.now();
+      if (now - lastHuevosChangeInterval >= 1000) {
+        // Cada 10 puntos los huevos caen más rápido
+        // (el tiempo entre caídas se reduce)
+        eggInterval = Math.max(0.1, eggInterval * 0.95);
+        lastHuevosChangeInterval = now;
+      }
+    }
+
+    // Manejo de eventos de teclado y mouse
+    let lastMousePos = { x: canvas.width / 2, y: canvas.height / 2 };
+    let isMoving = false;
+    let isGrabbing = false;
+
+    // Escucha teclas
+    window.addEventListener('keydown', (e) => {
+      if (isGameOver) return;
+
+      switch (e.key) {
+        case 'ArrowUp':
+        case 'ArrowDown':
+        case 'ArrowLeft':
+        case 'ArrowRight':
+          e.preventDefault();
+          if (e.key === 'ArrowUp') {
+            basket.y -= 5;
+          } else if (e.key === 'ArrowDown') {
+            basket.y += 5;
+          } else if (e.key === 'ArrowLeft') {
+            basket.x -= 5;
+          } else if (e.key === 'ArrowRight') {
+            basket.x += 5;
+          }
+          break;
+        case ' ':
+          // Simula un movimiento rápido (opcional)
+          break;
+        case 'Escape':
+          // Reinicia el juego (opcional)
+          break;
+      }
+    });
+
+    // Escucha mouse eventos
+    canvas.addEventListener('mousedown', (e) => {
+      // Si el mouse está dentro de la canasta y el dedo está dentro, arrastrar
+      if (isGrabbing) {
+        isGrabbing = false;
+        return;
+      }
+
+      // Si el mouse está dentro de la canasta y el dedo está dentro, arrastrar
+      if (basket.x <= e.clientX && e.clientX <= basket.x + basket.w &&
+          basket.y <= e.clientY && e.clientY <= basket.y + basket.h) {
+        isGrabbing = true;
+        lastMousePos = { x: e.clientX, y: e.clientY };
+        return;
+      }
+
+      // Si el mouse está fuera, simplemente permite el movimiento
+    });
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (isGameOver) return;
+
+      // Si estás arrastrando la canasta, mueve la canasta con el mouse
+      if (isGrabbing) {
+        basket.x = e.clientX - 10;
+        basket.y = e.clientY - 10;
+        // Asegúrate de que la canasta esté dentro de la pantalla
+        basket.x = Math.max(10, Math.min(canvas.width - basket.w - 10, basket.x));
+        basket.y = Math.max(10, Math.min(canvas.height - basket.h - 10, basket.y));
+      }
+    });
+
+    canvas.addEventListener('mouseup', (e) => {
+      if (isGameOver) return;
+      isGrabbing = false;
+    });
+
+    // Actualiza el estado del juego en cada frame
+    function gameLoop() {
+      if (isGameOver) return;
+
+      // Actualiza el tiempo y el intervalo de cambio de velocidad
+      const now = Date.now();
+      if (now - lastChangeTime >= 1000) {
+        lastChangeTime = now;
+        pointsSinceLastChange = 0;
+      }
+
+      // Verifica si se debe cambiar el intervalo de huevos (cada 10 puntos)
+      if (now - lastHuevosChangeInterval >= 1000) {
+        eggInterval = Math.max(0.1, eggInterval * 0.95);
+        lastHuevosChangeInterval = now;
+      }
+
+      // Actualiza y dibuja el juego
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Dibuja la canasta
+      drawBasket();
+
+      // Dibuja los huevos
+      drawEggs();
+
+      // Dibuja el puntaje y vidas
+      drawInfo();
+
+      // Actualiza los huevos (mover y verificar colisión)
+      updateEggs();
+
+      // Verifica si se ha alcanzado el límite de puntos (cada 10 puntos los huevos caen más rápido)
+      // (ya se hizo en updateEggs)
+
+      // Verifica si el jugador ha perdido (huevo caído)
+      // (ya se hizo en updateEggs)
+
+      // Verifica si el jugador ha ganado (no hay más huevos y el puntaje es suficiente)
+      // (no es necesario, el juego continúa hasta perder)
+
+      // Actualiza el tiempo de cambio de velocidad si se han acumulado 10 puntos
+      // (ya se hace en updateEggs)
+
+      // Si no hay huevos y el puntaje es alto, el juego continúa
+
+      // Si el puntaje ha aumentado y se ha alcanzado 10 puntos, el intervalo se reduce
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 20 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 30 puntos, el intervalo se reduce aún más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 40 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 50 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 60 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 70 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 80 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 90 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 100 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 110 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 120 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 130 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 140 puntos, el intervalo se reduce más
+      // (ya se hace en updateEggs)
+
+      // Si el puntaje ha aumentado y se ha alcanzado 150 puntos, el intervalo se reduce más

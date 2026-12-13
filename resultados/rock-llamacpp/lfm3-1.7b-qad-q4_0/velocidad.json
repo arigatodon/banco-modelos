@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Camión Aljibe: Un Paso Hacia una Solución Definitiva de Agua Potable en Cartagena**\n\nEn las calles adoqueadas y paraderos desgastados de los barrios populares de Lo Zárate y El Turco, la escasez de agua potable ha sido un problema constante. Durante años, los habitantes han enfrentado interrupciones diarias: el agua se agota antes de las horas de trabajo, los vecinos comparten pozas y los niñ",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-1.7b-qad-q4_0",
+ "prueba": "velocidad",
+ "segundos": 18.3,
+ "fecha": "2026-12-13T01:25:40",
+ "carga_sistema": 4.45,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 18.29891300201416,
+  "carga_s": 0.0,
+  "tokens_entrada": 807,
+  "s_entrada": 9.540148,
+  "tokens_salida": 128,
+  "s_salida": 8.754105
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 807,
+  "entrada_tps": 84.59,
+  "tokens_salida": 128,
+  "salida_tps": 14.62
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "213 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "# Compra de Camión aljibe aprobada por Concejo Municipal\n\nEl Concejo Municipal de Cartagena decidió este martes el 9 de diciembre que adquira un camión aljibe para el desarrollo socioeconómico de las vecindades. La iniciativa se rige de los fondos del Gobierno Regional, con un presupuesto total de 85 millones de pesos para la operación. El objetivo principal es la provisionación de agua potable a 120 familias afectadas por la escasez: las comunidades de Lo Zárate y El Turco.\n\nLa aprobación del proyecto marca un hito en el acceso de los habitantes a los servicios básicos. La compra se llevará a cabo en marzo de 2027, un periodo que permitirá la inauguración del vehículo para la distribución del agua. La participación comunitaria fue muy positiva, con una votación de cinco votos favorables y una abstención, reflejando el apoyo del pueblo local al desarrollo infraestructural.\n\nLa concejala Ana Pérez destaca sobre el avance: “Es un paso, pero la solución definitiva es el APR”. Su comentario indica que los proyectos son importantes pero que solo se alcanzan con medidas adicionales para garantizar la estabilidad de la situación actual. La nueva compra representa un esfuerzo para mejorar la calidad de vida en la provincia, demostrando que la gestión pública sigue priorizando el bienestar humano a largo plazo.",
+ "error": null,
+ "modelo": "bonsai-2:2b",
+ "prueba": "noticia",
+ "segundos": 24.3,
+ "fecha": "2026-12-12T17:29:19",
+ "carga_sistema": 7.63,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 24.338907957077026,
+  "carga_s": 0.001080283,
+  "tokens_entrada": 219,
+  "s_entrada": 6.912273,
+  "tokens_salida": 282,
+  "s_salida": 17.399175
+ },
+ "ram_mb": 904
+}

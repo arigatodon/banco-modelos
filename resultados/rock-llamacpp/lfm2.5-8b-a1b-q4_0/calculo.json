@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 24.44
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 19.97
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": false,
+   "nota": "dijo 197.64 (es 197640)",
+   "segundos": 29.33
+  }
+ ],
+ "salida": "- Área total = 30 m² + 25 m² + 20 m² = 75 m²  \n- Volumen de agua de lluvia = 75 m² × 12 mm = 75 × 0.012 m = 0.9 m³  \n- Agua aprovechada = 0.8 × 0.9 m³ = 0.72 m³  \n- En litros: 0.72 m³ × 1000 L/m³ = 720 L  \n\nRESPUESTA: 720\n\n— — —\n\nEl consumo diario total es 180 L (familia) + 14 × 0,25 L = 183,5 L.  \nDías completos = ⌊10 000 L / 183,5 L ⌋ = ⌊54,6 …⌋ = 54 días.  \nRESPUESTA: 54\n\n— — —\n\n1. Calcular costo total sin descuento: 40 × 5.490 = 219.60.  \n2. Aplicar 10 % de descuento: 219.60 × 0.10 = 21.96.  \n3. Restar el descuento: 219.60 − 21.96 = 197.64.  \n\nRESPUESTA: 197.64",
+ "error": null,
+ "modelo": "lfm2.5-8b-a1b-q4_0",
+ "prueba": "calculo",
+ "segundos": 73.7,
+ "fecha": "2026-12-13T01:40:51",
+ "carga_sistema": 4.98,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 73.73242926597595,
+  "carga_s": 0.0,
+  "tokens_entrada": 268,
+  "s_entrada": 5.356304000000001,
+  "tokens_salida": 1059,
+  "s_salida": 68.360547
+ },
+ "ram_mb": null
+}

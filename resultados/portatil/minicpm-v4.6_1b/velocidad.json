@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "Claro, voy a crear un texto largo y profundo sobre el agua en el campo, basado en los datos y la situación que se describe. Aquí tienes un texto que explora el impacto del camión aljibe, la necesidad de soluciones más profundas y la importancia del APR como parte de un proceso más amplio.\n\n---\n\nEn el campo de Cartagena, el momento de la compra del camión aljibe fue un evento significativo para la ",
+ "detalle": [],
+ "error": null,
+ "modelo": "minicpm-v4.6:1b",
+ "prueba": "velocidad",
+ "segundos": 19.8,
+ "fecha": "2026-12-12T18:08:27",
+ "carga_sistema": 10.33,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 19.814784049987793,
+  "carga_s": 6.603781441,
+  "tokens_entrada": 843,
+  "s_entrada": 6.837029,
+  "tokens_salida": 128,
+  "s_salida": 6.36114
+ },
+ "ram_mb": 667,
+ "velocidad": {
+  "carga_s": 6.6,
+  "tokens_entrada": 843,
+  "entrada_tps": 123.3,
+  "tokens_salida": 128,
+  "salida_tps": 20.12
+ }
+}

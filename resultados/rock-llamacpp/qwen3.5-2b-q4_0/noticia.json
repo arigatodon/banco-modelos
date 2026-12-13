@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": false
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "214 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena aprueba compra de camión aljibe para Lo Zárate y El Turco**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición de un vehículo para atender necesidades básicas en la zona. El presupuesto asciende a 85 millones de pesos, financiado directamente por el Gobierno Regional, con el objetivo de garantizar el acceso a agua potable en las zonas de Lo Zárate y El Turco. Sin embargo, la gestión del vecindario ha sido controversial; durante la votación del martes, se registró una fuerte oposición, obteniendo solo cinco votos a favor frente a un solo voto de abstención.\n\nEsta decisión responde a las lamentables condiciones en las que viven los habitantes que, según informan las fuentes oficiales, carecen de cualquier recurso hídrico permanente. Las familias que habitan en estas localidades han recibido el encargo específico de utilizar el nuevo camión para abastecer sus necesidades cotidianas hasta que se implemente una solución definitiva.\n\nEl edil local, quien se mostró optimista con la medida, afirmó que el camión será entregado en marzo de 2027. No obstante, la concejala Ana Pérez destacó en su intervención que aunque el trámite administrativo está concluido, la verdadera solución a la problemática hídrica en Lo Zárate y El Turco reside exclusivamente en el proyecto de Ampliación de Recaudores (APR).",
+ "error": null,
+ "modelo": "qwen3.5-2b-q4_0",
+ "prueba": "noticia",
+ "segundos": 26.3,
+ "fecha": "2026-12-13T01:28:10",
+ "carga_sistema": 4.57,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 26.262157678604126,
+  "carga_s": 0.0,
+  "tokens_entrada": 219,
+  "s_entrada": 3.096168,
+  "tokens_salida": 295,
+  "s_salida": 23.141683
+ },
+ "ram_mb": null
+}

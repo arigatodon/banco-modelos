@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": false,
+   "nota": "dijo 675 (es 720)",
+   "segundos": 11.45
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 10.32
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 8.31
+  }
+ ],
+ "salida": "1. Calcula el área total de los techos: 30 + 25 + 20 = 75 m².\n2. Calcula la cantidad de agua que cae sobre los techos: 12 mm = 0.012 m.\n3. Calcula la cantidad de agua aprovechada: 0.012 m * 0.80 = 0.009 m.\n4. Calcula el volumen de agua recogida: 75 m² * 0.009 m = 0.675 m³.\n5. Convierte el m³ a litros: 0.675 m³ = 675 litros.\n\nRESPUESTA: 675\n\n— — —\n\nPasos:\n1. Calculamos el consumo diario total de agua.\n   - Familia: 180 litros/día\n   - Gallinas: 14 gallinas * 0,25 litros/gallina/día = 3.5 litros/día\n   - Total: 180 + 3.5 = 183.5 litros/día\n\n2. Calculamos cuántos días durará el agua del estanque.\n   - 10.000 litros / 183.5 litros/día ≈ 54.45 días\n\nRESPUESTA: 54\n\n— — —\n\nPaso 1: Calculamos el costo total sin descuento: 40 sacos * $5.490/saco = $219.600  \nPaso 2: Calculamos el descuento del 10% sobre el total: $219.600 * 0.10 = $21.960  \nPaso 3: Restamos el descuento del total inicial: $219.600 - $21.960 = $197.640  \n\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "granite4.1:3b",
+ "prueba": "calculo",
+ "segundos": 30.1,
+ "fecha": "2026-12-12T19:54:04",
+ "carga_sistema": 3.86,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 30.07945203781128,
+  "carga_s": 0.0029297639999999996,
+  "tokens_entrada": 277,
+  "s_entrada": 4.811621000000001,
+  "tokens_salida": 372,
+  "s_salida": 25.220591
+ },
+ "ram_mb": 2513
+}

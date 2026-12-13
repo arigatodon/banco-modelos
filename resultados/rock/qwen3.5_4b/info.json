@@ -1,0 +1,27 @@
+{
+ "tag": "qwen3.5:4b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.7B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "qwen3.5:4b",
+  "nombre": "Qwen3.5 4B",
+  "autor": "Alibaba",
+  "grupo": "texto",
+  "publicado": "2026-10-13",
+  "gb": 3.32
+ }
+}

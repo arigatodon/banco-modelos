@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": false
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "140 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Compra de camión aljibe para abastecer a familias sin agua potable**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la compra de un camión aljibe, con un costo de 85 millones de pesos, financiado por fondos del Gobierno Regional. El vehículo, que llegará en marzo de 2027, tendrá como objetivo abastecer a 120 familias de Lo Zárate y El Turco que no cuentan con acceso a agua potable.\n\nLa decisión fue respaldada por la concejala Ana Pérez, quien comentó: «Es un paso, pero la solución definitiva es el APR». El proyecto busca mejorar la calidad de vida de los habitantes de la zona y garantizar un suministro de agua más fiable.\n\nEste avance representa un hito importante para la comunidad, ya que aborda una necesidad urgente y se alinea con los planes de desarrollo urbano del municipio.",
+ "error": null,
+ "modelo": "lfm3-audio",
+ "prueba": "noticia",
+ "segundos": 11.1,
+ "fecha": "2026-12-12T20:10:05",
+ "carga_sistema": 4.07,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 11.079167604446411,
+  "carga_s": 0.000807962,
+  "tokens_entrada": 206,
+  "s_entrada": 1.710694,
+  "tokens_salida": 197,
+  "s_salida": 9.35327
+ },
+ "ram_mb": 1614
+}

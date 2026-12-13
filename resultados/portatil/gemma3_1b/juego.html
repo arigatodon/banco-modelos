@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Atrapa los Huevos</title>
+<style>
+  body {
+    font-family: sans-serif;
+    margin: 0;
+    overflow: hidden;
+  }
+
+  canvas {
+    margin: 10px;
+  }
+
+  #game-container {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+  }
+
+  #score {
+    font-size: 2em;
+  }
+
+  #life {
+    font-size: 1.5em;
+  }
+
+  #button {
+    position: absolute;
+    bottom: 10px;
+    left: 10px;
+    padding: 10px 20px;
+    background-color: #4CAF50;
+    color: white;
+    border: none;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+
+  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="score">
+      Score: 0
+    </div>
+    <div id="life">
+      Lives: 3
+    </div>
+    <button id="button">Play Again</button>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("game-canvas");
+    const scoreElement = document.getElementById("score");
+    const lifeElement = document.getElementById("life");
+    const button = document.getElementById("button");
+
+    let score = 0;
+    let life = 3;
+
+    function draw() {
+      canvas.width = canvas.height;
+      canvas.height = canvas.height;
+    }
+
+    function update() {
+      score++;
+      life--;
+
+      if (life <= 0) {
+        life = 3;
+        life--;
+        draw();
+      }
+
+      if (score >= 10) {
+        score += 1;
+        draw();
+      }
+
+      button.textContent = "Play Again";
+    }
+
+    function drawEggs() {
+      const eggs = [];
+      for (let i = 0; i < 3; i++) {
+        eggs.push(new CanvasCircle(canvas, 10, 10));
+      }
+      drawEggsLayer(eggs);
+    }
+
+    function drawEggsLayer(eggs) {
+      for (let i = 0; i < eggs.length; i++) {
+        const circle = new CanvasCircle(canvas, eggs[i].x, eggs[i].y);
+        circle.fill = eggs[i].color;
+        circle.stroke = eggs[i].color;
+        circle.x = eggs[i].x;
+        circle.y = eggs[i].y;
+      }
+    }
+
+    function draw() {
+      drawEggs();
+      update();
+      drawEggs();
+    }
+
+    function drawAgain() {
+      if (life <= 0) {
+        life = 3;
+        life--;
+        draw();
+      } else {
+        draw();
+      }
+    }
+
+    function drawEggsLayer() {
+      const eggs = [];
+      for (let i = 0; i < 3; i++) {
+        const circle = new CanvasCircle(canvas, 10, 10);
+        circle.fill = eggs[i].color;
+        circle.stroke = eggs[i].color;
+        circle.x = eggs[i].x;
+        circle.y = eggs[i].y;
+      }
+    }
+
+    button.addEventListener("click", draw);
+    lifeElement.addEventListener("click", drawAgain);
+  </script>
+
+</body>
+</html>

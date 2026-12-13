@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Atrapa los huevos</title>
+<style>
+  body { margin: 0; overflow: hidden; background: #f0f0f0; font-family: sans-serif; }
+  #scoreboard { position: absolute; top: 20px; left: 20px; color: #333; }
+  #gameover { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); color: red; font-size: 36px; }
+  #restart { position: absolute; bottom: 20px; left: 50%; transform: translateX(-50%); color: #00ff00; font-size: 24px; }
+</style>
+</head>
+<body>
+<div id="scoreboard">Puntaje: 0 <br>Vidas: 3</div>
+<div id="gameover">Fin del juego</div>
+<div id="restart">Jugar de nuevo</div>
+<canvas id="game" width="400" height="600"></canvas>
+<script>
+const canvas = document.getElementById('game');
+const ctx = canvas.getContext('2d');
+const scoreboard = document.getElementById('scoreboard');
+const gameover = document.getElementById('gameover');
+const restart = document.getElementById('restart');
+
+let score = 0;
+let lives = 3;
+let eggSpeed = 0.5;
+let eggs = [];
+let basket = { x: 200, y: 500, width: 80, height: 30 };
+let keys = {};
+let mouse = { x: 200, y: 500 };
+
+canvas.addEventListener('mousemove', e => {
+  mouse.x = e.clientX;
+  mouse.y = e.clientY;
+});
+
+document.addEventListener('keydown', e => {
+  keys[e.key] = true;
+});
+
+document.addEventListener('keyup', e => {
+  keys[e.key] = false;
+});
+
+function createEgg() {
+  const x = Math.random() * (canvas.width - 100) + 100;
+  const y = 0;
+  const speed = Math.random() * 0.8 + 0.2;
+  eggs.push({ x, y, speed, xVel: Math.random() * 2 - 1 });
+}
+
+function update() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Dibujar canasta
+  ctx.fillStyle = '#000';
+  ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+  // Actualizar huevos
+  for (let i = eggs.length - 1; i >= 0; i--) {
+    const egg = eggs[i];
+    egg.y += egg.speed;
+    egg.x += egg.xVel;
+
+    // Colisión con canasta
+    if (egg.x - basket.width/2 > basket.x + basket.width/2 || 
+        egg.x + basket.width/2 < basket.x - basket.width/2) {
+      // Pasa por los lados
+      egg.xVel = (egg.xVel > 0) ? -1 : 1;
+    } else if (egg.y > basket.y + basket.height) {
+      // Caer al suelo
+      if (egg.x > basket.x && egg.x < basket.x + basket.width) {
+        score += 10;
+        scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+        eggs.splice(i, 1);
+        if (score % 10 === 0) eggSpeed += 0.2;
+      } else {
+        lives--;
+        scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+        if (lives <= 0) {
+          gameover.textContent = 'Fin del juego';
+          restart.textContent = 'Jugar de nuevo';
+          gameover.style.display = 'block';
+          restart.style.display = 'block';
+          return;
+        }
+      }
+    } else if (egg.y > canvas.height) {
+      // Caer fuera de la pantalla
+      if (egg.x > basket.x && egg.x < basket.x + basket.width) {
+        score += 10;
+        scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+        eggs.splice(i, 1);
+        if (score % 10 === 0) eggSpeed += 0.2;
+      } else {
+        lives--;
+        scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+        if (lives <= 0) {
+          gameover.textContent = 'Fin del juego';
+          restart.textContent = 'Jugar de nuevo';
+          gameover.style.display = 'block';
+          restart.style.display = 'block';
+          return;
+        }
+      }
+    } else {
+      // Dibujar huevo
+      ctx.fillStyle = '#ff0';
+      ctx.beginPath();
+      ctx.arc(egg.x, egg.y, 10, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // Dibujar huevos nuevos
+  if (Math.random() < 0.02) createEgg();
+
+  // Dibujar huevos
+  for (const egg of eggs) {
+    ctx.fillStyle = '#ff0';
+    ctx.beginPath();
+    ctx.arc(egg.x, egg.y, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Actualizar canasta con teclado y mouse
+  if (keys['ArrowLeft']) basket.x -= 10;
+  if (keys['ArrowRight']) basket.x += 10;
+  if (keys['ArrowUp']) basket.y -= 10;
+  if (keys['ArrowDown']) basket.y += 10;
+
+  // Limitar canasta
+  basket.x = Math.max(0, Math.min(canvas.width - basket.width, basket.x));
+  basket.y = Math.max(0, Math.min(canvas.height - basket.height, basket.y));
+
+  // Dibujar flechas
+  ctx.fillStyle = 'yellow';
+  ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+
+  // Dibujar flechas del mouse
+  ctx.fillStyle = 'yellow';
+  ctx.fillRect(mouse.x - 5, mouse.y - 5, 10, 10);
+
+  // Actualizar puntuación y vidas
+  scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+}
+
+function draw() {
+  update();
+  requestAnimationFrame(draw);
+}
+
+restart.addEventListener('click', () => {
+  score = 0;
+  lives = 3;
+  eggs = [];
+  basket.x = 200;
+  basket.y = 500;
+  scoreboard.textContent = `Puntaje: ${score} <br>Vidas: ${lives}`;
+  gameover.textContent = '';
+  restart.textContent = 'Jugar de nuevo';
+  gameover.style.display = 'none';
+  restart.style.display = 'none';
+  draw();
+});
+
+draw();
+</script>
+</body>
+</html>

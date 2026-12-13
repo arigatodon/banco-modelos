@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "204 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena Adquiere Camión Aljibe para Abastecer a Familias Sin Agua**\n\nEl Concejo Municipal de Cartagena, en una votación aprobatoria de 5 votos a favor y 1 abstención, dio luz verde el martes 9 de diciembre a la compra de un camión aljibe. La inversión, que asciende a los 85 millones de pesos, estará financiada con fondos del Gobierno Regional y representa una importante medida para garantizar el acceso a agua potable a familias vulnerables de la comuna.\n\nEl nuevo camión aljibe estará destinado a abastecer a aproximadamente 120 hogares de las localidades de Lo Zárate y El Turco, quienes actualmente carecen de suministro de agua potable. La adquisición marca un avance significativo en la atención a esta problemática local, aunque la concejala Ana Pérez ha señalado que \"es un paso, pero la solución definitiva es el APR.\", en referencia al proyecto de agua potable de la Región de San Antonio, que se considera la respuesta a largo plazo para la escasez hídrica en estas áreas.\n\nSe espera que la entrega del camión aljibe se realice en marzo de 2027, momento en el cual se espera que comience su operación brindando alivio a las familias afectadas por la falta de acceso a este recurso vital.\n",
+ "error": null,
+ "modelo": "gemma3:4b",
+ "prueba": "noticia",
+ "segundos": 30.3,
+ "fecha": "2026-12-12T19:40:59",
+ "carga_sistema": 7.42,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 30.298635959625244,
+  "carga_s": 0.012919769,
+  "tokens_entrada": 211,
+  "s_entrada": 4.315076,
+  "tokens_salida": 279,
+  "s_salida": 25.88815
+ },
+ "ram_mb": 2888
+}

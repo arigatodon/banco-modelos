@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 106.44
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 97.52
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 95.1
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 97.9
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "La caja muestra el producto **Diazinon 60%**, que es una solución tópica. El porcentaje indica que contiene diazinon al 60%.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 98.71
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, para **planteles sanos** se usan **20 g por cada 100 L de agua**.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 100.15
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **BIOVIT FORTE** y es un **multivitamínico para animales**.\n\nEs una combinación de vitaminas dispersable en agua, formulada especialmente p",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 110.84
+  }
+ ],
+ "salida": "La imagen muestra una estructura de madera con techo verde y mallas, que parece ser un nido para aves o un pequeño refugio rural. En el suelo se observan recipientes de agua y comida, junto a una roca y algunos objetos dispersos, todo bajo la luz del sol en un entorno abierto y natural.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "vision",
+ "segundos": 809.9,
+ "fecha": "2026-12-12T23:41:08",
+ "carga_sistema": 4.35,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 809.8754708766937,
+  "carga_s": 7.479570309,
+  "tokens_entrada": 2638,
+  "s_entrada": 773.500086,
+  "tokens_salida": 265,
+  "s_salida": 28.519114
+ },
+ "ram_mb": 2910
+}

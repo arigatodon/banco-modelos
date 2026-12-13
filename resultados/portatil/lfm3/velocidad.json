@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Camión Aljibe: Un Paso Hacia una Solución Definitiva del Agua en Lo Zárate y El Turco – Contexto Campesino y Comunitario**\n\nEn la región de Lo Zárate y El Turco, donde la falta de agua potable se ha convertido en un problema sanitario y de desarrollo básico, el Concejo Municipal de Cartagena ha realizado un gesto que, según la concejala Ana Pérez, representa “un paso” importante hacia una sol",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3",
+ "prueba": "velocidad",
+ "segundos": 13.0,
+ "fecha": "2026-12-12T17:14:18",
+ "carga_sistema": 4.0,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 12.975253343582153,
+  "carga_s": 4.558013889,
+  "tokens_entrada": 807,
+  "s_entrada": 4.328048,
+  "tokens_salida": 128,
+  "s_salida": 4.085071
+ },
+ "ram_mb": 1174,
+ "velocidad": {
+  "carga_s": 4.56,
+  "tokens_entrada": 807,
+  "entrada_tps": 186.46,
+  "tokens_salida": 128,
+  "salida_tps": 31.33
+ }
+}

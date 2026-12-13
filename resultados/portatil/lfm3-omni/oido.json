@@ -1,0 +1,61 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "transcribe nota-voz-cotizacion.wav",
+   "ok": true,
+   "nota": "WER 12%: Hola, buenas tardes. Le habla Marta Rojas. Del turco, quería cotizar 40 sacos de cemento y 20 metros de malla rascel. Me los podrían devar e",
+   "wer": 0.121,
+   "segundos": 3.84,
+   "via": "transcriptions"
+  },
+  {
+   "caso": "transcribe aviso-corte-agua.wav",
+   "ok": true,
+   "nota": "WER 7%: atención vecinos de lozarte mañana miércoles se cortará el agua desde las nueve hasta las catorce horas por trabajos en la matriz de la call",
+   "wer": 0.071,
+   "segundos": 2.53,
+   "via": "transcriptions"
+  },
+  {
+   "caso": "nombre Marta Rojas",
+   "ok": true
+  },
+  {
+   "caso": "40 sacos de cemento",
+   "ok": true,
+   "nota": "40"
+  },
+  {
+   "caso": "20 m de malla",
+   "ok": true,
+   "nota": "20"
+  },
+  {
+   "caso": "entrega el jueves",
+   "ok": true
+  }
+ ],
+ "salida": "{\"nombre\": \"Marta Rojas\", \"lugar\": \"La ferretería\", \"productos\": [{\"producto\": \"40 sacos de cemento\", \"cantidad\": 40}, {\"producto\": \"20 metros de malla raschel\", \"cantidad\": 20}], \"dia_entrega\": \"Jueves en la mañana\"}",
+ "transcripciones": {
+  "nota-voz-cotizacion.wav": "Hola, buenas tardes. Le habla Marta Rojas. Del turco, quería cotizar 40 sacos de cemento y 20 metros de malla rascel. Me los podrían devar el jueves en la mañana. Muchas gracias.",
+  "aviso-corte-agua.wav": "atención vecinos de lozarte mañana miércoles se cortará el agua desde las nueve hasta las catorce horas por trabajos en la matriz de la calle los aromos"
+ },
+ "wer_promedio": 0.096,
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "oido",
+ "segundos": 12.1,
+ "fecha": "2026-12-12T16:52:37",
+ "carga_sistema": 4.1,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 12.116988897323608,
+  "carga_s": 0.0,
+  "tokens_entrada": 0,
+  "s_entrada": 0.0,
+  "tokens_salida": 0,
+  "s_salida": 0.0
+ },
+ "ram_mb": 1614
+}

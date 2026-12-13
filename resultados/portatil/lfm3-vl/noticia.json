@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "151 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena, Chile: Nuevo camión aljibe para asegurar agua potable**\n\nEl Concejo Municipal de Cartagena ha aprobado el martes 9 de diciembre la compra de un camión aljibe, con un costo de 85 millones de pesos, financiado por los fondos del Gobierno Regional. Este vehículo, que llegará en marzo de 2027, será destinado a abastecer a 120 familias de Lo Zárate y El Turco, que actualmente carecen de acceso a agua potable.\n\nLa concejala Ana Pérez destacó que, aunque el camión es un paso importante, la solución definitiva reside en el Apro, una iniciativa que promete mejorar la seguridad y la disponibilidad de agua en la comunidad. Con este nuevo recurso, las familias podrán acceder a una fuente confiable de agua, garantizando su salud y bienestar.\n\nLa votación para aprobar la compra fue de 5 votos a favor y 1 abstención, reflejando el apoyo popular a esta medida crucial para la región.",
+ "error": null,
+ "modelo": "lfm3-vl",
+ "prueba": "noticia",
+ "segundos": 10.4,
+ "fecha": "2026-12-12T17:17:37",
+ "carga_sistema": 4.93,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 10.392589330673218,
+  "carga_s": 0.000864244,
+  "tokens_entrada": 206,
+  "s_entrada": 1.886598,
+  "tokens_salida": 214,
+  "s_salida": 8.492164
+ },
+ "ram_mb": 1564
+}

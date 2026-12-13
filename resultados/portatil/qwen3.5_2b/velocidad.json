@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Agua como Eje Definitorio de la Vida en Cartagena: Un Despliegue del Campo y la Esperanza en el Rural**\n\nEn la geografía humana de Colombia, donde la tierra suele hablar en términos de latitud y altura para los que habitan las laderas altas o valles profundos, el agua se ha convertido en una metáfora potente sobre el destino de un pueblo. Para muchas comunidades rurales como Lo Zárate y El Tu",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "velocidad",
+ "segundos": 46.8,
+ "fecha": "2026-12-12T18:45:44",
+ "carga_sistema": 4.41,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 46.81758260726929,
+  "carga_s": 7.203940376,
+  "tokens_entrada": 843,
+  "s_entrada": 22.696633,
+  "tokens_salida": 128,
+  "s_salida": 16.910347
+ },
+ "ram_mb": 2370,
+ "velocidad": {
+  "carga_s": 7.2,
+  "tokens_entrada": 843,
+  "entrada_tps": 37.14,
+  "tokens_salida": 128,
+  "salida_tps": 7.57
+ }
+}

@@ -1,0 +1,12 @@
+[Unit]
+Description=Página del banco de modelos (puerto 8775)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/banco-modelos
+ExecStart=/usr/bin/python3 %h/banco-modelos/servir.py --host 0.0.0.0 --puerto 8775
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

@@ -1,0 +1,26 @@
+{
+ "tag": "d3:2b",
+ "capacidades": [
+  "decision",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "model-q8_0.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "2.4B",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "d3:2b",
+  "nombre": "d3 2B",
+  "autor": "vLLM Semantic Router",
+  "grupo": "decision",
+  "publicado": "2026-10-30",
+  "gb": 3.22
+ }
+}

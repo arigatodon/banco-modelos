@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": false
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "149 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena aprueba compra de camión aljibe para comunidades sin agua**\n\nEl Concejo Municipal de Cartagena aprobó esta martes 9 de diciembre la adquisición de un camión aljibe mediante votación con cinco votos a favor y una abstención. La medida, financiada por el Gobierno Regional, tiene como objetivo abastecer de agua potable a 120 familias residentes en las comunas de Lo Zárate y El Turco, áreas que históricamente han carecido de esta infraestructura básica.\n\nTradicionalmente reservado para el transporte de alimentos o insumos agrícolas, este vehículo será puesto en funcionamiento a partir del mes de marzo de 2027. Durante la sesión, la concejala Ana Pérez destacó que si bien el equipo es una medida intermedia necesaria, «Es un paso, pero la solución definitiva es el APR», indicando su firme postura sobre la urgencia de construir el Acueducto Provincial Regional para garantizar un suministro permanente y estable a la población local.",
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "noticia",
+ "segundos": 43.2,
+ "fecha": "2026-12-12T22:38:50",
+ "carga_sistema": 4.25,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 43.18956899642944,
+  "carga_s": 0.003939656,
+  "tokens_entrada": 219,
+  "s_entrada": 9.487856,
+  "tokens_salida": 210,
+  "s_salida": 33.640161999
+ },
+ "ram_mb": 3666
+}

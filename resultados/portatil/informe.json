@@ -1,0 +1,94 @@
+{
+  "titulo": "Qwen3.5 4B es el que mejor responde; lfm3-omni es el todo terreno rápido",
+  "bajada": "26 modelos de 6B o menos, 11 pruebas con tareas nuestras, medidos el 12-dic-2026 en el portátil (i7-1165G7, 16 GB, sin tarjeta gráfica). En el Rock 5B+ todo va más o menos a la mitad de velocidad (gemma3 4B escribe ~5 t/s allá y 10 acá).",
+  "usos": [
+    {
+      "tarea": "Para todo, si no apura",
+      "usar": "Qwen3.5 4B · 3,3 GB",
+      "por_que": "97 % de promedio: 100 % en noticia, cálculo, herramientas, juego y cotización; 86 % en fotos. Escribe a 10 t/s: una noticia toma ~35 s.",
+      "alternativa": "Qwen3.5 2B (95 %), aunque no es más rápido: 7,6 t/s."
+    },
+    {
+      "tarea": "Para el Rock (medido allá)",
+      "usar": "Gemma4 E2B para texto + lfm3-omni para audio y voz",
+      "por_que": "En el Rock, Gemma4 E2B escribió la noticia más fiel (21 s), clasifica 95 % en 28 s y usa herramientas en 14 s. lfm3-omni es el que escribe más rápido allá (13,7 t/s) y el que mejor escucha y habla. Detalle en Equipo → rock.",
+      "alternativa": "Solo lfm3-omni si importa ocupar poca memoria (2 GB): hace todo, pero en el Rock agregó opinión a la noticia.",
+      "evitar": "Pedirle cuentas a lfm3-omni en el portátil: confundió m³ con litros (7,2 en vez de 720)."
+    },
+    {
+      "tarea": "Redactar noticias (Diario)",
+      "usar": "Gemma4 E2B · 4,6 GB",
+      "por_que": "Leí a mano las 18 noticias del portátil y las 4 del Rock. Gemma4 E2B fue fiel en las dos pasadas, con la cita exacta y sin agregar nada; tarda 26 s en el portátil y 21 s en el Rock. LFM3 1.7B, el que usa hoy el Diario, saca 100 % en el puntaje automático, pero invierte la cita de Ana Pérez, inventa un «Programa Nacional de Agua Potable Sustentable» y dice que llevan «semanas» sin agua.",
+      "alternativa": "lfm3-omni (6 s aquí, 17 s en el Rock): fiel en el portátil (solo puso «el concejal Ana Pérez»), pero en el Rock agregó opinión. Gemma4 E4B redacta mejor y explica bien que el APR es Agua Potable Rural, pero tarda 47 s.",
+      "evitar": "LFM3 1.7B, Qwen3.5 2B (le inventa una declaración al alcalde), Nemotron y qwen3-vl (agregan hechos), gemma3 1B (cambia la cita). Siempre con el filtro de hechos del Diario."
+    },
+    {
+      "tarea": "Clasificar mensajes de vecinos (JSON)",
+      "usar": "Gemma4 E2B",
+      "por_que": "100 %: los 10 mensajes con la categoría y la urgencia correctas. Lee muy rápido (409 t/s).",
+      "alternativa": "minicpm-v4.6 1B o granite4.1 3B (95 %, más livianos).",
+      "evitar": "glm-ocr (40 %: todo lo marca como «seguridad»)."
+    },
+    {
+      "tarea": "Cuentas de la casa (agua, ferretería)",
+      "usar": "Qwen3.5 2B o 4B, Gemma4 E2B o E4B, LFM3",
+      "por_que": "Todos sacaron 100 % en las tres cuentas.",
+      "evitar": "glm-ocr y granite4.2 (0 %). Ojo con bonsai-2 y gemma3 4B: confunden litros con m³ (720.000 en vez de 720), y lfm3-vl calculó $197.640 bien pero respondió 197,64."
+    },
+    {
+      "tarea": "Usar herramientas (WhatsApp, clima, gastos)",
+      "usar": "LFM3 1.7B",
+      "por_que": "100 % y el más rápido (para llamar herramientas sirve; para redactar, no: ver la tarjeta del Diario). También sacan 100 %: Qwen3.5, Gemma4, Nemotron 3 Nano, granite4.1 y bonsai-2 4B.",
+      "evitar": "glm-ocr (no llama ninguna) y bonsai-2 2B (33 %)."
+    },
+    {
+      "tarea": "Programar un juego",
+      "usar": "Qwen3.5 4B",
+      "por_que": "El único con gallinas, huevos y canasta bien dibujados y que se juega de verdad. Tarda ~7 min.",
+      "alternativa": "Gemma4 E4B y Nemotron 3 Nano 4B también hacen juegos que se juegan. El de Qwen3.5 2B se mueve, pero nunca caen huevos.",
+      "evitar": "Los LFM3, minicpm y qwen3-vl: el código falla o la pantalla queda en blanco. El de Gemma4 E2B se dibuja pero nunca parte."
+    },
+    {
+      "tarea": "Mirar fotos de la parcela",
+      "usar": "Qwen3.5 2B o bonsai-2 2B",
+      "por_que": "86 % en las 7 preguntas. bonsai-2 2B pesa solo 0,9 GB, pero tarda 2,5 min en mirar las fotos.",
+      "alternativa": "lfm3-omni si apura: 71 % en 1 minuto.",
+      "evitar": "glm-ocr (29 %). Casi nadie vio la gallina echada en la foto del patio."
+    },
+    {
+      "tarea": "Leer cotizaciones (cotizador)",
+      "usar": "lfm3-omni",
+      "por_que": "100 % en 14 s: cliente, cantidades, precios y total. También sacan 100 %: bonsai-2, Qwen3.5, glm-ocr, gemma3 4B y qwen3-vl.",
+      "evitar": "minicpm-v4.6 (50 %: lee $5.490 como 5,49). Gemma4 se saltó una línea (80 %)."
+    },
+    {
+      "tarea": "Escuchar notas de voz",
+      "usar": "lfm3-omni",
+      "por_que": "100 %: transcribe los dos audios y saca los datos de la nota en 12 s.",
+      "alternativa": "lfm3-audio, Gemma4 E2B y E4B (también 100 %, más lentos)."
+    },
+    {
+      "tarea": "Hablar (texto a voz)",
+      "usar": "lfm3-omni",
+      "por_que": "Casi en tiempo real: 8 s de cálculo para 8 s de voz. Escúchalo en la pestaña Voz.",
+      "alternativa": "lfm3-audio (4 veces más lento).",
+      "evitar": "Esperar a phonon (voz en español): viene solo en MLX y no corre en Linux sin NVIDIA."
+    },
+    {
+      "tarea": "Decidir (System One)",
+      "usar": "tev1 4B",
+      "por_que": "95 % en los 10 mensajes, ~12 s por pregunta.",
+      "alternativa": "kev 0.8B (85 %, 3,7 s) o tev1 0.8B (80 %, 2,2 s) si apura.",
+      "evitar": "d1-omni 600M (67 %, y en fotos no distingue una gallina de una cotización)."
+    }
+  ],
+  "avisos": [
+    "Una sola pasada por prueba, casi siempre a temperatura 0. Como cada prueba tiene pocas preguntas, una respuesta cambia el puntaje entre 10 y 33 puntos.",
+    "El puntaje de la noticia revisa hechos, cifras, muertes, idioma y largo, pero no si cambia una cita o agrega contexto inventado. Eso lo revisé leyendo las 18 noticias, y por eso la recomendación para el Diario no sigue el puntaje.",
+    "El promedio cuenta solo las pruebas que cada modelo puede hacer: uno de solo texto no pierde puntos por no ver fotos.",
+    "El puntaje del juego mezcla revisar el código con abrirlo en un navegador sin red (si arranca sin errores y si se mueve). Lo que vale es jugarlo: botón «▶ Jugar».",
+    "Dos preguntas son discutibles: si el camión de basura que no pasó es urgente (casi todos dicen que sí) y la gallina echada en la foto del patio (cuesta verla).",
+    "Quedaron fuera los paquetes que vienen solo en MLX (phonon, molmo3, pplx-decider-flash, strands-decider, autotrust-jev, d1:2b, d1-omni:2b), porque no corren en Linux sin NVIDIA. Tampoco están d1-2B ni d1-Omni-2B de llama-server, que solo existen en el Rock.",
+    "qwen3-vl 2B se probó en su versión instruct: la de por defecto razona aunque se le pida no hacerlo y se queda sin tokens antes de responder."
+  ]
+}

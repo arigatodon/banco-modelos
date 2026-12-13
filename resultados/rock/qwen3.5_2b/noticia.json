@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "285 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena aprueba compra de camión aljibe: costo alto y fecha aún lejana para beneficiar familias sin agua potable**\n\nEl Concejo Municipal de Cartagena dio su aprobación este martes 9 de diciembre para adquirir un nuevo vehículo aljibe, iniciativa impulsada por la gestión municipal. El contrato finaliza en sumas significativas de 85 millones de pesos, cifra que será cubierta por los recursos del Gobierno Regional ante una posible falta de presupuesto local directo. Este financiamiento representará un apoyo crucial para el abastecimiento del agua potable en localidades cercanas donde se encuentran asentadas las familias Lo Zárate y El Turco, afectadas históricamente por carencias hídricas severas.\n\nEl cargo será destinado fundamentalmente a las 120 familias que no disponen de acceso a fuentes de agua dulce seguras, un problema que afecta directamente su calidad de vida y seguridad alimentaria. La elección de este tipo de flota, conocida por su robustez y facilidad de reparación, refleja una estrategia pragmática para mitigar la escasez en zonas de difícil acceso. Aunque se han registrado 5 votos a favor en el acto de aprobación, un abstentista también manifestó preocupación sobre las limitaciones temporales del proyecto inicial.\n\nEl camión llegará oficialmente en marzo de 2027, lo que coloca la ejecución en una hoja de ruta inminente. La concejala Ana Pérez, líder vocal de la votación, aclaró en el debate que, si bien esta adquisición constituye un avance tangible para resolver el problema parcial de las familias locales, solo es un paso hacia una solución integral a largo plazo. Resaltó que la implementación real y sostenible requerirá la construcción y puesta en marcha del Proyecto Regional de Agua (APR), el proyecto con mayor inversión y perspectiva de retorno económico dentro de los programas regionales.",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "noticia",
+ "segundos": 47.6,
+ "fecha": "2026-12-12T23:17:40",
+ "carga_sistema": 1.47,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 47.56732511520386,
+  "carga_s": 0.00181334,
+  "tokens_entrada": 219,
+  "s_entrada": 3.573437,
+  "tokens_salida": 384,
+  "s_salida": 43.96597
+ },
+ "ram_mb": 2910
+}

@@ -1,0 +1,81 @@
+{
+ "puntaje": 0.95,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 2.77
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": true,
+   "nota": "basura / False (esperado basura / False)",
+   "segundos": 2.92
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": true,
+   "nota": "seguridad / True (esperado seguridad / True)",
+   "segundos": 2.95
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": true,
+   "nota": "caminos / True (esperado caminos / True)",
+   "segundos": 2.89
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 2.92
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": true,
+   "nota": "animales / True (esperado animales / True)",
+   "segundos": 2.95
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 2.86
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 2.74
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": false,
+   "nota": "otro / False (esperado basura / False)",
+   "segundos": 2.68
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": true,
+   "nota": "animales / False (esperado animales / False)",
+   "segundos": 2.87
+  }
+ ],
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "clasificar",
+ "segundos": 28.5,
+ "fecha": "2026-12-12T23:48:10",
+ "carga_sistema": 5.42,
+ "metricas": {
+  "llamadas": 10,
+  "segundos": 28.544466018676758,
+  "carga_s": 0.026860571999999996,
+  "tokens_entrada": 1836,
+  "s_entrada": 21.417634000000003,
+  "tokens_salida": 136,
+  "s_salida": 6.989739999999999
+ },
+ "ram_mb": 406
+}

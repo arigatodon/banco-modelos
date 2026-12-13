@@ -1,0 +1,40 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 39.68
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 35.0
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 28.61
+  }
+ ],
+ "salida": "1. Sumar las áreas: 30 + 25 + 20 = 75 m².\n2. Convertir la lluvia a metros: 12 mm = 0,012 m.\n3. Calcular el volumen total de lluvia: 75 m² × 0,012 m = 0,9 m³.\n4. Convertir a litros (1 m³ = 1000 L): 0,9 × 1000 = 900 L.\n5. Aplicar el 80 % de aprovechamiento: 900 × 0,80 = 720 L.\n\nRESPUESTA: 720\n\n— — —\n\nConsumo diario de gallinas: 14 × 0,25 = 3,5 litros.\nConsumo total diario: 180 + 3,5 = 183,5 litros.\nDías completos: 10.000 ÷ 183,5 ≈ 54,5.\nRESPUESTA: 54\n\n— — —\n\nEl precio total sin descuento es 40 sacos multiplicados por $5.490, lo que da $219.600.\nEl descuento del 10% sobre ese total es $21.960.\nRestando el descuento al precio total ($219.600 - $21.960), el monto final a pagar es $197.640.\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "qwen3.5-35b-a3b-iq4_nl",
+ "prueba": "calculo",
+ "segundos": 103.3,
+ "fecha": "2026-12-13T02:10:37",
+ "carga_sistema": 3.81,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 103.2860894203186,
+  "carga_s": 0.0,
+  "tokens_entrada": 277,
+  "s_entrada": 22.464623,
+  "tokens_salida": 346,
+  "s_salida": 80.67926700000001
+ },
+ "ram_mb": null
+}

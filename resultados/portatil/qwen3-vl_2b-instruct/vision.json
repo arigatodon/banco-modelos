@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.5714285714285714,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 35.82
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 0.55
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 35.65
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 44.22
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto es un **diazinon 60%**. La caja indica que es una **solución tópica**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 1.91
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": false,
+   "nota": "Según la etiqueta, para planteles sanos, se usan **40g** por cada 100 litros de agua.\n\nLa información en la etiqueta dice: \"Planteles estresados: 40g / 100 L de",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 42.46
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "El producto se llama **Biovit Forte** y es un **multivitaminico para animales**.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 3.39
+  }
+ ],
+ "salida": "Una fotografía muestra una estructura de madera y metal que parece ser una cabaña para animales, con una rejilla de metal y una cubierta de tela verde. En el suelo hay una cuchara de plástico, un recipiente blanco y una masa de tierra, y en la parte inferior se ve un animal de pelaje marrón.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "qwen3-vl:2b-instruct",
+ "prueba": "vision",
+ "segundos": 172.9,
+ "fecha": "2026-12-12T20:08:51",
+ "carga_sistema": 4.27,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 172.84776639938354,
+  "carga_s": 2.700069075,
+  "tokens_entrada": 8503,
+  "s_entrada": 151.25346300000004,
+  "tokens_salida": 208,
+  "s_salida": 17.955212
+ },
+ "ram_mb": 2019
+}

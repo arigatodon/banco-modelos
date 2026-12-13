@@ -1,0 +1,25 @@
+{
+ "tag": "gemma3:4b",
+ "capacidades": [
+  "completion",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "gemma3",
+  "families": [
+   "gemma3"
+  ],
+  "parameter_size": "4.3B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "gemma3:4b",
+  "nombre": "Gemma 3 4B (referencia)",
+  "autor": "Google",
+  "grupo": "referencia",
+  "publicado": "2025-03-12",
+  "gb": 3.34
+ }
+}

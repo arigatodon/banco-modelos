@@ -1,0 +1,21 @@
+{
+ "tag": "gemma4-e2b-qat-q4_0",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {},
+ "catalogo": {
+  "tag": "gemma4-e2b-qat-q4_0",
+  "nombre": "Gemma4 E2B QAT Q4_0 (llama.cpp)",
+  "autor": "Google",
+  "grupo": "texto",
+  "gb": 3.35,
+  "gguf": "gemma-4-E2B_q4_0-it.gguf",
+  "openai": "http://127.0.0.1:8096",
+  "capacidades": [
+   "completion",
+   "tools"
+  ]
+ }
+}

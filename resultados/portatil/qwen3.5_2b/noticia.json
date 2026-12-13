@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "204 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena compra su primer camión aljibe para enfrentar escasez de agua: \"Solo es un paso\"**\n\nEl Concejo Municipal de Cartagena aprobó ayer 9 de diciembre, tras una votación de cinco votos a favor y una abstención, la adquisición de un vehículo destinado exclusivamente al transporte de agua potable. Este equipamiento será financiado por los fondos del Gobierno Regional. El objetivo inmediato de esta compra es dotar de recursos para abastecer a las 120 familias vinculadas con las localidades de Lo Zárate y El Turco que carecen actualmente de suministro.\n\nEl camión, cuyo costo asciende a 85 millones de pesos, estará listo para su despliegue en la ruta durante marzo del año 2027. La aprobación representó un esfuerzo conjunto para mejorar la calidad de vida de los vecinos afectados por la falta de agua segura. Sin embargo, el alcalde municipal señaló que la solución definitiva no puede depender únicamente de esta herramienta logística, sino de iniciativas más profundas.\n\n«Es un paso, pero la solución definitiva es el APR», insistió la concejala Ana Pérez en rueda informativa, aclarando que se requiere una estructura integral que contemple tanto infraestructura vial como soluciones a largo plazo para garantizar la continuidad del servicio en todas las áreas del sector.",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "noticia",
+ "segundos": 21.2,
+ "fecha": "2026-12-12T18:46:05",
+ "carga_sistema": 4.57,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 21.157952785491943,
+  "carga_s": 0.001037685,
+  "tokens_entrada": 219,
+  "s_entrada": 3.246851,
+  "tokens_salida": 272,
+  "s_salida": 17.875517
+ },
+ "ram_mb": 2370
+}

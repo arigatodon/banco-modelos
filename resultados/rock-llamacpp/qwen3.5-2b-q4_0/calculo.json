@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.3333333333333333,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": false,
+   "nota": "dijo 1.2e+07 (es 720)",
+   "segundos": 13.97
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": false,
+   "nota": "dijo 1.6617e+06 (es 54)",
+   "segundos": 19.32
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 10.4
+  }
+ ],
+ "salida": "1. Calcular el volumen total de agua caído: $30 \\times 25 \\times 20 = 15,000 \\, \\text{m}^3$.\n2. Calcular el volumen de agua aprovechado: $15,000 \\times 0.80 = 12,000 \\, \\text{m}^3$.\n3. Convertir metros cúbicos a litros (1 m³ = 1,000 L): $12,000 \\times 1,000 = 12,000,000 \\, \\text{L}$.\nRESPUESTA: 12000000\n\n— — —\n\n1. **Calcular el consumo total de la familia:**\n   $180 \\text{ litros/día} \\times 14 \\text{ días} = 2,520 \\text{ litros/día}$\n\n2. **Calcular el consumo total de las gallinas:**\n   $14 \\text{ gallinas} \\times 0,25 \\text{ litros/gallina/día} = 3,5 \\text{ litros/día}$\n\n3. **Calcular el consumo total combinado:**\n   $2,520 \\text{ litros/día} + 3,5 \\text{ litros/día} = 6,02 \\text{ litros/día}$\n\n4. **Calcular los días completos:**\n   Dividimos el volumen total del estanque entre el consumo diario:\n   $10,000 \\div 6,02 \\approx 1,661,695$ días.\n\nRESPUESTA: 1661695\n\n— — —\n\nPrecio por saco: $5,490.\nTotal sin descuento: $5,490 \\times 40 = 219,600$.\nDescuento del 10% sobre el total: $219,600 \\times 0.10 = 21,960$.\nTotal a pagar: $219,600 - 21,960 = 197,640$.\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "qwen3.5-2b-q4_0",
+ "prueba": "calculo",
+ "segundos": 43.7,
+ "fecha": "2026-12-13T01:29:14",
+ "carga_sistema": 4.14,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 43.690826416015625,
+  "carga_s": 0.0,
+  "tokens_entrada": 277,
+  "s_entrada": 4.086048,
+  "tokens_salida": 504,
+  "s_salida": 39.555176
+ },
+ "ram_mb": null
+}

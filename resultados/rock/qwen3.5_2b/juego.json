@@ -1,0 +1,55 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": true
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no\">\n    <title>Atrapa los Huevos</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n  ",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "juego",
+ "segundos": 473.4,
+ "fecha": "2026-12-12T23:27:38",
+ "carga_sistema": 4.17,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 473.3524765968323,
+  "carga_s": 7.912700733,
+  "tokens_entrada": 205,
+  "s_entrada": 2.752935,
+  "tokens_salida": 3831,
+  "s_salida": 462.67595
+ },
+ "ram_mb": 3032,
+ "archivo": "juego.html"
+}

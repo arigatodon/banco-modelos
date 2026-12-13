@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.7142857142857143,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 21.06
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Marrón.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 4.69
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 5.7
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 7.8
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "Basado en la imagen, el producto es **DIAZINON**.\n\nEl porcentaje que dice la caja es **60%**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 15.67
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, en planteles sanos se usan **$20 \\text{ g}$ / $100 \\text{ L}$ de agua**.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 13.79
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "Basado en la imagen, el producto se llama **RIOVIT FORTE**.\n\nSegún la información visible en la etiqueta, es un **MULTIVITAMÍNICO PARA ANIMALES**.\n\nAunque la et",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 15.15
+  }
+ ],
+ "salida": "Esta fotografía muestra el exterior de una estructura de refugio o cobertizo, con una pared de malla metálica en primer plano. El área parece ser un espacio de trabajo o almacenamiento al aire libre, con tierra y algunos objetos dispersos en el suelo.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "gemma4:e4b",
+ "prueba": "vision",
+ "segundos": 97.1,
+ "fecha": "2026-12-12T19:38:04",
+ "carga_sistema": 4.78,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 97.1328673362732,
+  "carga_s": 17.414543745999996,
+  "tokens_entrada": 1253,
+  "s_entrada": 48.51113,
+  "tokens_salida": 212,
+  "s_salida": 30.984135000000002
+ },
+ "ram_mb": 1974
+}

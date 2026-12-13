@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 57.32
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 44.26
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 43.8
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 43.32
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto es **Diazinon**, un insecticida. La caja indica que contiene una concentración del **60%**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 55.2
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, para **planteles sanos** se usan **20 g / 100 L de agua**.\n\nEsto se indica claramente en la sección de \"Dosificación y uso\":\n\n> *Dosificación",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 64.49
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **Biovit Forte**, y está formulado como un **multivitamínico para aves y cerdos**. Es un suplemento veterinario dispersible en agua, indica",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 51.05
+  }
+ ],
+ "salida": "La imagen muestra un pequeño corral o granero de madera con una estructura de techo verde y mallas protectoras, ubicado en un terreno árido y soleado. En el suelo se observan elementos básicos como un bebedero, un plato de comida y un objeto que parece ser un nido o contenedor de tierra, todo bajo la luz intensa del día.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "vision",
+ "segundos": 414.7,
+ "fecha": "2026-12-12T23:09:37",
+ "carga_sistema": 8.92,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 414.73368096351624,
+  "carga_s": 10.230673705,
+  "tokens_entrada": 2638,
+  "s_entrada": 359.360568,
+  "tokens_salida": 270,
+  "s_salida": 44.623138
+ },
+ "ram_mb": 3666
+}

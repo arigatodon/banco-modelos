@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El agua en el campo: una necesidad vital y un paso hacia la solución definitiva**\n\nEn el corazón de Cartagena, donde el sol se refleja en los campos de maíz y el aire huele a tierra mojada, el agua es más que un recurso: es la base sobre la que se construye la vida. Desde la primavera hasta el invierno, los campos de la región dependen de este recurso para que los agricultores puedan cultivar, p",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "velocidad",
+ "segundos": 15.0,
+ "fecha": "2026-12-12T16:27:48",
+ "carga_sistema": 0.42,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 15.002745389938354,
+  "carga_s": 6.321902807,
+  "tokens_entrada": 807,
+  "s_entrada": 4.130399,
+  "tokens_salida": 128,
+  "s_salida": 3.736293
+ },
+ "ram_mb": 1614,
+ "velocidad": {
+  "carga_s": 6.32,
+  "tokens_entrada": 807,
+  "entrada_tps": 195.38,
+  "tokens_salida": 128,
+  "salida_tps": 34.26
+ }
+}

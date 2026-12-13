@@ -1,0 +1,25 @@
+{
+ "tag": "kev:4b-q4_K_M",
+ "capacidades": [
+  "decision"
+ ],
+ "detalles": {
+  "parent_model": "kev-4b-Q4_K_M.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.2B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "kev:4b-q4_K_M",
+  "nombre": "Kev 4B",
+  "autor": "Jared Palmer",
+  "grupo": "decision",
+  "publicado": "2026-10-17",
+  "gb": 2.71
+ }
+}

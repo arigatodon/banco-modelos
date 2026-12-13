@@ -1,0 +1,81 @@
+{
+ "puntaje": 0.9,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 4.94
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": false,
+   "nota": "basura / True (esperado basura / False)",
+   "segundos": 1.57
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": true,
+   "nota": "seguridad / True (esperado seguridad / True)",
+   "segundos": 2.23
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": true,
+   "nota": "caminos / True (esperado caminos / True)",
+   "segundos": 2.07
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 3.12
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": true,
+   "nota": "animales / True (esperado animales / True)",
+   "segundos": 3.92
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 2.86
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 3.54
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": true,
+   "nota": "basura / False (esperado basura / False)",
+   "segundos": 2.92
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": false,
+   "nota": "animales / True (esperado animales / False)",
+   "segundos": 3.07
+  }
+ ],
+ "error": null,
+ "modelo": "granite4.2:3b",
+ "prueba": "clasificar",
+ "segundos": 30.2,
+ "fecha": "2026-12-12T18:34:00",
+ "carga_sistema": 4.07,
+ "metricas": {
+  "llamadas": 10,
+  "segundos": 30.241854906082153,
+  "carga_s": 0.011862396,
+  "tokens_entrada": 2136,
+  "s_entrada": 13.24107,
+  "tokens_salida": 174,
+  "s_salida": 16.831387000000003
+ },
+ "ram_mb": 2657
+}

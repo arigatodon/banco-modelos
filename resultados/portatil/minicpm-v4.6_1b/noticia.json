@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "179 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": false
+  }
+ ],
+ "salida": "La aprobación del Concejo Municipal de Cartagena por el martes 9 de diciembre representa un importante paso en la solución para mejorar la infraestructura hidrática en la provincia. Con un costo de 85 millones de pesos, el camión aljibe será financiado por el Gobierno Regional, lo que indica una medida decidida y comprometida por la comunidad.\n\nEstos recursos will ser utilizados para abastecer a 120 familias de Lo Zárate y El Turco, personas que carecen de agua potable. Esta inversión no solo addresses la necesidad de servicios básicos, sino que también busca mejorar la calidad de vida de la población en estos locales. La votación, con 5 votos a favor y una abstención, sugiere una mayor confianza en la medida adoptada.\n\nEn estacontexto, el camión llegará en marzo de 2027, lo que garantiza la accesibilidad del agua potable a este importante grupo de familias. La concejala Ana Pérez menciona que este paso es crucial, pero la solución definitiva en el APR está a espera, lo que indica que se necesita más tiempo para asegurar unaización completa en la región.",
+ "error": null,
+ "modelo": "minicpm-v4.6:1b",
+ "prueba": "noticia",
+ "segundos": 8.2,
+ "fecha": "2026-12-12T18:08:35",
+ "carga_sistema": 8.69,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 8.178401708602905,
+  "carga_s": 0.004591032,
+  "tokens_entrada": 219,
+  "s_entrada": 1.622469,
+  "tokens_salida": 239,
+  "s_salida": 6.500457
+ },
+ "ram_mb": 667
+}

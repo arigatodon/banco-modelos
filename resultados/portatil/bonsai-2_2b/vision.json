@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 17.9
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "La gallina es de **rojo** (o marrón-rojizo).",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 15.11
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "No.",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 14.2
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "No",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 19.52
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "La caja contiene el producto **Diazinon 60%**.\n\nEn la parte superior de la etiqueta, se puede ver el logo con una letra D azul y el texto \"DIAZINON 60%\" en letr",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 22.78
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, se utilizan **20 g** de suplemento para cada 100 litros de agua.\n\nEsto se puede ver en la sección \"Dosificación y uso\", donde se menciona: \"P",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 17.68
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **BIOVIT FORTE** (o BIOVIT FORT).\n\nEs un suplemento de **vitaminas y minerales** para **animales**.\n\n*   **Para qué animales:** La etiqueta",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 22.67
+  }
+ ],
+ "salida": "Esta foto muestra un pequeño establecimiento para animales, probablemente un cojón o granja, cubierto por una malla de red y con un techo verde. Dentro del pasillo oscuro, se pueden ver elementos como un colchón y un recipiente metálico. En el suelo, hay un plato de agua y un vaso blanco, sugiriendo que es un lugar para la alimentación de animales.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "bonsai-2:2b",
+ "prueba": "vision",
+ "segundos": 148.7,
+ "fecha": "2026-12-12T17:38:35",
+ "carga_sistema": 7.81,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 148.68807864189148,
+  "carga_s": 1.9377143790000004,
+  "tokens_entrada": 2638,
+  "s_entrada": 127.310203,
+  "tokens_salida": 348,
+  "s_salida": 19.212029
+ },
+ "ram_mb": 904
+}

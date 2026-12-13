@@ -1,0 +1,67 @@
+{
+ "puntaje": 0.25,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": false
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": false
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": false
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false,
+   "nota": "se cortó al llegar al límite de 4000 tokens"
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\" />\n  <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\"/>\n  <title>Atrapa los huevos</title>\n  <style>\n    body {\n      font-family: 'Arial', sans-serif;\n      background: #f0f0f0;\n      margin: 0;\n      paddi",
+ "error": null,
+ "modelo": "qwen3-vl:2b-instruct",
+ "prueba": "juego",
+ "segundos": 317.2,
+ "fecha": "2026-12-12T20:05:59",
+ "carga_sistema": 3.89,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 317.2374486923218,
+  "carga_s": 1.940570558,
+  "tokens_entrada": 214,
+  "s_entrada": 1.588608,
+  "tokens_salida": 4000,
+  "s_salida": 313.703058
+ },
+ "ram_mb": 2606,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

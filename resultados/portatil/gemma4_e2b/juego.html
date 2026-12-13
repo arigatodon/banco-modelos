@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Huevos</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 20px;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #e0ffff;
+            cursor: none; /* Ocultar el cursor por defecto, el juego lo manejará */
+        }
+        #game-info {
+            width: 600px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        #game-over-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        #game-over-screen button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="game-info">
+        <div>Puntuación: <span id="score">0</span></div>
+        <div>Vidas: <span id="lives">3</span></div>
+    </div>
+
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+    <div id="game-over-screen">
+        <h1>Fin del Juego</h1>
+        <p>Tu puntuación final fue: <span id="final-score">0</span></p>
+        <button onclick="startGame()">Jugar de Nuevo</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const livesDisplay = document.getElementById('lives');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreDisplay = document.getElementById('final-score');
+
+        // --- Configuración del Juego ---
+        const CANVAS_WIDTH = canvas.width;
+        const CANVAS_HEIGHT = canvas.height;
+
+        let score = 0;
+        let lives = 3;
+        let gameRunning = false;
+        let animationFrameId;
+        let dropSpeed = 2; // Velocidad inicial de caída
+        let spawnRate = 1000; // Tiempo base para generar nuevos huevos (ms)
+        let lastSpawnTime = 0;
+        let dropInterval = 1000; // Intervalo de tiempo para la lógica de caída
+
+        // --- Objetos del Juego ---
+
+        // Gallinas (Generadores de huevos)
+        const chickens = [
+            { x: 50, y: 50, color: 'yellow', size: 20, eggTimer: 0 },
+            { x: 200, y: 50, color: 'yellow', size: 20, eggTimer: 0 },
+            { x: 350, y: 50, color: 'yellow', size: 20, eggTimer: 0 }
+        ];
+
+        // Huevos
+        let eggs = [];
+        const eggRadius = 10;
+
+        // Canasta (Jugador)
+        const basket = {
+            x: CANVAS_WIDTH / 2 - 30,
+            y: CANVAS_HEIGHT - 50,
+            width: 60,
+            height: 20,
+            speed: 10,
+            dx: 0, // Velocidad horizontal
+            dy: 0  // Velocidad vertical
+        };
+
+        // --- Funciones de Dibujo ---
+
+        function drawChickens() {
+            chickens.forEach(chicken => {
+                // Cuerpo (Círculo)
+                ctx.fillStyle = chicken.color;
+                ctx.beginPath();
+                ctx.arc(chicken.x, chicken.y, chicken.size, 0, Math.PI * 2);
+                ctx.fill();
+
+                // Pico (Triángulo simple)
+                ctx.fillStyle = 'orange';
+                ctx.beginPath();
+                ctx.moveTo(chicken.x, chicken.y - chicken.size);
+                ctx.lineTo(chicken.x + chicken.size / 2, chicken.y - chicken.size - 5);
+                ctx.lineTo(chicken.x - chicken.size / 2, chicken.y - chicken.size - 5);
+                ctx.closePath();
+                ctx.fill();
+            });
+        }
+
+        function drawBasket() {
+            ctx.fillStyle = 'brown';
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+        }
+
+        function drawEggs() {
+            eggs.forEach(egg => {
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(egg.x, egg.y, eggRadius, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+        }
+
+        // --- Lógica del Juego ---
+
+        function spawnEgg() {
+            const x = Math.random() * (CANVAS_WIDTH - 2 * eggRadius) + eggRadius;
+            const y = 20 + Math.random() * (CANVAS_HEIGHT - 100); // Asegurar que no spawnee muy arriba
+            eggs.push({
+                x: x,
+                y: y,
+                radius: eggRadius,
+                speed: dropSpeed + Math.random() * 1.5 // Velocidad ligeramente variable
+            });
+        }
+
+        function updateEggs() {
+            const newEggs = [];
+            const groundLevel = CANVAS_HEIGHT - 20;
+
+            eggs.forEach(egg => {
+                egg.y += egg.speed;
+
+                // 1. Comprobar colisión con la canasta
+                if (
+                    egg.x > basket.x &&
+                    egg.x < basket.x + basket.width &&
+                    egg.y + egg.radius > basket.y &&
+                    egg.y < basket.y + basket.height
+                ) {
+                    // Huevo atrapado
+                    score++;
+                    scoreDisplay.textContent = score;
+                    // Aumentar velocidad si es necesario (cada 10 puntos)
+                    if (score % 10 === 0 && dropSpeed < 10) {
+                        dropSpeed += 0.5;
+                        console.log("Velocidad aumentada:", dropSpeed);
+                    }
+                    // Eliminar el huevo
+                } else if (egg.y > groundLevel) {
+                    // Huevo cayó al suelo
+                    lives--;
+                    livesDisplay.textContent = lives;
+                    if (lives <= 0) {
+                        endGame();
+                        return; // Detener el procesamiento de este huevo
+                    }
+                    // Eliminar el huevo
+                } else {
+                    // El huevo sigue cayendo
+                    newEggs.push(egg);
+                }
+            });
+            eggs = newEggs;
+        }
+
+        function updateBasket() {
+            // Aplicar movimiento basado en la velocidad
+            basket.x += basket.dx;
+            basket.y += basket.dy;
+
+            // Limitar el movimiento dentro del canvas
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > CANVAS_WIDTH) basket.x = CANVAS_WIDTH - basket.width;
+            if (basket.y < 0) basket.y = 0;
+            if (basket.y + basket.height > CANVAS_HEIGHT) basket.y = CANVAS_HEIGHT - basket.height;
+        }
+
+        function updateGameLogic(deltaTime) {
+            // Lógica de generación de huevos basada en tiempo
+            if (Date.now() - lastSpawnTime > spawnRate) {
+                spawnEgg();
+                lastSpawnTime = Date.now();
+            }
+
+            // Actualizar la caída de los huevos
+            updateEggs();
+        }
+
+        // --- Bucle Principal del Juego ---
+
+        function gameLoop(timestamp) {
+            if (!gameRunning) return;
+
+            // 1. Actualizar Lógica
+            updateGameLogic();
+            updateBasket();
+
+            // 2. Dibujar
+            clearCanvas();
+            drawChickens();
+            drawEggs();
+            drawBasket();
+
+            // 3. Pedir siguiente frame
+            animationFrameId = requestAnimationFrame(gameLoop);
+        }
+
+        function startGame() {
+            // Resetear variables
+            score = 0;
+            lives = 3;
+            dropSpeed = 2;
+            spawnRate = 1000;
+            eggs = [];
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = lives;
+            gameOverScreen.style.display = 'none';
+
+            gameRunning = true;
+            lastSpawnTime = Date.now();
+            
+            // Iniciar el bucle de juego
+            if (animationFrameId) {
+                cancelAnimationFrame(animationFrameId);
+            }
+            gameLoop(Date.now());
+        }
+
+        function endGame() {
+            gameRunning = false;
+            cancelAnimationFrame(animationFrameId);
+
+            // Mostrar pantalla de fin de juego
+            finalScoreDisplay.textContent = score;
+            gameOverScreen.style.display = 'block';
+        }
+
+        // --- Manejo de Input (Teclado y Mouse/Touch) ---
+
+        // Control de la canasta mediante eventos de movimiento
+        let isDragging = false;
+
+        function handleMouseMove(event) {
+            if (!gameRunning) return;
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = event.clientX - rect.left;
+            
+            // Calcular la posición relativa al canvas
+            const relativeX = mouseX;
+
+            // Mover la canasta (simplificado: mover el centro de la canasta)
+            basket.x = relativeX - basket.width / 2;
+            
+            // Asegurar límites
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > CANVAS_WIDTH) basket.x = CANVAS_WIDTH - basket.width;
+        }
+
+        function handleTouchMove(event) {
+            if (!gameRunning || event.touches.length === 0) return;
+            event.preventDefault();
+            const touch = event.touches[0];
+            const rect = canvas.getBoundingClientRect();
+            const touchX = touch.clientX - rect.left;
+            
+            basket.x = touchX - basket.width / 2;
+
+            // Asegurar límites
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > CANVAS_WIDTH) basket.x = CANVAS_WIDTH - basket.width;
+        }
+
+        function handleMouseDown(event) {
+            if (!gameRunning) return;
+            isDragging = true;
+            // Inicializar la posición de arrastre
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = event.clientX - rect.left;
+            basket.x = mouseX - basket.width / 2;
+        }
+
+        function handleMouseUp() {
+            isDragging = false;
+        }
+
+        // Asignar Listeners
+        canvas.addEventListener('mousemove', handleMouseMove);
+        canvas.addEventListener('mousedown', handleMouseDown);
+        canvas.addEventListener('mouseup', handleMouseUp);
+        canvas.addEventListener('mouseout', handleMouseUp); // Detener arrastre si sale del canvas
+
+        canvas.addEventListener('touchmove', handleTouchMove);
+        canvas.addEventListener('touchstart', handleMouseDown);
+        canvas.addEventListener('touchend', handleMouseUp);
+
+
+        // Control de movimiento por teclado (Flechas)
+        document.addEventListener('keydown', (e) => {
+            if (!gameRunning) return;
+            
+            let dx = 0;
+            let dy = 0;
+
+            switch (e.key) {
+                case 'ArrowLeft':
+                    dx = -basket.speed;
+                    break;
+                case 'ArrowRight':
+                    dx = basket.speed;
+                    break;
+                case 'ArrowUp':
+                    dy = -basket.speed;
+                    break;
+                case 'ArrowDown':
+                    dy = basket.speed;
+                    break;
+                default:
+                    return;
+            }
+            e.preventDefault(); // Previene el scroll de la página
+            
+            // Aplicar el movimiento directamente (el updateBasket se encargará de la actualización visual)
+            basket.dx = dx;
+            basket.dy = dy;
+        });
+
+        // Inicializar el juego al cargar
+        window.onload = () => {
+            // Dibujar el estado inicial antes de empezar
+            clearCanvas();
+            drawChickens();
+            drawBasket();
+            
+            // Mostrar instrucciones (opcional, pero útil)
+            console.log("Presiona las flechas o arrastra la canasta para moverla.");
+        };
+
+    </script>
+</body>
+</html>

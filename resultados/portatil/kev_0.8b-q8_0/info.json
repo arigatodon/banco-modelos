@@ -1,0 +1,25 @@
+{
+ "tag": "kev:0.8b-q8_0",
+ "capacidades": [
+  "decision"
+ ],
+ "detalles": {
+  "parent_model": "kev-0.8b-Q8_0.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "752.92M",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "kev:0.8b-q8_0",
+  "nombre": "Kev 0.8B",
+  "autor": "Jared Palmer",
+  "grupo": "decision",
+  "publicado": "2026-10-17",
+  "gb": 0.81
+ }
+}

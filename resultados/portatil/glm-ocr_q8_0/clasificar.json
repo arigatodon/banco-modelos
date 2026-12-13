@@ -1,0 +1,81 @@
+{
+ "puntaje": 0.4,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": false,
+   "nota": "seguridad / True (esperado agua / True)",
+   "segundos": 2.37
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": false,
+   "nota": "basura / True (esperado basura / False)",
+   "segundos": 0.85
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": true,
+   "nota": "seguridad / True (esperado seguridad / True)",
+   "segundos": 0.91
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": false,
+   "nota": "seguridad / True (esperado caminos / True)",
+   "segundos": 0.84
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": false,
+   "nota": "seguridad / True (esperado otro / False)",
+   "segundos": 0.87
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": false,
+   "nota": "seguridad / True (esperado animales / True)",
+   "segundos": 0.92
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": false,
+   "nota": "seguridad / True (esperado otro / False)",
+   "segundos": 0.8
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": false,
+   "nota": "seguridad / True (esperado agua / True)",
+   "segundos": 0.84
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": false,
+   "nota": "basura / True (esperado basura / False)",
+   "segundos": 0.81
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": false,
+   "nota": "seguridad / True (esperado animales / False)",
+   "segundos": 0.88
+  }
+ ],
+ "error": null,
+ "modelo": "glm-ocr:q8_0",
+ "prueba": "clasificar",
+ "segundos": 10.1,
+ "fecha": "2026-12-12T18:15:16",
+ "carga_sistema": 6.37,
+ "metricas": {
+  "llamadas": 10,
+  "segundos": 10.091466665267944,
+  "carga_s": 0.01743381,
+  "tokens_entrada": 2169,
+  "s_entrada": 5.08066,
+  "tokens_salida": 154,
+  "s_salida": 4.891812
+ },
+ "ram_mb": 1538
+}

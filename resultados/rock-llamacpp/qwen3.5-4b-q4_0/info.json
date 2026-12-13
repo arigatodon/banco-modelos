@@ -1,0 +1,21 @@
+{
+ "tag": "qwen3.5-4b-q4_0",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {},
+ "catalogo": {
+  "tag": "qwen3.5-4b-q4_0",
+  "nombre": "Qwen3.5 4B Q4_0 (llama.cpp)",
+  "autor": "Alibaba",
+  "grupo": "texto",
+  "gb": 2.58,
+  "gguf": "Qwen3.5-4B-Q4_0.gguf",
+  "openai": "http://127.0.0.1:8096",
+  "capacidades": [
+   "completion",
+   "tools"
+  ]
+ }
+}

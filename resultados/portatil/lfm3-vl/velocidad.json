@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "El agua es esencial para la vida, y la falta de acceso a ella puede tener consecuencias graves. En el campo, especialmente en zonas rurales o marginadas, muchas familias no tienen acceso a agua potable. Esto afecta su salud, su producción agrícola y su calidad de vida. Es importante que las autoridades gubernamentales y los consejos municipales prioricen la disposición de recursos para mejorar la ",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-vl",
+ "prueba": "velocidad",
+ "segundos": 22.7,
+ "fecha": "2026-12-12T17:17:26",
+ "carga_sistema": 5.26,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 22.677006006240845,
+  "carga_s": 13.388443669,
+  "tokens_entrada": 807,
+  "s_entrada": 4.456458,
+  "tokens_salida": 128,
+  "s_salida": 4.827355
+ },
+ "ram_mb": 1564,
+ "velocidad": {
+  "carga_s": 13.39,
+  "tokens_entrada": 807,
+  "entrada_tps": 181.09,
+  "tokens_salida": 128,
+  "salida_tps": 26.52
+ }
+}

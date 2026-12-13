@@ -1,0 +1,25 @@
+{
+ "tag": "tev1:0.8b",
+ "capacidades": [
+  "decision"
+ ],
+ "detalles": {
+  "parent_model": "tev1:0.8b-q8_0",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "772.85M",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "tev1:0.8b",
+  "nombre": "Tev1 0.8B",
+  "autor": "Together AI",
+  "grupo": "decision",
+  "publicado": "2026-10-14",
+  "gb": 0.83
+ }
+}

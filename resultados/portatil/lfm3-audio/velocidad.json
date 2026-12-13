@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "El agua en el campo es un recurso esencial para la supervivencia y el bienestar de las comunidades rurales, especialmente en regiones como Cartagena, donde la disponibilidad de agua potable es limitada. Según los datos proporcionados, el Concejo Municipal de Cartagena ha tomado una medida importante para abordar este problema: la compra de un camión aljibe con un costo de 85 millones de pesos, fin",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-audio",
+ "prueba": "velocidad",
+ "segundos": 15.2,
+ "fecha": "2026-12-12T20:09:54",
+ "carga_sistema": 4.35,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 15.24293327331543,
+  "carga_s": 5.412901367,
+  "tokens_entrada": 807,
+  "s_entrada": 4.99903,
+  "tokens_salida": 128,
+  "s_salida": 4.826481
+ },
+ "ram_mb": 1614,
+ "velocidad": {
+  "carga_s": 5.41,
+  "tokens_entrada": 807,
+  "entrada_tps": 161.43,
+  "tokens_salida": 128,
+  "salida_tps": 26.52
+ }
+}

@@ -1,0 +1,29 @@
+{
+ "tag": "lfm3-omni",
+ "capacidades": [
+  "audio",
+  "completion",
+  "speech",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "LFM3-Omni-2B-Q4_K_M.gguf",
+  "format": "gguf",
+  "family": "lfm3",
+  "families": [
+   "lfm3"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "lfm3-omni",
+  "nombre": "LFM3-Omni 2B",
+  "autor": "Liquid AI",
+  "grupo": "audio",
+  "publicado": "2026-10-29",
+  "gb": 2.05
+ }
+}

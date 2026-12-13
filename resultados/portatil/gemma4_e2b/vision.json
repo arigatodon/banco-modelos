@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.5714285714285714,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 16.13
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "La gallina es de color **marrón/rojizo**.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 3.32
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 3.65
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 3.56
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "Basado en la imagen, el producto es **DIAZINON TÓPICA**.\n\nEl porcentaje que dice la caja es **60%**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 5.49
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": false,
+   "nota": "Según la etiqueta, se usan **120 gramos** por cada 100 litros de agua en planteles sanos.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 7.62
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "Basado en la imagen, el producto se llama **MULTIVITAMÍNICO FORTE**.\n\nEs un **suplemento vitamínico** destinado a **animales** (como se indica en el texto: \"MUL",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 14.61
+  }
+ ],
+ "salida": "Esta foto muestra una estructura de refugio o cobertizo con paredes de madera y un techo verde. En el suelo hay tierra y algunos objetos, incluyendo un recipiente de plástico y un trozo de material marrón.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "vision",
+ "segundos": 70.7,
+ "fecha": "2026-12-12T19:21:23",
+ "carga_sistema": 5.08,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 70.65329885482788,
+  "carga_s": 13.78608625,
+  "tokens_entrada": 1253,
+  "s_entrada": 32.071938,
+  "tokens_salida": 183,
+  "s_salida": 24.603708999
+ },
+ "ram_mb": 1083
+}

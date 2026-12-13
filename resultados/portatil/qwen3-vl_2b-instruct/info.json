@@ -1,0 +1,28 @@
+{
+ "tag": "qwen3-vl:2b-instruct",
+ "capacidades": [
+  "completion",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "dhiltgen/qwen3-vl:2b-instruct-q4_K_M-llamacpp",
+  "format": "gguf",
+  "family": "qwen3vl",
+  "families": [
+   "qwen3vl",
+   "clip"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "qwen3-vl:2b-instruct",
+  "nombre": "Qwen3-VL 2B Instruct",
+  "autor": "Alibaba",
+  "grupo": "vision",
+  "publicado": "2026-10-20",
+  "gb": 1.89
+ }
+}

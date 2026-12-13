@@ -1,0 +1,26 @@
+{
+ "tag": "d1:3b",
+ "capacidades": [
+  "decision",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "d1:3b-q8_0",
+  "format": "gguf",
+  "family": "lfm2",
+  "families": [
+   "lfm2"
+  ],
+  "parameter_size": "2.7B",
+  "quantization_level": "Q8_0",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "d1:3b",
+  "nombre": "d1 3B (Ollama)",
+  "autor": "Liquid AI",
+  "grupo": "decision",
+  "publicado": "2026-10-27",
+  "gb": 3.73
+ }
+}

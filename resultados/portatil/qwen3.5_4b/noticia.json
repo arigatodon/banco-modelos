@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "152 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena compra camión aljibe para abastecer zonas sin agua**\n\nEl Concejo Municipal de Cartagena aprobó este martes 9 de diciembre la adquisición de un camión aljibe mediante una votación en la que salieron 5 votos a favor y 1 abstención. El proyecto, financiado por el Gobierno Regional con un costo total de 85 millones de pesos, permitirá transportar agua potable a más de 120 familias residentes en las localidades de Lo Zárate y El Turco, que actualmente carecen de este servicio esencial.\n\nSegún la concejala Ana Pérez, quien participó en los debates públicos, se trata de una medida inmediata para aliviar la situación actual de estas comunidades aisladas: «Es un paso, pero la solución definitiva es el APR». Aunque la infraestructura completa aún no está lista, el transporte de agua mediante el nuevo vehículo llegará a las zonas beneficiarias en marzo de 2027, garantizando el suministro mientras se aguardan los cronogramas mayores.",
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "noticia",
+ "segundos": 35.7,
+ "fecha": "2026-12-12T16:34:43",
+ "carga_sistema": 4.04,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 35.7264723777771,
+  "carga_s": 0.002043209,
+  "tokens_entrada": 219,
+  "s_entrada": 9.494164,
+  "tokens_salida": 217,
+  "s_salida": 26.174566
+ },
+ "ram_mb": 3145
+}

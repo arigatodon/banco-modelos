@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El agua en el campo: una necesidad urgente que el Concejo Municipal de Cartagena ha reconocido**\n\nEn el corazón de la provincia de Cartagena, donde la tierra se extiende como un lienzo de verde y el cielo se abre a infinito, el agua es el elemento que da vida a cada rincón. Desde la primavera hasta el verano, la lluvia que cae sobre los campos de la comarca se transforma en ríos que fluyen por l",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-omni-q4_0",
+ "prueba": "velocidad",
+ "segundos": 23.0,
+ "fecha": "2026-12-13T01:21:40",
+ "carga_sistema": 1.24,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 23.03050923347473,
+  "carga_s": 0.0,
+  "tokens_entrada": 807,
+  "s_entrada": 11.467639,
+  "tokens_salida": 128,
+  "s_salida": 11.558248
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 807,
+  "entrada_tps": 70.37,
+  "tokens_salida": 128,
+  "salida_tps": 11.07
+ }
+}

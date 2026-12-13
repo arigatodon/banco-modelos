@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm2.5-8b-a1b-q4_0",
+ "prueba": "velocidad",
+ "segundos": 24.1,
+ "fecha": "2026-12-13T01:37:19",
+ "carga_sistema": 4.34,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 24.075645208358765,
+  "carga_s": 0.0,
+  "tokens_entrada": 805,
+  "s_entrada": 15.153979,
+  "tokens_salida": 128,
+  "s_salida": 8.918104
+ },
+ "ram_mb": null,
+ "velocidad": {
+  "carga_s": 0.0,
+  "tokens_entrada": 805,
+  "entrada_tps": 53.12,
+  "tokens_salida": 128,
+  "salida_tps": 14.35
+ }
+}

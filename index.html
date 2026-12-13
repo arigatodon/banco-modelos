@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Banco de modelos chicos</title>
+<meta name="claude:search" content="Tablero que compara modelos de lenguaje pequeños (6B o menos) corriendo en un computador sin tarjeta gráfica. Muestra conclusiones de cuál usar para cada tarea, una tabla de puntajes con colores, un gráfico de calidad contra velocidad y las respuestas de cada modelo: noticias, clasificación, cálculos, juegos que se pueden jugar, fotos, lectura de documentos, audio y voz. Es un benchmark o leaderboard de LLM locales.">
+<style>
+.viz-root {
+  color-scheme: light;
+  --plano: #f9f9f9; --superficie: #ffffff; --tinta: #191919; --tinta-2: #666666;
+  --grilla: #e7e7e7; --eje: #c2c2c2; --borde: rgba(11,11,11,0.10);
+  --serie-1: #257de0; --serie-2: #f47230;
+  --bueno: #006c10; --malo: #dc3c3d; --aviso-fondo: #fff4dc;
+  --s100: #cce3fd; --s200: #9dc8f7; --s300: #6aabf1; --s450: #257de0; --s600: #1757ac;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme=light]) .viz-root {
+    color-scheme: dark;
+    --plano: #0b0b0b; --superficie: #191919; --tinta: #efefef; --tinta-2: #9c9c9c;
+    --grilla: #303030; --eje: #474747; --borde: rgba(255,255,255,0.10);
+    --serie-1: #338ced; --serie-2: #e76624;
+    --bueno: #53c556; --malo: #eb6263; --aviso-fondo: #3a2d10;
+    --s100: #0e3d7e; --s200: #0f4a96; --s300: #1b64be; --s450: #338ced; --s600: #84b9f3;
+  }
+}
+:root[data-theme=dark] .viz-root {
+    color-scheme: dark;
+    --plano: #0b0b0b; --superficie: #191919; --tinta: #efefef; --tinta-2: #9c9c9c;
+    --grilla: #303030; --eje: #474747; --borde: rgba(255,255,255,0.10);
+    --serie-1: #338ced; --serie-2: #e76624;
+    --bueno: #53c556; --malo: #eb6263; --aviso-fondo: #3a2d10;
+    --s100: #0e3d7e; --s200: #0f4a96; --s300: #1b64be; --s450: #338ced; --s600: #84b9f3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: var(--plano); color: var(--tinta); line-height: 1.45; }
+main { max-width: 1280px; margin: 0 auto; padding: 24px 20px 64px; }
+h1 { font-size: 26px; margin: 0 0 4px; letter-spacing: -0.01em; }
+h2 { font-size: 18px; margin: 0 0 12px; }
+h3 { font-size: 15px; margin: 0 0 8px; }
+.sub { color: var(--tinta-2); font-size: 14px; }
+.tarjeta { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 18px; margin-top: 18px; }
+.fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.filtros { margin-top: 18px; }
+button, select { font: inherit; color: inherit; }
+.chip { border: 1px solid var(--borde); background: var(--superficie); border-radius: 999px; padding: 5px 12px; cursor: pointer; font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--tinta); color: var(--superficie); border-color: var(--tinta); }
+select { border: 1px solid var(--borde); background: var(--superficie); border-radius: 8px; padding: 5px 8px; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 18px; }
+.tile { background: var(--superficie); border: 1px solid var(--borde); border-radius: 12px; padding: 14px 16px; }
+.tile .k { color: var(--tinta-2); font-size: 13px; }
+.tile .v { font-size: 24px; font-weight: 600; margin-top: 2px; }
+.tile .d { color: var(--tinta-2); font-size: 13px; }
+/* tabla */
+.envoltura { overflow-x: auto; }
+table { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+th, td { padding: 6px 8px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--grilla); }
+th { font-weight: 600; color: var(--tinta-2); cursor: pointer; user-select: none; position: sticky; top: 0; background: var(--superficie); }
+th:first-child, td:first-child { text-align: left; position: sticky; left: 0; background: var(--superficie); }
+th[aria-sort] { color: var(--tinta); }
+td { font-variant-numeric: tabular-nums; }
+td.celda { padding: 2px; }
+td.celda span { display: block; border-radius: 4px; padding: 4px 6px; text-align: center; min-width: 46px; }
+.nombre-modelo { font-weight: 600; }
+.grupo { color: var(--tinta-2); font-size: 12px; }
+.err { color: var(--malo); }
+/* gráficos */
+.graficos { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 18px; }
+@media (max-width: 900px) { .graficos { grid-template-columns: 1fr; } }
+svg text { fill: var(--tinta-2); font-size: 11px; font-family: inherit; }
+svg .etq { fill: var(--tinta); font-size: 11px; }
+.tooltip { position: fixed; pointer-events: none; background: var(--superficie); border: 1px solid var(--borde); border-radius: 8px; padding: 8px 10px; font-size: 12px; box-shadow: 0 4px 16px rgba(0,0,0,.12); z-index: 10; display: none; }
+.tooltip b { font-size: 14px; }
+/* detalle */
+.pestanas { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--grilla); padding-bottom: 10px; }
+.tarjetas { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; margin-top: 14px; }
+.salida { border: 1px solid var(--borde); border-radius: 10px; padding: 12px; background: var(--superficie); }
+.salida header { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.puntaje { font-weight: 600; }
+.texto { white-space: pre-wrap; font-size: 13px; max-height: 260px; overflow: auto; background: var(--plano); border-radius: 8px; padding: 8px 10px; margin-top: 8px; }
+ul.casos { list-style: none; padding: 0; margin: 8px 0 0; font-size: 13px; }
+ul.casos li { padding: 2px 0; }
+ul.casos .nota { color: var(--tinta-2); }
+.si::before { content: "✓ "; color: var(--bueno); font-weight: 700; }
+.no::before { content: "✗ "; color: var(--malo); font-weight: 700; }
+.metr { color: var(--tinta-2); font-size: 12px; margin-top: 6px; }
+.estrellas { display: inline-flex; gap: 2px; }
+.estrellas button { border: 0; background: none; cursor: pointer; font-size: 18px; padding: 0 1px; color: var(--eje); line-height: 1; }
+.estrellas button.on { color: #f2a600; }
+.juego-marco { width: 100%; aspect-ratio: 4 / 3; border: 1px solid var(--borde); border-radius: 8px; margin-top: 8px; background: #fff; }
+.boton { border: 1px solid var(--borde); background: var(--superficie); border-radius: 8px; padding: 5px 10px; cursor: pointer; font-size: 13px; }
+.boton.prim { background: var(--tinta); color: var(--superficie); }
+.imgs { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+.imgs figure { margin: 0; font-size: 12px; color: var(--tinta-2); max-width: 150px; }
+.imgs img { width: 150px; height: 150px; object-fit: cover; border-radius: 8px; display: block; }
+.aviso { background: var(--aviso-fondo); border-radius: 10px; padding: 10px 14px; font-size: 14px; margin-top: 14px; }
+audio { width: 100%; margin-top: 8px; }
+.leyenda { display: flex; gap: 14px; font-size: 12px; color: var(--tinta-2); align-items: center; flex-wrap: wrap; }
+.leyenda i { display: inline-block; width: 22px; height: 12px; border-radius: 3px; vertical-align: -2px; margin-right: 4px; }
+.informe h2 { font-size: 22px; line-height: 1.2; }
+.usos { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 14px; }
+.uso { border: 1px solid var(--borde); border-radius: 10px; padding: 12px 14px; background: var(--plano); }
+.uso h3 { margin: 0 0 4px; color: var(--tinta-2); font-weight: 600; font-size: 14px; }
+.uso .usar { font-size: 17px; font-weight: 650; margin: 0 0 4px; }
+.uso p { margin: 4px 0; font-size: 14px; }
+.uso .et { color: var(--tinta-2); }
+.informe ul { font-size: 14px; padding-left: 20px; }
+.informe h3.tt { margin: 18px 0 2px; font-size: 16px; }
+.informe .tabla-inf th { cursor: default; }
+.informe .tabla-inf td.mejor { font-weight: 700; }
+details summary { cursor: pointer; color: var(--tinta-2); font-size: 13px; }
+</style>
+</head>
+<body class="viz-root">
+<main>
+  <h1>Banco de modelos chicos</h1>
+  <div class="sub" id="meta">Cargando resultados…</div>
+
+  <section class="tarjeta informe" id="informe" hidden></section>
+
+  <div class="filtros fila">
+    <label class="sub">Equipo <select id="equipo"></select></label>
+    <span class="sub" style="margin-left:8px">Mostrar:</span>
+    <div class="fila" id="grupos"></div>
+  </div>
+
+  <div class="tiles" id="tiles"></div>
+
+  <section class="tarjeta">
+    <h2>Todos los puntajes</h2>
+    <p class="sub" style="margin:0 0 10px">Cada celda es el % de aciertos de la prueba (clic en una columna para ordenar). «Escribe» y «Lee» son tokens por segundo; «Carga» es lo que tarda en despertar el modelo.</p>
+    <div class="leyenda" id="leyenda-tabla"></div>
+    <div class="envoltura" style="margin-top:8px"><table id="tabla"></table></div>
+  </section>
+
+  <section class="graficos">
+    <div class="tarjeta">
+      <h2>Calidad contra velocidad</h2>
+      <p class="sub" style="margin:0 0 6px">Arriba a la derecha = bueno y rápido. Solo los modelos que escriben texto.</p>
+      <div id="dispersion"></div>
+    </div>
+    <div class="tarjeta">
+      <h2>Velocidad de escritura</h2>
+      <p class="sub" style="margin:0 0 6px">Tokens por segundo al escribir (≈ ¾ de palabra cada uno).</p>
+      <div id="barras"></div>
+    </div>
+  </section>
+
+  <section class="tarjeta">
+    <h2>Lo que respondió cada modelo</h2>
+    <div class="pestanas" id="pestanas"></div>
+    <div id="detalle"></div>
+  </section>
+</main>
+<div class="tooltip" id="tooltip"></div>
+
+<script>
+'use strict';
+const $ = s => document.querySelector(s);
+const el = (tag, clase, texto) => { const e = document.createElement(tag); if (clase) e.className = clase; if (texto != null) e.textContent = texto; return e; };
+const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for (const [k, v] of Object.entries(attrs || {})) e.setAttribute(k, v); return e; };
+const css = v => getComputedStyle(document.body).getPropertyValue(v).trim();
+
+const GRUPOS = { texto: 'Texto', vision: 'Visión', audio: 'Audio y voz', decision: 'Decisión', referencia: 'Referencia' };
+const COLUMNAS = ['noticia', 'clasificar', 'calculo', 'herramientas', 'juego', 'vision', 'ocr', 'oido', 'decision'];
+const CORTO = { noticia: 'Noticia', clasificar: 'Clasificar', calculo: 'Cálculo', herramientas: 'Herram.', juego: 'Juego', vision: 'Fotos', ocr: 'Cotización', oido: 'Oído', decision: 'Decidir', voz: 'Voz' };
+const EXPLICA = {
+  velocidad: 'Mismo pedido para todos: leer ~800 tokens y escribir 128.',
+  noticia: 'Redactar una noticia corta con datos dados (ficticios). Revisa que estén los hechos, que no invente cifras ni muertos, el largo y el idioma.',
+  clasificar: '10 mensajes de vecinos → JSON con categoría (agua, basura, seguridad, caminos, animales, otro) y si es urgente.',
+  calculo: 'Tres cuentas de la casa: agua de lluvia en techos, días que dura el estanque, precio con descuento.',
+  herramientas: 'Tres pedidos que deben convertirse en la llamada correcta: enviar mensaje, consultar clima, anotar gasto.',
+  juego: '«Atrapa los huevos» en un solo HTML. Las revisiones automáticas miran el código; la prueba real es jugarlo.',
+  vision: 'Preguntas sobre 4 fotos reales de la parcela: contar gallinas, color, sí/no, leer etiquetas.',
+  ocr: 'Leer una cotización de ferretería (imagen) y devolverla como JSON: cliente, ítems, precios y total.',
+  oido: 'Transcribir dos audios en español (WER = % de palabras erradas) y sacar los datos de una nota de voz.',
+  voz: 'Leer en voz alta una frase en español. Escucha y ponle nota.',
+  decision: 'Modelos de decisión (System One): los mismos 10 mensajes de vecinos y, si ven, ¿hay gallina en la foto?',
+};
+const VISION_IMGS = ['gallina-nidal.jpg', 'patio-gallinero.jpg', 'caja-diazinon.jpg', 'etiqueta-biovit.jpg', 'cotizacion.png'];
+
+let RES = null, EQUIPO = null, FILTRO = 'todos', ORDEN = { col: 'promedio', dir: -1 }, PESTANA = 'noticia', NOTAS = {};
+
+/* ───────── carga ───────── */
+async function json(url) { const r = await fetch(url, { cache: 'no-store' }); if (!r.ok) throw new Error(`${r.status} ${url}`); return r.json(); }
+
+async function iniciar() {
+  let equipos = [];
+  try { equipos = await json('resultados/equipos.json'); } catch { /* sin lista */ }
+  if (!equipos.length) { $('#meta').textContent = 'Todavía no hay resultados.'; return; }
+  const sel = $('#equipo');
+  sel.replaceChildren(...equipos.map(e => new Option(e, e)));
+  const pedido = new URLSearchParams(location.search).get('equipo');
+  sel.value = equipos.includes(pedido) ? pedido : (equipos.includes('portatil') ? 'portatil' : equipos[0]);
+  sel.onchange = () => cargar(sel.value);
+  await cargar(sel.value);
+  setInterval(() => cargar(EQUIPO, true), 60000);
+}
+
+async function cargar(equipo, silencioso) {
+  try {
+    const r = await json(`resultados/${encodeURIComponent(equipo)}/resumen.json`);
+    if (silencioso && RES && r.actualizado === RES.actualizado) return;
+    RES = r; EQUIPO = equipo;
+  } catch (e) { if (!silencioso) $('#meta').textContent = 'No pude leer los resultados: ' + e.message; return; }
+  NOTAS = {};
+  try { NOTAS = await json(`resultados/${encodeURIComponent(equipo)}/valoraciones.json`); } catch { /* aún no hay */ }
+  try { Object.assign(NOTAS, JSON.parse(localStorage.getItem('banco-notas-' + equipo) || '{}')); } catch { /* nada */ }
+  pintarTodo();
+  pintarInforme(equipo);
+}
+
+async function pintarInforme(equipo) {  // conclusiones escritas a mano: resultados/<equipo>/informe.json
+  const s = $('#informe');
+  let inf = null;
+  try { inf = await json(`resultados/${encodeURIComponent(equipo)}/informe.json`); } catch { /* no hay informe */ }
+  s.hidden = !inf;
+  if (!inf) return;
+  s.replaceChildren(el('h2', null, inf.titulo));
+  if (inf.bajada) s.append(el('p', 'sub', inf.bajada));
+  const g = el('div', 'usos');
+  for (const u of inf.usos || []) {
+    const c = el('div', 'uso');
+    c.append(el('h3', null, u.tarea), el('p', 'usar', u.usar));
+    if (u.por_que) c.append(el('p', null, u.por_que));
+    for (const [k, t] of [['alternativa', 'También: '], ['evitar', 'Evitar: ']]) {
+      if (!u[k]) continue;
+      const q = el('p'); q.append(el('span', 'et', t), document.createTextNode(u[k])); c.append(q);
+    }
+    g.append(c);
+  }
+  s.append(g);
+  for (const t of inf.tablas || []) {  // tablas simples: {titulo, nota, columnas, filas, mejor: [[fila, col], …]}
+    s.append(el('h3', 'tt', t.titulo));
+    if (t.nota) s.append(el('p', 'sub', t.nota));
+    const tabla = el('table', 'tabla-inf'), thead = el('thead'), tr = el('tr');
+    for (const c of t.columnas) tr.append(el('th', null, c));
+    thead.append(tr);
+    const tbody = el('tbody'), mejor = new Set((t.mejor || []).map(([f, c]) => `${f},${c}`));
+    t.filas.forEach((fila, i) => {
+      const f = el('tr');
+      fila.forEach((v, j) => f.append(el('td', mejor.has(`${i},${j}`) ? 'mejor' : null, v == null ? '—' : String(v))));
+      tbody.append(f);
+    });
+    tabla.append(thead, tbody);
+    const env = el('div', 'envoltura'); env.append(tabla); s.append(env);
+  }
+  if (inf.avisos?.length) {
+    const d = el('details'); d.append(el('summary', null, 'Límites de la prueba'));
+    const ul = el('ul'); for (const a of inf.avisos) ul.append(el('li', null, a));
+    d.append(ul); s.append(d);
+  }
+}
+
+/* ───────── cálculos ───────── */
+function promedio(m) {
+  const ps = COLUMNAS.map(c => m.resultados[c]).filter(r => r && r.puntaje != null);
+  if (!ps.length) return null;
+  return ps.reduce((a, r) => a + (r.error ? 0 : r.puntaje), 0) / ps.length;
+}
+function vel(m) { return m.resultados.velocidad?.velocidad || null; }
+function latDecision(m) {
+  const d = m.resultados.decision?.detalle?.filter(x => x.segundos != null) || [];
+  return d.length ? d.reduce((a, x) => a + x.segundos, 0) / d.length : null;
+}
+function rtf(m) { const v = m.resultados.voz; return v && !v.error && v.segundos_audio ? v.segundos / v.segundos_audio : null; }
+function ramGb(m) {
+  const xs = Object.values(m.resultados).map(r => r.ram_mb).filter(Boolean);
+  return xs.length ? Math.max(...xs) / 1000 : null;
+}
+function grupoDe(m) { return m.catalogo?.grupo || 'texto'; }
+function nombreDe(m) { return m.catalogo?.nombre || m.tag; }
+function visibles() { return RES.modelos.filter(m => FILTRO === 'todos' || grupoDe(m) === FILTRO); }
+const pct = x => x == null ? '—' : Math.round(x * 100) + '%';
+const num = (x, d = 1) => x == null ? '—' : x.toLocaleString('es-CL', { maximumFractionDigits: d, minimumFractionDigits: 0 });
+
+function esOscuro() {
+  const t = document.documentElement.dataset.theme;
+  return t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+}
+
+function rampa(x) {  // % de aciertos → paso de la rampa azul y tinta legible encima
+  if (x == null) return null;
+  const pasos = [['--s100', 0.2], ['--s200', 0.4], ['--s300', 0.6], ['--s450', 0.8], ['--s600', 1.01]];
+  const i = pasos.findIndex(([, tope]) => x < tope);
+  const oscuro = esOscuro();
+  const tintaClara = oscuro ? i <= 2 : i >= 3;
+  return { fondo: css(pasos[i][0]), tinta: tintaClara ? '#ffffff' : '#191919' };
+}
+
+/* ───────── pintar ───────── */
+function pintarTodo() {
+  const r = RES;
+  $('#meta').textContent = `Equipo «${r.equipo}» · ${r.cpu || ''} · ${r.nucleos || '?'} núcleos · ${r.ram_gb || '?'} GB · Ollama ${r.ollama || '?'} · actualizado ${new Date(r.actualizado).toLocaleString('es-CL')}`;
+  const grupos = ['todos', ...Object.keys(GRUPOS).filter(g => r.modelos.some(m => grupoDe(m) === g))];
+  $('#grupos').replaceChildren(...grupos.map(g => {
+    const b = el('button', 'chip', g === 'todos' ? `Todos (${r.modelos.length})` : `${GRUPOS[g]} (${r.modelos.filter(m => grupoDe(m) === g).length})`);
+    b.setAttribute('aria-pressed', String(FILTRO === g));
+    b.onclick = () => { FILTRO = g; pintarTodo(); };
+    return b;
+  }));
+  pintarTiles(); pintarTabla(); pintarDispersion(); pintarBarras(); pintarPestanas();
+}
+
+function pintarTiles() {
+  const ms = visibles();
+  const conVel = ms.filter(vel).sort((a, b) => vel(b).salida_tps - vel(a).salida_tps);
+  const conProm = ms.filter(m => promedio(m) != null && grupoDe(m) !== 'decision').sort((a, b) => promedio(b) - promedio(a));
+  const dec = ms.filter(m => m.resultados.decision?.puntaje != null).sort((a, b) => b.resultados.decision.puntaje - a.resultados.decision.puntaje);
+  const tiles = [
+    ['Modelos probados', String(ms.length), `${RES.modelos.reduce((a, m) => a + Object.keys(m.resultados).length, 0)} pruebas en total`],
+    conProm[0] && ['Mejor puntaje (modelos que escriben)', pct(promedio(conProm[0])), nombreDe(conProm[0])],
+    conVel[0] && ['El que escribe más rápido', `${num(vel(conVel[0]).salida_tps)} t/s`, nombreDe(conVel[0])],
+    dec[0] && ['Mejor decidiendo', pct(dec[0].resultados.decision.puntaje), `${nombreDe(dec[0])} · ${num(latDecision(dec[0]))} s por pregunta`],
+  ].filter(Boolean);
+  $('#tiles').replaceChildren(...tiles.map(([k, v, d]) => { const t = el('div', 'tile'); t.append(el('div', 'k', k), el('div', 'v', v), el('div', 'd', d)); return t; }));
+}
+
+function pintarTabla() {
+  const cols = [
+    { id: 'modelo', t: 'Modelo', v: m => nombreDe(m), txt: true },
+    { id: 'gb', t: 'GB', v: m => m.catalogo?.gb ?? null, f: x => num(x) },
+    { id: 'ram', t: 'RAM GB', v: ramGb, f: x => num(x) },
+    { id: 'carga', t: 'Carga s', v: m => vel(m)?.carga_s ?? null, f: x => num(x), menor: true },
+    { id: 'lee', t: 'Lee t/s', v: m => vel(m)?.entrada_tps ?? null, f: x => num(x, 0) },
+    { id: 'escribe', t: 'Escribe t/s', v: m => vel(m)?.salida_tps ?? null, f: x => num(x) },
+    ...COLUMNAS.map(c => ({ id: c, t: CORTO[c], v: m => m.resultados[c] ? (m.resultados[c].error ? 0 : m.resultados[c].puntaje) : null, celda: true, err: m => m.resultados[c]?.error })),
+    { id: 'voz', t: 'Voz ×', v: rtf, f: x => num(x), menor: true, titulo: 'segundos de cálculo por segundo de audio (menos es mejor; 1 = tiempo real)' },
+    { id: 'promedio', t: 'Promedio', v: promedio, celda: true },
+  ];
+  const ms = [...visibles()];
+  const col = cols.find(c => c.id === ORDEN.col) || cols.at(-1);
+  ms.sort((a, b) => {
+    const x = col.v(a), y = col.v(b);
+    if (x == null && y == null) return 0; if (x == null) return 1; if (y == null) return -1;
+    return col.txt ? ORDEN.dir * String(x).localeCompare(String(y)) : ORDEN.dir * (x - y);
+  });
+  const thead = el('thead'), tr = el('tr');
+  for (const c of cols) {
+    const th = el('th', null, c.t);
+    if (c.titulo) th.title = c.titulo;
+    if (c.id === ORDEN.col) th.setAttribute('aria-sort', ORDEN.dir > 0 ? 'ascending' : 'descending');
+    th.onclick = () => { ORDEN = { col: c.id, dir: ORDEN.col === c.id ? -ORDEN.dir : (c.txt || c.menor ? 1 : -1) }; pintarTabla(); };
+    tr.append(th);
+  }
+  thead.append(tr);
+  const tbody = el('tbody');
+  for (const m of ms) {
+    const fila = el('tr');
+    for (const c of cols) {
+      const x = c.v(m);
+      if (c.txt) {
+        const td = el('td'); td.append(el('div', 'nombre-modelo', nombreDe(m)), el('div', 'grupo', `${m.tag} · ${GRUPOS[grupoDe(m)] || ''}`)); fila.append(td);
+      } else if (c.celda) {
+        const td = el('td', 'celda'), s = el('span', null, c.err?.(m) ? '⚠ error' : pct(x));
+        const r = rampa(c.err?.(m) ? 0 : x);
+        if (r) { s.style.background = r.fondo; s.style.color = r.tinta; } else s.style.color = css('--tinta-2');
+        if (c.err?.(m)) s.title = c.err(m);
+        td.append(s); fila.append(td);
+      } else fila.append(el('td', null, c.f(x)));
+    }
+    tbody.append(fila);
+  }
+  $('#tabla').replaceChildren(thead, tbody);
+  $('#leyenda-tabla').replaceChildren(el('span', null, 'Aciertos:'), ...[['0–19 %', 0.1], ['20–39', 0.3], ['40–59', 0.5], ['60–79', 0.7], ['80–100 %', 0.9]].map(([t, x]) => {
+    const s = el('span'); const i = el('i'); i.style.background = rampa(x).fondo; s.append(i, t); return s;
+  }));
+}
+
+/* tooltip compartido */
+function tip(e, partes) {
+  const t = $('#tooltip');
+  t.replaceChildren(...partes.map(([txt, fuerte]) => fuerte ? el('b', null, txt) : el('div', 'sub', txt)));
+  t.style.display = 'block';
+  const x = Math.min(e.clientX + 14, innerWidth - t.offsetWidth - 8), y = Math.min(e.clientY + 14, innerHeight - t.offsetHeight - 8);
+  t.style.left = x + 'px'; t.style.top = y + 'px';
+}
+function sinTip() { $('#tooltip').style.display = 'none'; }
+
+function pintarDispersion() {
+  const ms = visibles().filter(m => vel(m) && promedio(m) != null);
+  const caja = $('#dispersion');
+  if (!ms.length) { caja.replaceChildren(el('p', 'sub', 'Aún no hay modelos con velocidad y puntaje.')); return; }
+  const W = 640, H = 380, mi = 44, md = 20, ma = 14, mb = 40;
+  const maxX = Math.max(...ms.map(m => vel(m).salida_tps)) * 1.12;
+  const sx = x => mi + (x / maxX) * (W - mi - md), sy = y => ma + (1 - y) * (H - ma - mb);
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Puntaje promedio contra tokens por segundo' });
+  for (const y of [0, 0.25, 0.5, 0.75, 1]) {
+    svg.append(svgEl('line', { x1: mi, x2: W - md, y1: sy(y), y2: sy(y), stroke: css(y === 0 ? '--eje' : '--grilla'), 'stroke-width': 1 }));
+    const t = svgEl('text', { x: mi - 6, y: sy(y) + 4, 'text-anchor': 'end' }); t.textContent = Math.round(y * 100) + '%'; svg.append(t);
+  }
+  const paso = maxX > 40 ? 10 : maxX > 16 ? 5 : 2;
+  for (let x = 0; x <= maxX; x += paso) {
+    const t = svgEl('text', { x: sx(x), y: H - mb + 16, 'text-anchor': 'middle' }); t.textContent = x; svg.append(t);
+  }
+  const tx = svgEl('text', { x: (W + mi) / 2, y: H - 6, 'text-anchor': 'middle' }); tx.textContent = 'tokens por segundo al escribir →'; svg.append(tx);
+  const puestos = [];
+  const pts = ms.map(m => ({ m, x: sx(vel(m).salida_tps), y: sy(promedio(m)) })).sort((a, b) => b.y - a.y);
+  for (const p of pts) {
+    const ref = grupoDe(p.m) === 'referencia';
+    svg.append(svgEl('circle', { cx: p.x, cy: p.y, r: 5, fill: css(ref ? '--serie-2' : '--serie-1'), stroke: css('--superficie'), 'stroke-width': 2 }));
+  }
+  for (const p of [...pts].sort((a, b) => promedio(b.m) - promedio(a.m))) {  // etiquetas: primero los mejores; se omiten si chocan
+    const nombre = nombreDe(p.m).replace(/ \(.*\)$/, '');
+    const ancho = nombre.length * 5.8, izq = p.x + ancho + 10 > W - md;
+    const caja2 = { x0: izq ? p.x - 8 - ancho : p.x + 8, y0: p.y - 9, x1: izq ? p.x - 8 : p.x + 8 + ancho, y1: p.y + 4 };
+    if (puestos.some(b => !(caja2.x1 < b.x0 || caja2.x0 > b.x1 || caja2.y1 < b.y0 || caja2.y0 > b.y1))) continue;
+    puestos.push(caja2);
+    const t = svgEl('text', { x: izq ? p.x - 8 : p.x + 8, y: p.y + 3.5, 'text-anchor': izq ? 'end' : 'start', class: 'etq' }); t.textContent = nombre; svg.append(t);
+  }
+  for (const p of pts) {
+    const h = svgEl('circle', { cx: p.x, cy: p.y, r: 13, fill: 'transparent', tabindex: 0 });
+    const datos = e => tip(e, [[pct(promedio(p.m)) + ' de aciertos', true], [nombreDe(p.m)], [`${num(vel(p.m).salida_tps)} t/s al escribir · ${num(ramGb(p.m))} GB de RAM`]]);
+    h.addEventListener('pointermove', datos); h.addEventListener('pointerleave', sinTip);
+    h.addEventListener('focus', () => { const b = h.getBoundingClientRect(); datos({ clientX: b.right, clientY: b.top }); }); h.addEventListener('blur', sinTip);
+    svg.append(h);
+  }
+  const ley = el('div', 'leyenda');
+  const a = el('span'), ia = el('i'); ia.style.background = css('--serie-1'); ia.style.borderRadius = '50%'; ia.style.width = '10px'; ia.style.height = '10px'; a.append(ia, 'modelos nuevos');
+  const b = el('span'), ib = el('i'); ib.style.background = css('--serie-2'); ib.style.borderRadius = '50%'; ib.style.width = '10px'; ib.style.height = '10px'; b.append(ib, 'referencia (los que ya usas)');
+  ley.append(a, b);
+  caja.replaceChildren(ley, svg);
+}
+
+function pintarBarras() {
+  const ms = visibles().filter(vel).sort((a, b) => vel(b).salida_tps - vel(a).salida_tps);
+  const caja = $('#barras');
+  if (!ms.length) { caja.replaceChildren(el('p', 'sub', 'Aún no hay mediciones de velocidad.')); return; }
+  const fila = 22, W = 440, izq = 150, der = 44, H = ms.length * fila + 8;
+  const max = Math.max(...ms.map(m => vel(m).salida_tps));
+  const svg = svgEl('svg', { viewBox: `0 0 ${W} ${H}`, width: '100%', role: 'img', 'aria-label': 'Tokens por segundo de cada modelo' });
+  svg.append(svgEl('line', { x1: izq, x2: izq, y1: 0, y2: H - 4, stroke: css('--eje') }));
+  ms.forEach((m, i) => {
+    const v = vel(m).salida_tps, y = i * fila + 4, w = Math.max(2, (v / max) * (W - izq - der));
+    const ref = grupoDe(m) === 'referencia';
+    const n = svgEl('text', { x: izq - 8, y: y + 12, 'text-anchor': 'end', class: 'etq' }); n.textContent = nombreDe(m).replace(/ \(.*\)$/, ''); svg.append(n);
+    svg.append(svgEl('path', { d: `M${izq},${y + 2} h${w - 4} a4,4 0 0 1 4,4 v6 a4,4 0 0 1 -4,4 h${-(w - 4)} z`, fill: css(ref ? '--serie-2' : '--serie-1') }));
+    const t = svgEl('text', { x: izq + w + 6, y: y + 12 }); t.textContent = num(v); svg.append(t);
+    const h = svgEl('rect', { x: 0, y: y - 1, width: W, height: fila, fill: 'transparent' });
+    h.addEventListener('pointermove', e => tip(e, [[`${num(v)} t/s`, true], [nombreDe(m)], [`lee ${num(vel(m).entrada_tps, 0)} t/s · carga ${num(vel(m).carga_s)} s`]]));
+    h.addEventListener('pointerleave', sinTip);
+    svg.append(h);
+  });
+  caja.replaceChildren(svg);
+}
+
+/* ───────── detalle por prueba ───────── */
+function pintarPestanas() {
+  const hay = Object.keys(EXPLICA).filter(p => visibles().some(m => m.resultados[p]));
+  if (!hay.includes(PESTANA)) PESTANA = hay[0];
+  $('#pestanas').replaceChildren(...hay.map(p => {
+    const b = el('button', 'chip', RES.pruebas[p] || p);
+    b.setAttribute('aria-pressed', String(p === PESTANA));
+    b.onclick = () => { PESTANA = p; pintarPestanas(); };
+    return b;
+  }));
+  pintarDetalle();
+}
+
+function estrellas(m, prueba) {
+  const clave = `${m.carpeta}|${prueba}`, caja = el('span', 'estrellas');
+  caja.title = 'Tu nota';
+  const pintar = () => [...caja.children].forEach((b, i) => b.classList.toggle('on', i < (NOTAS[clave] || 0)));
+  for (let i = 1; i <= 5; i++) {
+    const b = el('button', null, '★'); b.setAttribute('aria-label', `${i} de 5`);
+    b.onclick = async () => {
+      const nota = NOTAS[clave] === i ? null : i;
+      if (nota == null) delete NOTAS[clave]; else NOTAS[clave] = nota;
+      pintar();
+      try {
+        const r = await fetch('valorar', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ equipo: EQUIPO, modelo: m.carpeta, prueba, nota }) });
+        if (!r.ok) throw new Error();
+      } catch {  // sin servidor (página estática): queda en este navegador
+        const loc = JSON.parse(localStorage.getItem('banco-notas-' + EQUIPO) || '{}');
+        if (nota == null) delete loc[clave]; else loc[clave] = nota;
+        localStorage.setItem('banco-notas-' + EQUIPO, JSON.stringify(loc));
+      }
+    };
+    caja.append(b);
+  }
+  pintar();
+  return caja;
+}
+
+function conNegritas(texto) {  // **así** → negrita, sin interpretar HTML del modelo
+  const d = el('div', 'texto');
+  String(texto).split('**').forEach((trozo, i) => d.append(i % 2 ? el('b', null, trozo) : document.createTextNode(trozo)));
+  return d;
+}
+
+function listaCasos(detalle) {
+  const ul = el('ul', 'casos');
+  for (const d of detalle || []) {
+    const li = el('li', d.ok ? 'si' : 'no');
+    li.append(d.caso);
+    if (d.nota) li.append(el('span', 'nota', ' — ' + d.nota));
+    ul.append(li);
+  }
+  return ul;
+}
+
+function metricas(r) {
+  const a = r.metricas || {}, partes = [`${num(r.segundos)} s en total`];
+  if (a.s_salida > 0) partes.push(`${num(a.tokens_salida / a.s_salida)} t/s`);
+  if (r.ram_mb) partes.push(`${num(r.ram_mb / 1000)} GB de RAM`);
+  if (r.carga_sistema != null) partes.push(`carga del equipo al empezar ${num(r.carga_sistema)}`);
+  return el('div', 'metr', partes.join(' · '));
+}
+
+function urlArchivo(m, nombre) { return `resultados/${encodeURIComponent(EQUIPO)}/${encodeURIComponent(m.carpeta)}/${encodeURIComponent(nombre)}`; }
+
+function tarjetaSalida(m, r, p) {
+  const c = el('article', 'salida'), cab = el('header');
+  const izq = el('div'); izq.append(el('div', 'nombre-modelo', nombreDe(m)), el('div', 'grupo', m.tag));
+  const der = el('div', 'fila');
+  der.append(el('span', 'puntaje', r.error ? '⚠ error' : (r.puntaje == null ? '' : pct(r.puntaje))), estrellas(m, p));
+  cab.append(izq, der); c.append(cab);
+  if (r.error) c.append(el('div', 'texto err', r.error));
+  return c;
+}
+
+function pintarDetalle() {
+  const p = PESTANA, caja = $('#detalle');
+  const ms = visibles().filter(m => m.resultados[p]).sort((a, b) => (b.resultados[p].puntaje ?? -1) - (a.resultados[p].puntaje ?? -1));
+  const intro = [el('p', 'sub', EXPLICA[p] || '')];
+  if (p === 'vision' || p === 'ocr' || p === 'decision') {
+    const imgs = el('div', 'imgs');
+    for (const n of (p === 'ocr' ? ['cotizacion.png'] : VISION_IMGS)) {
+      const f = el('figure'), i = el('img'); i.src = 'pruebas/img/' + n; i.alt = n; i.loading = 'lazy';
+      f.append(i, el('figcaption', null, n)); imgs.append(f);
+    }
+    intro.push(imgs);
+  }
+  if (p === 'oido') {
+    for (const n of ['nota-voz-cotizacion.wav', 'aviso-corte-agua.wav']) {
+      const a = el('audio'); a.controls = true; a.preload = 'none'; a.src = 'pruebas/audio/' + n;
+      intro.push(el('div', 'sub', n), a);
+    }
+  }
+  if (p === 'juego') intro.push(el('div', 'aviso', 'Los juegos los escribió cada modelo: corren aislados (sin acceso a esta página). Haz clic en el juego antes de usar las flechas.'));
+  const grilla = el('div', 'tarjetas');
+  for (const m of ms) {
+    const r = m.resultados[p], c = tarjetaSalida(m, r, p);
+    if (p === 'velocidad' && r.velocidad) {
+      const v = r.velocidad;
+      c.append(el('div', 'metr', `carga ${num(v.carga_s)} s · lee ${num(v.entrada_tps, 0)} t/s (${v.tokens_entrada} tokens) · escribe ${num(v.salida_tps)} t/s`));
+    }
+    if (p === 'juego' && r.archivo) c.append(botonJuego(m, r));
+    if (p === 'voz' && r.archivo) {
+      const a = el('audio'); a.controls = true; a.preload = 'none'; a.src = urlArchivo(m, r.archivo);
+      c.append(a, el('div', 'metr', `${num(r.segundos_audio)} s de audio en ${num(r.segundos)} s (${num(rtf(m))}× tiempo real) · voz ${r.voz || 'por defecto'}`));
+    }
+    if (p !== 'velocidad' && p !== 'voz') c.append(listaCasos(r.detalle));
+    if (r.salida && p !== 'juego') {
+      if (p === 'noticia' || p === 'vision') c.append(conNegritas(r.salida));
+      else { const d = el('details'); d.append(el('summary', null, 'ver respuesta completa'), conNegritas(r.salida)); c.append(d); }
+    }
+    c.append(metricas(r));
+    grilla.append(c);
+  }
+  caja.replaceChildren(...intro, grilla);
+}
+
+const ENGANCHE = `<script>(function(){var n=0;function av(m){if(n++<5)parent.postMessage({banco:'error',msg:String(m)},'*')}
+window.addEventListener('error',function(e){av((e.message||'error')+(e.lineno?' (línea '+e.lineno+')':''))});
+window.addEventListener('unhandledrejection',function(e){av(e.reason)});})();<\/script>`;
+
+function botonJuego(m, r) {
+  const caja = el('div'), fila = el('div', 'fila'), estado = el('span', 'sub');
+  const jugar = el('button', 'boton prim', '▶ Jugar'), abrir = el('a', 'boton', 'abrir aparte');
+  abrir.href = urlArchivo(m, r.archivo); abrir.target = '_blank'; abrir.rel = 'noopener';
+  fila.append(jugar, abrir, estado); caja.append(fila);
+  let captura = null;
+  if (r.captura) {
+    captura = el('img', 'juego-marco'); captura.src = urlArchivo(m, r.captura); captura.alt = 'Captura del juego de ' + nombreDe(m);
+    captura.loading = 'lazy'; captura.style.objectFit = 'contain'; caja.append(captura);
+  }
+  jugar.onclick = async () => {
+    jugar.disabled = true; estado.textContent = 'cargando…';
+    try {
+      const html = await (await fetch(urlArchivo(m, r.archivo))).text();
+      const marco = el('iframe', 'juego-marco');
+      marco.setAttribute('sandbox', 'allow-scripts');
+      marco.title = 'Juego de ' + nombreDe(m);
+      const errores = [];
+      const oir = e => { if (e.source === marco.contentWindow && e.data?.banco === 'error') { errores.push(e.data.msg); estado.textContent = '⚠ error de JavaScript: ' + errores[0]; estado.className = 'err'; } };
+      addEventListener('message', oir);
+      marco.srcdoc = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, x => x + ENGANCHE) : ENGANCHE + html;
+      if (captura) captura.remove();
+      caja.append(marco);
+      estado.textContent = 'corriendo…';
+      setTimeout(() => { if (!errores.length) { estado.textContent = '✓ sin errores de JavaScript al arrancar'; estado.className = 'sub'; } }, 4000);
+      jugar.textContent = '↻ Reiniciar'; jugar.disabled = false;
+      jugar.onclick = () => { errores.length = 0; marco.srcdoc = marco.srcdoc; };
+    } catch (e) { estado.textContent = 'No pude cargar el juego: ' + e.message; jugar.disabled = false; }
+  };
+  return caja;
+}
+
+iniciar();
+</script>
+</body>
+</html>

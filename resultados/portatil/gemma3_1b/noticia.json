@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.8461538461538461,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": false
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": false
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "222 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena Iniócia: Compra de Camión Aljibe para Combatir la Insomnio**\n\nEl Concejo Municipal de Cartagena dio a luz a una medida significativa esta semana: la compra del camión aljibe. El proyecto, que ha generado una fuerte euforia en la comunidad, requiere 85 millones de pesos, financiado íntegramente por el Gobierno Regional, con el objetivo de beneficiar a 120 familias de las zonas rurales de Lo Zárates y El Turko, ambas con una prevalencia de problemas de escasez de agua potable.  El órgano de gobierno votó en favor del proyecto de manera unánimos, obteniendo un 5 votos a favor y un único voto de abstención, la presentación de una comunidad que busca una mejor calidad de vida en esos vecindarios. \n\nLa administración municipal subraya que este paso es un avance crucial para mitigar los problemas existentes y que la adquisición del camión aljibe representa el inicio de una estrategia integral para la seguridad hídrica en la región. Sin embargo, la concejala Ana Pérez,  expresando su opinión, señaló que \"es fundamental recordar que la solución definitiva reside en la implementación de un Plan de Riego Integral, que abarrote las necesidades de agua para el cultivo y otros usos\".  La instalación del camión aljibe es un proyecto que enraíza el compromiso de la administración municipal con el bienestar social y el desarrollo de la comunidad.",
+ "error": null,
+ "modelo": "gemma3:1b",
+ "prueba": "noticia",
+ "segundos": 13.1,
+ "fecha": "2026-12-12T16:46:12",
+ "carga_sistema": 4.13,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 13.099955558776855,
+  "carga_s": 0.001497197,
+  "tokens_entrada": 211,
+  "s_entrada": 1.444025,
+  "tokens_salida": 308,
+  "s_salida": 11.639412
+ },
+ "ram_mb": 883
+}

@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "## El Agua en el Campo: Un Pilar Vital y un Desafío Constante\n\nEl agua, ese recurso esencial que fluye bajo el cielo y nutre la vida, ocupa un lugar de centralidad ineludible en el paisaje rural. Lejos de ser un simple elemento geográfico, el agua en el campo es el motor que impulsa la agricultura, la fuente de sustento para las comunidades y el termómetro de la salud ambiental de toda una región.",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "velocidad",
+ "segundos": 36.2,
+ "fecha": "2026-12-12T23:47:20",
+ "carga_sistema": 8.04,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 36.19670057296753,
+  "carga_s": 11.396341287,
+  "tokens_entrada": 834,
+  "s_entrada": 10.135755,
+  "tokens_salida": 128,
+  "s_salida": 14.642825
+ },
+ "ram_mb": 406,
+ "velocidad": {
+  "carga_s": 11.4,
+  "tokens_entrada": 834,
+  "entrada_tps": 82.28,
+  "tokens_salida": 128,
+  "salida_tps": 8.74
+ }
+}

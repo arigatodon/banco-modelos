@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "## El Agua en el Campo: Un Eje Vital de la Vida Rural\n\nEl agua, ese recurso elemental y a menudo invisible, es el motor silencioso que impulsa la vida en el campo. Más que un simple líquido, es el sustento de la agricultura, el pilar de la ganadería y el elemento que define la calidad de vida de innumerables comunidades rurales. En estos entornos, la relación con el agua es íntima, compleja y, a m",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "velocidad",
+ "segundos": 25.3,
+ "fecha": "2026-12-12T19:14:49",
+ "carga_sistema": 4.26,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 25.29452896118164,
+  "carga_s": 13.912285745,
+  "tokens_entrada": 834,
+  "s_entrada": 2.039428,
+  "tokens_salida": 128,
+  "s_salida": 9.335324
+ },
+ "ram_mb": 1083,
+ "velocidad": {
+  "carga_s": 13.91,
+  "tokens_entrada": 834,
+  "entrada_tps": 408.94,
+  "tokens_salida": 128,
+  "salida_tps": 13.71
+ }
+}

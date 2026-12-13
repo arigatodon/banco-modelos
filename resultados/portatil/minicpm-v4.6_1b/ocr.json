@@ -1,0 +1,71 @@
+{
+ "puntaje": 0.5,
+ "detalle": [
+  {
+   "caso": "cliente Marta Rojas",
+   "ok": true
+  },
+  {
+   "caso": "cemento: cantidad 40",
+   "ok": true,
+   "nota": "40"
+  },
+  {
+   "caso": "cemento: precio $5.490",
+   "ok": false,
+   "nota": "5.49 (leyó el punto de miles como decimal)"
+  },
+  {
+   "caso": "fierro: cantidad 25",
+   "ok": true,
+   "nota": "25"
+  },
+  {
+   "caso": "fierro: precio $3.250",
+   "ok": false,
+   "nota": "3.25 (leyó el punto de miles como decimal)"
+  },
+  {
+   "caso": "malla: cantidad 30",
+   "ok": true,
+   "nota": "30"
+  },
+  {
+   "caso": "malla: precio $1.990",
+   "ok": false,
+   "nota": "1.99 (leyó el punto de miles como decimal)"
+  },
+  {
+   "caso": "clavo: cantidad 5",
+   "ok": true,
+   "nota": "5"
+  },
+  {
+   "caso": "clavo: precio $2.300",
+   "ok": false,
+   "nota": "2.3 (leyó el punto de miles como decimal)"
+  },
+  {
+   "caso": "total $372.050",
+   "ok": false,
+   "nota": "372.05"
+  }
+ ],
+ "salida": "{\n \"cliente\": \"Marta Rojas\",\n \"items\": [\n  {\n   \"cantidad\": 40,\n   \"precio_unitario\": 5.49,\n   \"producto\": \"Cemento 25 kg\"\n  },\n  {\n   \"cantidad\": 25,\n   \"precio_unitario\": 3.25,\n   \"producto\": \"Fierro estriado 8 mm x 6 m\"\n  },\n  {\n   \"cantidad\": 30,\n   \"precio_unitario\": 1.99,\n   \"producto\": \"Malla raschel 80% (metro)\"\n  },\n  {\n   \"cantidad\": 5,\n   \"precio_unitario\": 2.3,\n   \"producto\": \"Clavos 4\"\n  }\n ],\n \"total\": 372.05\n}",
+ "error": null,
+ "modelo": "minicpm-v4.6:1b",
+ "prueba": "ocr",
+ "segundos": 22.5,
+ "fecha": "2026-12-12T18:14:40",
+ "carga_sistema": 7.03,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 22.475183725357056,
+  "carga_s": 0.002429885,
+  "tokens_entrada": 421,
+  "s_entrada": 16.287638,
+  "tokens_salida": 213,
+  "s_salida": 6.124658
+ },
+ "ram_mb": 667
+}

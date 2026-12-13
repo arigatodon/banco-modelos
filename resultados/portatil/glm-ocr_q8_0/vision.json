@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.2857142857142857,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": false,
+   "nota": "3",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 20.78
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "La gallina es roja.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 0.63
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "No, there are no gallinas in this photo.",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 14.92
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": false,
+   "nota": "DIAZINON 60%\nSOLUCION TÓPICA\n\nEffectos adversos y reacciones adversas:\nOcasionalmente irritación de peel.\n\nPrecausiones para el operador:\nCabe procesarse una bo",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 12.59
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "DIAZINON 60%\nSOLUCION TÓPICA\nEffectos adversos y reacciones adversas:\nOcasionalmente irritación de peel.\nPrecausiones para el operador:\nCabe procesarse una boem",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 2.61
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": false,
+   "nota": "100 L de agua",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 10.25
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "BIOVIT\nFORTE\nMULTIVITAMINICO PARA ANIMales\nUSO VETERINARIO\n120 GRAMOS\n\nMUSICION:\nA 16,000,000 UL\nD3 4,800,000 UL\nC 500 g\nK3 9 g\nB1 7,3 g\nB2 12 g\nB6 6 g\nB2 60 mg",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 3.31
+  }
+ ],
+ "salida": "Esta foto muestra un interior de una cabaña con una superficie de sandwich de tiza. En el centro, hay un cesto de agua con un vaso de agua y un recipiente de agua. A la izquierda, there is a red cone-shaped feeder. A la derecha, there is a small rock.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "glm-ocr:q8_0",
+ "prueba": "vision",
+ "segundos": 66.7,
+ "fecha": "2026-12-12T18:17:11",
+ "carga_sistema": 5.17,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 66.72149205207825,
+  "carga_s": 1.8686426150000002,
+  "tokens_entrada": 3366,
+  "s_entrada": 54.448414,
+  "tokens_salida": 483,
+  "s_salida": 10.066143
+ },
+ "ram_mb": 1538
+}

@@ -1,0 +1,61 @@
+{
+  "titulo": "En el Rock, Gemma4 E2B es el mejor para texto y lfm3-omni para audio y voz",
+  "bajada": "Los 5 mejores del portátil, medidos en el Rock 5B+ (RK3588, 4 núcleos A76, 32 GB, sin tarjeta gráfica) con el mismo Ollama 0.40.17, el 12 de diciembre de 22:17 a 00:04. Aciertan casi lo mismo que en el portátil, pero escriben hasta 2,5 veces más lento y las fotos tardan hasta 8 veces más. La comparación con los 26 modelos está en Equipo → portatil. La comparación con llama.cpp y la NPU (13 de diciembre) está en Equipo → rock-llamacpp.",
+  "usos": [
+    {
+      "tarea": "Redactar noticias (Diario)",
+      "usar": "Gemma4 E2B · 4,6 GB",
+      "por_que": "Leí las 4 noticias a mano: la de Gemma4 E2B es la única con todos los datos, la cita exacta y nada agregado. Tardó 21 s. También fue fiel en el portátil.",
+      "alternativa": "lfm3-omni (17 s): datos y cita bien, pero esta vez agregó opinión («Este gesto demuestra el compromiso del Concejo…») y dijo que una votación 5 a 1 fue «muy estrecha».",
+      "evitar": "Qwen3.5 2B y 4B: inventan contexto (APR como «Proyecto Regional de Agua» o «Acueducto Provincial Regional», un camión «reservado para el transporte de alimentos»), y el 4B se saltó los 85 millones."
+    },
+    {
+      "tarea": "Respuestas rápidas: bot, clasificar, herramientas",
+      "usar": "Gemma4 E2B",
+      "por_que": "Clasifica 95 % de los 10 mensajes de vecinos en 28 s, usa herramientas 100 % en 14 s y saca 100 % en cálculos. Escribe a 8,7 tokens por segundo, medido con el Rock ocupado (carga 8): puede ir algo más rápido.",
+      "alternativa": "lfm3-omni: el que escribe más rápido (13,7 t/s), pero clasifica 90 % y tarda 48 s."
+    },
+    {
+      "tarea": "Escuchar notas de voz",
+      "usar": "lfm3-omni · 2 GB",
+      "por_que": "Transcribe bien los dos audios en 34 s.",
+      "alternativa": "Gemma4 E2B también acierta, pero tarda 142 s."
+    },
+    {
+      "tarea": "Hablar (texto a voz)",
+      "usar": "lfm3-omni",
+      "por_que": "Generó 7,5 s de audio en 42 s: unas 5,7 veces más lento que el audio (en el portátil va en tiempo real). Sirve para mensajes grabados, no para conversar."
+    },
+    {
+      "tarea": "Fotos y cotizaciones",
+      "usar": "lfm3-omni",
+      "por_que": "86 % en fotos y 100 % en la cotización, pero cada pregunta sobre una foto toma alrededor de 1 minuto (482 s las 7 preguntas; 58 s en el portátil).",
+      "alternativa": "Qwen3.5 4B: también 86 % y 100 %, en tiempos parecidos (415 s y 101 s).",
+      "evitar": "Gemma4 E2B para fotos: 57 %."
+    },
+    {
+      "tarea": "Decidir (System One)",
+      "usar": "tev1 4B · 2,8 GB",
+      "por_que": "95 %, igual que en el portátil: 17 s por pregunta (12 s en el portátil)."
+    },
+    {
+      "tarea": "Tareas largas que no apuran",
+      "usar": "Qwen3.5 4B · 3,4 GB",
+      "por_que": "Acierta igual que en el portátil: 100 % en cálculos, herramientas y cotización y 95 % clasificando. Pero escribe a 5,7 t/s: clasificar 10 mensajes le toma 106 s.",
+      "evitar": "Usarlo para noticias: esta vez inventó contexto."
+    },
+    {
+      "tarea": "Programar juegos",
+      "usar": "Ninguno en el Rock",
+      "por_que": "Abrí los 4 juegos en el navegador y ninguno se puede jugar. Qwen3.5 4B tardó 19 minutos y su juego se cae («Maximum call stack size exceeded»), el de Qwen3.5 2B también se cae y los de Gemma4 E2B y lfm3-omni no se mueven. Los puntajes de 58 a 83 % salen de revisar el código y no lo reflejan.",
+      "alternativa": "Qwen3.5 4B en el portátil (hizo el mejor juego), o un modelo grande."
+    }
+  ],
+  "avisos": [
+    "Una sola pasada por prueba. Los mismos modelos, con la misma temperatura, escribieron respuestas distintas en el Rock y en el portátil porque los procesadores redondean distinto: diferencias de 10 a 30 puntos en una prueba son ruido.",
+    "Qwen3.5 4B no estaba en la lista de 4 que propuse: lo agregué porque ya estaba en el Rock y no hubo que bajarlo.",
+    "El Rock siguió con sus tareas de siempre (agent-btc, el Diario). Cada resultado guarda la carga del equipo al empezar; Gemma4 E2B midió su velocidad con carga 8.",
+    "Las fotos usan el proyector de visión que trae Ollama (BF16). En lfm3-web, con un proyector Q8_0, las imágenes andan de 2 a 3 veces más rápido (medido el 2 de diciembre): vale la pena probarlo si se van a usar fotos en el Rock.",
+    "Leí a mano las 4 noticias porque el puntaje automático no detecta citas cambiadas ni contexto inventado. Los juegos se revisaron en un navegador sin conexión, apretando «Jugar», Espacio y las flechas."
+  ]
+}

@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": false
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "179 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena aprueba compra de camión aljibe para 120 familias sin agua**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición de un camión aljibe, un proyecto financiado con recursos del Gobierno Regional y que costará 85 millones de pesos. La decisión se materializó mediante una votación favorable en la que 5 concejales apoyaron la medida y 1 ejerció el derecho de abstención. Este nuevo vehículo estará operativo a partir de marzo de 2027, momento en el cual comenzará su labor de abastecimiento de agua potable para las comunidades de Lo Zárate y El Turco, las cuales hasta ahora carecían de este servicio básico.\n\nLa concejala Ana Pérez destacó durante la sesión que, aunque la compra es un avance importante, reconoce que no constituye la solución definitiva para el problema hídrico de la provincia. \"Es un paso, pero la solución definitiva es el APR\", afirmó la representante municipal, subrayando la necesidad de continuar presionando por una infraestructura permanente que garantice el acceso al agua de manera estable y duradera para todos los vecinos de la región.",
+ "error": null,
+ "modelo": "qwen3.5-4b-q4_0",
+ "prueba": "noticia",
+ "segundos": 50.5,
+ "fecha": "2026-12-13T01:33:49",
+ "carga_sistema": 4.63,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 50.52053689956665,
+  "carga_s": 0.0,
+  "tokens_entrada": 219,
+  "s_entrada": 8.223477999,
+  "tokens_salida": 248,
+  "s_salida": 42.247288
+ },
+ "ram_mb": null
+}

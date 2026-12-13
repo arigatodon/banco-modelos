@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "## El Alma Viviente del Campo: Una Oda al Agua\n\nEl agua en el campo no es simplemente un recurso; es el pulso, la sangre y el aliento mismo de la vida rural. Es la promesa silenciosa que se esparce sobre la tierra sedienta, el susurro constante que acompaña el ciclo de siembra y cosecha, y el cimiento sobre el cual se construye la subsistencia de las comunidades agrarias. En el entorno rural, dond",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma4:e4b",
+ "prueba": "velocidad",
+ "segundos": 53.4,
+ "fecha": "2026-12-12T19:27:29",
+ "carga_sistema": 4.89,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 53.435649156570435,
+  "carga_s": 19.877854597,
+  "tokens_entrada": 834,
+  "s_entrada": 14.550739,
+  "tokens_salida": 128,
+  "s_salida": 19.000649
+ },
+ "ram_mb": 1974,
+ "velocidad": {
+  "carga_s": 19.88,
+  "tokens_entrada": 834,
+  "entrada_tps": 57.32,
+  "tokens_salida": 128,
+  "salida_tps": 6.74
+ }
+}

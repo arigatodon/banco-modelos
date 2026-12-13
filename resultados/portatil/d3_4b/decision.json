@@ -1,0 +1,109 @@
+{
+ "puntaje": 0.8333333333333334,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": true,
+   "segundos": 45.73,
+   "nota": "agua / urgente 98% (esperado agua / sí)"
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": false,
+   "segundos": 15.75,
+   "nota": "basura / urgente 77% (esperado basura / no)"
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": false,
+   "segundos": 15.73,
+   "nota": "seguridad / urgente 42% (esperado seguridad / sí)"
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": false,
+   "segundos": 12.36,
+   "nota": "caminos / urgente 40% (esperado caminos / sí)"
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": true,
+   "segundos": 20.68,
+   "nota": "otro / urgente 2% (esperado otro / no)"
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": true,
+   "segundos": 17.84,
+   "nota": "animales / urgente 89% (esperado animales / sí)"
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": true,
+   "segundos": 11.34,
+   "nota": "otro / urgente 0% (esperado otro / no)"
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": true,
+   "segundos": 12.05,
+   "nota": "agua / urgente 86% (esperado agua / sí)"
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": true,
+   "segundos": 11.41,
+   "nota": "basura / urgente 0% (esperado basura / no)"
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": true,
+   "segundos": 11.87,
+   "nota": "animales / urgente 11% (esperado animales / no)"
+  },
+  {
+   "caso": "¿gallina en gallina-nidal.jpg?",
+   "ok": true,
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 25.8,
+   "nota": "98% (esperado sí)"
+  },
+  {
+   "caso": "¿gallina en patio-gallinero.jpg?",
+   "ok": false,
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 28.43,
+   "nota": "5% (esperado sí)"
+  },
+  {
+   "caso": "¿gallina en caja-diazinon.jpg?",
+   "ok": true,
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 19.72,
+   "nota": "2% (esperado no)"
+  },
+  {
+   "caso": "¿gallina en cotizacion.png?",
+   "ok": true,
+   "imagen": "cotizacion.png",
+   "segundos": 28.09,
+   "nota": "11% (esperado no)"
+  }
+ ],
+ "error": null,
+ "modelo": "d3:4b",
+ "prueba": "decision",
+ "segundos": 276.8,
+ "fecha": "2026-12-12T19:26:35",
+ "carga_sistema": 5.83,
+ "metricas": {
+  "llamadas": 14,
+  "segundos": 276.8165023326874,
+  "carga_s": 0.0,
+  "tokens_entrada": 5088,
+  "s_entrada": 0.0,
+  "tokens_salida": 0,
+  "s_salida": 0.0
+ },
+ "ram_mb": 7071
+}

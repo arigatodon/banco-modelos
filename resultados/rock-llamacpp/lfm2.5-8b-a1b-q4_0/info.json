@@ -1,0 +1,21 @@
+{
+ "tag": "lfm2.5-8b-a1b-q4_0",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {},
+ "catalogo": {
+  "tag": "lfm2.5-8b-a1b-q4_0",
+  "nombre": "LFM2.5 8B-A1B MoE Q4_0 (llama.cpp)",
+  "autor": "Liquid AI",
+  "grupo": "texto",
+  "gb": 4.84,
+  "gguf": "LFM2.5-8B-A1B-Q4_0.gguf",
+  "openai": "http://127.0.0.1:8096",
+  "capacidades": [
+   "completion",
+   "tools"
+  ]
+ }
+}

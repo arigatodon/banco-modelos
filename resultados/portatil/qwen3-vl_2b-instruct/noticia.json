@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "253 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Camión aljibe en Cartagena: nueva medida para mejorar el acceso a agua potable**\n\nEl Concejo Municipal de Cartagena aprobó la compra de un camión aljibe el martes 9 de diciembre, una medida que permitirá abastecer a 120 familias de Lo Zárate y El Turco que carecen de agua potable. El proyecto, financiado con recursos del Gobierno Regional, tiene un presupuesto de 85 millones de pesos y se ejecutará en marzo de 2027. La votación fue de 5 a favor y 1 abstención, lo que indica un consenso en la mayoría de los concejos municipales sobre la iniciativa.\n\nLa concejala Ana Pérez expresó que aunque el camión representa un paso importante para la mejoría del acceso al agua, consideró que la solución definitiva es el APR (Arreglo de Riesgo por el agua potable), que aún no ha sido implementado. A través del camión, las familias se beneficiarán de una solución temporal y hasta el 2027, el transporte llegará a las zonas más alejadas. La instalación de camiones aljibe no es una solución única, pero representa una medida crucial para abastecer a la gente y mejorar el servicio público.\n\nEl camión será utilizado en una ruta de tres semanas, y se espera que las familias se beneficien con el servicio que se brinde de forma inmediata. Los funcionarios mencionaron que la decisión de no incluir la solución del APR no es una falta de sentido, sino una evitación de tomar decisiones en una etapa en que el servicio no ha sido establecido en el futuro.",
+ "error": null,
+ "modelo": "qwen3-vl:2b-instruct",
+ "prueba": "noticia",
+ "segundos": 17.0,
+ "fecha": "2026-12-12T19:59:48",
+ "carga_sistema": 2.78,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 16.97546100616455,
+  "carga_s": 0.000696036,
+  "tokens_entrada": 226,
+  "s_entrada": 1.852831,
+  "tokens_salida": 370,
+  "s_salida": 15.064293
+ },
+ "ram_mb": 2019
+}

@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 61.2
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Roja",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 58.25
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "No",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 57.14
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "No",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 55.97
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto es **Diazinon 60%**, una **solución tópica** (aplicada en la piel).\n\nLa caja indica explícitamente el porcentaje **60%**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 58.43
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, se usan **20 g / 100 L de agua** en planteles sanos.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 60.83
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **BIOVIT FORTE** (la palabra \"BIOVIT\" aparece en letras grandes en blanco sobre un fondo oscuro, y \"FORTE\" en rojo).\n\nEs un **suplemento mu",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 64.19
+  }
+ ],
+ "salida": "En la imagen se observa un pequeño refugio o establo cubierto por una valla verde, con una estructura de madera y una caja con rejilla metálica donde se distinguen cajas de alimento y un recipiente. En el suelo de tierra, frente al refugio, hay un recipiente transparente y un jabón de color rosa con un vaso blanco, mientras que al fondo se ve una pared de malla y vegetación al aire libre.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "vision",
+ "segundos": 482.3,
+ "fecha": "2026-12-12T22:34:02",
+ "carga_sistema": 5.27,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 482.30389857292175,
+  "carga_s": 4.996581869000001,
+  "tokens_entrada": 2632,
+  "s_entrada": 458.758624,
+  "tokens_salida": 270,
+  "s_salida": 18.240017
+ },
+ "ram_mb": 1829
+}

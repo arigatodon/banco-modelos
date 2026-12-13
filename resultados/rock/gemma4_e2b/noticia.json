@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "153 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "## Cartagena Aprueba Compra de Camión Aljibe para Abastecer a Familias sin Agua\n\n**Cartagena, San Antonio.** El Concejo Municipal de Cartagena tomó una decisión importante el pasado martes 9 de diciembre, aprobando la compra de un camión aljibe destinado a solucionar la falta de agua potable en varias familias de la comuna. La adquisición tiene un costo total de 85 millones de pesos, provenientes de fondos del Gobierno Regional.\n\nCon esta compra, se espera que el camión abastezca a 120 familias residentes en los sectores de Lo Zárate y El Turco que actualmente carecen de acceso a agua potable. La votación para la compra contó con cinco votos a favor y una abstención. Se ha informado que la llegada del camión está programada para marzo de 2027.\n\nRespecto a la iniciativa, la concejala Ana Pérez manifestó su perspectiva sobre el futuro del problema, señalando: «Es un paso, pero la solución definitiva es el APR».",
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "noticia",
+ "segundos": 21.0,
+ "fecha": "2026-12-12T23:47:41",
+ "carga_sistema": 5.78,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 21.009971141815186,
+  "carga_s": 0.001845132,
+  "tokens_entrada": 210,
+  "s_entrada": 2.37532,
+  "tokens_salida": 213,
+  "s_salida": 18.615457
+ },
+ "ram_mb": 406
+}

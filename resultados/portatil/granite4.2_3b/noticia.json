@@ -1,0 +1,78 @@
+{
+ "puntaje": 0.9230769230769231,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": false,
+   "nota": "149"
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "134 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "Título: Camión aljibe llegará en marzo de 2027 para abastecer agua potable a 120 familias de Lo Zárate y El Turco  \n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la compra de un camión aljibe, con un costo de 85 millones de pesos, financiado por fondos del Gobierno Regional. El proyecto tendrá como objetivo abastecer agua potable a 120 familias que actualmente no cuentan con este servicio en Lo Zárate y El Turco.  \n\nLa votación registró 5 votos a favor y 1 abstención, lo que garantiza el apoyo del consejo para poner en marcha la solución temporal. El camión llegará en marzo de 2027, momento en que se implementará el servicio de abastecimiento.  \n\nComo destacó la concejala Ana Pérez: «Es un paso, pero la solución definitiva es el APR».  \n\n(Palabras: 149)",
+ "error": null,
+ "modelo": "granite4.2:3b",
+ "prueba": "noticia",
+ "segundos": 20.5,
+ "fecha": "2026-12-12T18:33:30",
+ "carga_sistema": 4.09,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 20.459319353103638,
+  "carga_s": 0.000673969,
+  "tokens_entrada": 233,
+  "s_entrada": 3.835356,
+  "tokens_salida": 226,
+  "s_salida": 16.572109
+ },
+ "ram_mb": 2657
+}

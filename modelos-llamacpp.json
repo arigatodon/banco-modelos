@@ -1,0 +1,19 @@
+{
+  "nota": "Mismos modelos (y algunos MoE) servidos con llama-server en vez de Ollama, en Q4_0/IQ4_NL: en los A76 (dotprod, sin i8mm) llama.cpp reordena estos formatos al cargarlos. Lo corre rock/correr-llamacpp.sh; los GGUF están en ~/models/gguf-bench del Rock.",
+  "modelos": [
+    {"tag": "lfm3-omni-q4_0", "nombre": "LFM3-Omni 2B Q4_0 (llama.cpp)", "autor": "Liquid AI", "grupo": "vision", "gb": 1.05,
+     "gguf": "LFM3-Omni-2B-Q4_0.gguf", "mmproj": "mmproj-LFM3-Omni-2B-Q8_0.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools", "vision"]},
+    {"tag": "lfm3-1.7b-qad-q4_0", "nombre": "LFM3 1.7B QAD Q4_0 (llama.cpp)", "autor": "Liquid AI", "grupo": "texto", "gb": 1.05,
+     "gguf": "LFM3-1.7B-QAD-Q4_0.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]},
+    {"tag": "qwen3.5-2b-q4_0", "nombre": "Qwen3.5 2B Q4_0 (llama.cpp)", "autor": "Alibaba", "grupo": "texto", "gb": 1.21,
+     "gguf": "Qwen3.5-2B-Q4_0.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]},
+    {"tag": "gemma4-e2b-qat-q4_0", "nombre": "Gemma4 E2B QAT Q4_0 (llama.cpp)", "autor": "Google", "grupo": "texto", "gb": 3.35,
+     "gguf": "gemma-4-E2B_q4_0-it.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]},
+    {"tag": "qwen3.5-4b-q4_0", "nombre": "Qwen3.5 4B Q4_0 (llama.cpp)", "autor": "Alibaba", "grupo": "texto", "gb": 2.58,
+     "gguf": "Qwen3.5-4B-Q4_0.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]},
+    {"tag": "lfm2.5-8b-a1b-q4_0", "nombre": "LFM2.5 8B-A1B MoE Q4_0 (llama.cpp)", "autor": "Liquid AI", "grupo": "texto", "gb": 4.84,
+     "gguf": "LFM2.5-8B-A1B-Q4_0.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]},
+    {"tag": "qwen3.5-35b-a3b-iq4_nl", "nombre": "Qwen3.5 35B-A3B MoE IQ4_NL (llama.cpp)", "autor": "Alibaba", "grupo": "texto", "gb": 17.8,
+     "gguf": "Qwen3.5-35B-A3B-UD-IQ4_NL.gguf", "openai": "http://127.0.0.1:8096", "capacidades": ["completion", "tools"]}
+  ]
+}

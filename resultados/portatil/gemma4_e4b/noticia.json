@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "179 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena Aprueba Compra de Camión Aljibe para Familias Sin Agua**\n\nEl Concejo Municipal de Cartagena dio luz verde el pasado martes 9 de diciembre a la adquisición de un camión aljibe, una medida destinada a aliviar la escasez de agua potable en sectores vulnerables de la comuna. La aprobación, lograda con 5 votos a favor y una abstención, implica una inversión de 85 millones de pesos, cuyos fondos provienen del Gobierno Regional. Este nuevo vehículo será fundamental para abastecer a un total de 120 familias residentes en Lo Zárate y El Turco, aquellas que actualmente carecen de acceso a agua potable.\n\nAunque la comunidad espera con ansias la llegada del apoyo, el cronograma indica que el camión estará operativo recién en marzo de 2027. La concejala Ana Pérez, parte del cuerpo edilicio, enfatizó que esta adquisición representa un avance significativo, pero subrayó la necesidad de soluciones permanentes. \"Es un paso, pero la solución definitiva es el APR\", declaró Pérez, apuntando a la implementación del Agua Potable Rural como la vía duradera para erradicar la problemática hídrica en la zona.",
+ "error": null,
+ "modelo": "gemma4:e4b",
+ "prueba": "noticia",
+ "segundos": 47.0,
+ "fecha": "2026-12-12T19:28:16",
+ "carga_sistema": 4.47,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 46.98142695426941,
+  "carga_s": 0.000756636,
+  "tokens_entrada": 210,
+  "s_entrada": 2.891485,
+  "tokens_salida": 252,
+  "s_salida": 44.05929
+ },
+ "ram_mb": 1974
+}

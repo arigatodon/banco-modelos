@@ -1,0 +1,28 @@
+{
+ "tag": "lfm3-vl",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "LFM3-VL-2B-Q4_K_M.gguf",
+  "format": "gguf",
+  "family": "lfm3",
+  "families": [
+   "lfm3"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "lfm3-vl",
+  "nombre": "LFM3-VL 2B",
+  "autor": "Liquid AI",
+  "grupo": "vision",
+  "publicado": "2026-10-29",
+  "gb": 1.48
+ }
+}

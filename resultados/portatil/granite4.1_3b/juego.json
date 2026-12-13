@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.5,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": false
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": false,
+   "nota": "Cannot read properties of null (reading 'style'); Cannot read properties of null (reading 'style')"
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Trap Eggs</title>\n    <style>\n        body {\n            margin: 0;\n            overflow: hidden;\n            background: #00897b;\n        ",
+ "error": null,
+ "modelo": "granite4.1:3b",
+ "prueba": "juego",
+ "segundos": 114.4,
+ "fecha": "2026-12-12T19:56:24",
+ "carga_sistema": 3.95,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 114.43539309501648,
+  "carga_s": 3.155628975,
+  "tokens_entrada": 213,
+  "s_entrada": 4.052751,
+  "tokens_salida": 1146,
+  "s_salida": 107.22154
+ },
+ "ram_mb": 2937,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": [
+  "Cannot read properties of null (reading 'style')",
+  "Cannot read properties of null (reading 'style')",
+  "Cannot read properties of null (reading 'style')",
+  "Cannot read properties of null (reading 'style')",
+  "Cannot read properties of null (reading 'style')"
+ ]
+}

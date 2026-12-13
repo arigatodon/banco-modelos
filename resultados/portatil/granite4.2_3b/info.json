@@ -1,0 +1,26 @@
+{
+ "tag": "granite4.2:3b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools"
+ ],
+ "detalles": {
+  "parent_model": "/Users/runner/.ollama/models/blobs/sha256-20e436143017578687f7f848225cc6c6038126c84149192229c7dff6e4e0f427",
+  "format": "gguf",
+  "family": "granite",
+  "families": [
+   "granite"
+  ],
+  "parameter_size": "3.7B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "granite4.2:3b",
+  "nombre": "Granite 4.2 3B",
+  "autor": "IBM",
+  "grupo": "texto",
+  "publicado": "2026-08-27",
+  "gb": 2.24
+ }
+}

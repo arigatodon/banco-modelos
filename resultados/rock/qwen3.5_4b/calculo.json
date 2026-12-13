@@ -1,0 +1,40 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 36.3
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 23.74
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 27.72
+  }
+ ],
+ "salida": "Primero calculamos el área total de los techos sumando las tres superficies: $30 + 25 + 20 = 75 \\text{ m}^2$. Luego convertimos la lluvia de milímetros a metros ($12 \\text{ mm} = 0,012 \\text{ m}$) y multiplicamos el área por la altura de la lluvia para obtener el volumen total en metros cúbicos: $75 \\times 0,012 = 0,9 \\text{ m}^3$. Finalmente, convertimos los metros cúbicos a litros ($1 \\text{ m}^3 = 1000 \\text{ l}$) y aplicamos el aprovechamiento del 80 %: $0,9 \\times 1000 \\times 0,80 = 720 \\text{ l}$.\nRESPUESTA: 720\n\n— — —\n\nPrimero calculamos el consumo diario total: 180 litros (familia) + (14 gallinas × 0,25 litros) = 183,5 litros al día. Luego dividimos el volumen total del estanque por este consumo: 10.000 ÷ 183,5 ≈ 54,49 días. Como solo nos interesan los días completos, tomamos la parte entera.\nRESPUESTA: 54\n\n— — —\n\nPrimero calculo el costo total sin descuento: $5.490 \\times 40 = \\$219.600$.\nLuego determino la cantidad del descuento (10%): $\\$219.600 \\times 0,10 = \\$21.960$.\nFinalmente resto el descuento del total: $\\$219.600 - \\$21.960 = \\$197.640$.\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "calculo",
+ "segundos": 87.8,
+ "fecha": "2026-12-12T22:42:03",
+ "carga_sistema": 4.33,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 87.7636468410492,
+  "carga_s": 0.007600174,
+  "tokens_entrada": 277,
+  "s_entrada": 12.956689999000002,
+  "tokens_salida": 424,
+  "s_salida": 74.671232
+ },
+ "ram_mb": 3666
+}

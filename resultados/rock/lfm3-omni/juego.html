@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Atrapa los huevos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  canvas {
+    display: block;
+    background: #fff;
+  }
+  #score, #lives {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<canvas id="game"></canvas>
+<div id="score">
+  Puntuación: <span id="score">0</span>
+</div>
+<div id="lives">
+  Vidas: <span id="lives">3</span>
+</div>
+
+<script>
+  const canvas = document.getElementById('game');
+  const ctx = canvas.getContext('2d');
+  const scoreEl = document.getElementById('score');
+  const livesEl = document.getElementById('lives');
+
+  // Configuración del juego
+  const H = 400, W = 300, GAP = 20, CANASTRA_WIDTH = 40, CANASTRA_HEIGHT = 30;
+  const POINTS = 1;
+  const FAST = 10; // Multiplicador de velocidad cuando caen 10 puntos
+  const CANASTRA_SPEED = 5; // Velocidad base de la canasta
+
+  // Posiciones iniciales
+  let eggs = [
+    { x: 50, y: H - 100, speed: 1, color: '#ff0000' },
+    { x: 150, y: H - 100, speed: 1, color: '#ff0000' },
+    { x: 250, y: H - 100, speed: 1, color: '#ff0000' }
+  ];
+  let canastra = { x: CANASTRA_WIDTH / 2, y: H - CANASTRA_HEIGHT, width: CANASTRA_WIDTH, height: CANASTRA_HEIGHT };
+
+  // Variables de estado
+  let lives = 3;
+  let score = 0;
+
+  // Eventos
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+      canastra.y -= CANASTRA_SPEED;
+      if (canastra.y <= 0) {
+        canastra.y = H;
+      }
+    }
+    if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+      canastra.y += CANASTRA_SPEED;
+      if (canastra.y >= H) {
+        canastra.y = 0;
+      }
+    }
+  });
+
+  document.addEventListener('mousedown', (e) => {
+    const rect = canastra;
+    const x = Math.floor(e.clientX / W);
+    const y = Math.floor(e.clientY / H);
+    const dx = rect.x - x;
+    const dy = rect.y - y;
+    const length = Math.hypot(dx, dy);
+    const speed = Math.min(5, length / CANASTRA_HEIGHT);
+    const newX = x + (speed * dx / length);
+    const newY = y + (speed * dy / length);
+    const newRect = { x: Math.round(newX), y: Math.round(newY), width: CANASTRA_WIDTH, height: CANASTRA_HEIGHT };
+    canastra = newRect;
+  });
+
+  document.addEventListener('mouseup', () => {
+    const rect = canastra;
+    const x = Math.floor(e.clientX / W);
+    const y = Math.floor(e.clientY / H);
+    const dx = rect.x - x;
+    const dy = rect.y - y;
+    const length = Math.hypot(dx, dy);
+    const speed = Math.min(5, length / CANASTRA_HEIGHT);
+    const newX = x + (speed * dx / length);
+    const newY = y + (speed * dy / length);
+    const newRect = { x: Math.round(newX), y: Math.round(newY), width: CANASTRA_WIDTH, height: CANASTRA_HEIGHT };
+    canastra = newRect;
+  });
+
+  // Función para dibujar una gallina
+  function drawGallina(x, y, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 20, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar una canasta
+  function drawCanasta(x, y, width, height) {
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(x, y, width, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar un huevo
+  function drawEgg(x, y, speed, color) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, 10, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar un punto
+  function drawPoint(x, y) {
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.arc(x, y, 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar el puntaje
+  function drawScore() {
+    ctx.fillStyle = '#000';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(score, canvas.width / 2, 40);
+  }
+
+  // Función para dibujar las vidas
+  function drawLives() {
+    ctx.fillStyle = '#000';
+    ctx.font = '18px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(lives, canvas.width / 2, 80);
+  }
+
+  // Función principal del juego
+  function game() {
+    drawScore();
+    drawLives();
+
+    // Dibujar gallinas
+    eggs.forEach(egg => {
+      drawGallina(egg.x, egg.y, egg.speed, egg.color);
+    });
+
+    // Dibujar canasta
+    drawCanasta(canastra.x, canastra.y, CANASTRA_WIDTH, CANASTRA_HEIGHT);
+
+    // Eventos de entrada
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowUp' || e.key === 'w' || e.key === 'W') {
+        canastra.y -= CANASTRA_SPEED;
+        if (canastra.y <= 0) {
+          canastra.y = H;
+        }
+      }
+      if (e.key === 'ArrowDown' || e.key === 's' || e.key === 'S') {
+        canastra.y += CANASTRA_SPEED;
+        if (canastra.y >= H) {
+          canastra.y = 0;
+        }
+      }
+    });
+
+    document.addEventListener('mousedown', (e) => {
+      const rect = canastra;
+      const x = Math.floor(e.clientX / W);
+      const y = Math.floor(e.clientY / H);
+      const dx = rect.x - x;
+      const dy = rect.y - y;
+      const length = Math.hypot(dx, dy);
+      const speed = Math.min(5, length / CANASTRA_HEIGHT);
+      const newX = x + (speed * dx / length);
+      const newY = y + (speed * dy / length);
+      const newRect = { x: Math.round(newX), y: Math.round(newY), width: CANASTRA_WIDTH, height: CANASTRA_HEIGHT };
+      canastra = newRect;
+    });
+
+    document.addEventListener('mouseup', () => {
+      const rect = canastra;
+      const x = Math.floor(e.clientX / W);
+      const y = Math.floor(e.clientY / H);
+      const dx = rect.x - x;
+      const dy = rect.y - y;
+      const length = Math.hypot(dx, dy);
+      const speed = Math.min(5, length / CANASTRA_HEIGHT);
+      const newX = x + (speed * dx / length);
+      const newY = y + (speed * dy / length);
+      const newRect = { x: Math.round(newX), y: Math.round(newY), width: CANASTRA_WIDTH, height: CANASTRA_HEIGHT };
+      canastra = newRect;
+    });
+
+    // Eventos de puntuación
+    document.addEventListener('keydown', (e) => {
+      if (e.key === ' ') {
+        score += POINTS;
+        drawScore();
+        if (score % 10 === 0) {
+          lives -= 1;
+          if (lives <= 0) {
+            drawLives();
+            drawScore();
+            document.getElementById('score').textContent = 'Fin del juego';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document.getElementById('lives').textContent = '0';
+            document.getElementById('score').textContent = '0';
+            document

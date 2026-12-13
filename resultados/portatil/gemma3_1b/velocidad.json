@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "Aquí tienes un texto largo que explora el agua en el campo, inspirado en los datos proporcionados, expandiendo la idea y creando una atmósfera poética:\n\n---\n\nEl sol, en ese día de marzo de 2027, pintaba el campo en tonos ámbar y dorado, un lienzo inmenso y vivo que se extendía hasta el horizonte, el borde de la hacienda de Lo Zárate. El aire, aún cargado del aroma dulce de la tierra mojada después",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma3:1b",
+ "prueba": "velocidad",
+ "segundos": 12.4,
+ "fecha": "2026-12-12T16:45:59",
+ "carga_sistema": 4.43,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 12.382133483886719,
+  "carga_s": 2.621371807,
+  "tokens_entrada": 836,
+  "s_entrada": 4.937703,
+  "tokens_salida": 128,
+  "s_salida": 4.817107
+ },
+ "ram_mb": 883,
+ "velocidad": {
+  "carga_s": 2.62,
+  "tokens_entrada": 836,
+  "entrada_tps": 169.31,
+  "tokens_salida": 128,
+  "salida_tps": 26.57
+ }
+}

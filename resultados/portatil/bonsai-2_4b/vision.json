@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.7142857142857143,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 52.48
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Roja.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 32.25
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "No",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 45.03
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "No",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 33.97
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": false,
+   "nota": "El producto es **Diazon 60%** (una solución tópica para el tratamiento de la leucodermia). La caja indica que contiene un **60%**.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 38.54
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, para **planteles sanos** se usan **20 g** por cada 100 litros de agua.\n\nEsto se puede ver en el texto: *\"Dosisificación y uso: Via oral Disol",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 53.86
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "Basado en la imagen, aquí tienes la respuesta:\n\n*   **Nombre del producto:** Se llama **Biovit Forte**.\n*   **Para qué animales es:** Es un suplemento multivita",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 39.86
+  }
+ ],
+ "salida": "La imagen muestra un pequeño refugio de madera con una estructura de jaula de alambre visible dentro, ubicado en un terreno árido y soleado. En el suelo hay varios elementos relacionados con el cuidado animal, como un alimentador blanco sobre un plato rojo, un tazón de agua y una pila de excrementos.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "bonsai-2:4b",
+ "prueba": "vision",
+ "segundos": 335.8,
+ "fecha": "2026-12-12T18:06:12",
+ "carga_sistema": 10.61,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 335.7913384437561,
+  "carga_s": 2.8142646410000003,
+  "tokens_entrada": 2638,
+  "s_entrada": 298.43510799999996,
+  "tokens_salida": 280,
+  "s_salida": 34.194669999000006
+ },
+ "ram_mb": 1710
+}

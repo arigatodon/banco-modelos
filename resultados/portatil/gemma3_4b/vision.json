@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.7142857142857143,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 49.25
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Rojo.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 35.11
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": true,
+   "nota": "Sí.",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 42.28
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "No.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 39.06
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "La caja muestra el producto **Diazinon 60%**. \n\nEl porcentaje indica que la solución contiene el 60% de diazina, un ingrediente activo.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 44.78
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": false,
+   "nota": "Según la etiqueta, la dosis para planteles sanos es de **40 gramos por 100 litros de agua**.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 41.6
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "El producto se llama **BIOVIT FORTE**. \n\nEs un **multivitaminico para animales** (uso veterinario).",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 47.14
+  }
+ ],
+ "salida": "La imagen muestra un gallinero rústico, construido con madera y con una malla de alambre para proteger a las aves.  El espacio está cubierto con una lona verde y contiene varios recipientes para comida y agua, además de un pollito en el suelo.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "gemma3:4b",
+ "prueba": "vision",
+ "segundos": 338.7,
+ "fecha": "2026-12-12T19:51:12",
+ "carga_sistema": 4.21,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 338.7397871017456,
+  "carga_s": 3.137631014,
+  "tokens_entrada": 2365,
+  "s_entrada": 320.05328600000007,
+  "tokens_salida": 162,
+  "s_salida": 15.038967998
+ },
+ "ram_mb": 2888
+}

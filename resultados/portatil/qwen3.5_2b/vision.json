@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 16.37
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 16.25
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 19.05
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 15.88
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "La caja muestra el producto **Diazinon 60%**, que es una solución tópica. El porcentaje indica que contiene diazinon al 60%.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 14.8
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, para **planteles sanos** se usan **20 g por cada 100 L de agua**.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 19.14
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **BIOVIT FORTE** y es un **multivitamínico para animales**.\n\nEs una combinación de vitaminas dispersable en agua, formulada especialmente p",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 32.99
+  }
+ ],
+ "salida": "La imagen muestra una estructura de madera con techo verde, que parece ser un nido para aves o un pequeño refugio. Dentro hay cajas y materiales que sugieren actividad de cría o recolección. En el suelo se observan recipientes como un bebedero blanco y un plato, además de una roca y una cuerda colgando del poste. El entorno es rústico, con vegetación seca al fondo, indicando un lugar exterior abierto.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "vision",
+ "segundos": 154.2,
+ "fecha": "2026-12-12T18:56:26",
+ "carga_sistema": 5.25,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 154.2224133014679,
+  "carga_s": 7.396247282999999,
+  "tokens_entrada": 2638,
+  "s_entrada": 118.323736,
+  "tokens_salida": 293,
+  "s_salida": 28.138821
+ },
+ "ram_mb": 2370
+}

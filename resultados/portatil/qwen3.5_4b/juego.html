@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Huevos</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #2c3e50;
+            font-family: 'Arial', sans-serif;
+            overflow: hidden; /* Evitar scrollbars */
+            touch-action: none; /* Mejorar respuesta táctil */
+        }
+
+        canvas {
+            display: block;
+            background-color: #87CEEB; /* Cielo azul */
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Dejar pasar clicks al canvas cuando no estamos en pantalla */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .hud {
+            padding: 20px;
+            color: white;
+            font-size: 24px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            display: flex;
+            justify-content: space-between;
+        }
+
+        #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            display: none; /* Oculto por defecto */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            pointer-events: auto;
+            color: white;
+        }
+
+        #game-over-screen h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            color: #e74c3c;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 24px;
+            background-color: #27ae60;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.1s;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            background-color: #2ecc71;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Capa de Interfaz -->
+    <div id="ui-layer">
+        <div class="hud">
+            <span>Puntos: <span id="score">0</span></span>
+            <span>Vidas: <span id="lives">3</span></span>
+        </div>
+    </div>
+
+    <!-- Pantalla de Fin del Juego -->
+    <div id="game-over-screen">
+        <h1>Fin del juego</h1>
+        <p>Puntuación final: <span id="final-score">0</span></p>
+        <button onclick="resetGame()">Jugar de nuevo</button>
+    </div>
+
+    <!-- Canvas -->
+    <canvas id="gameCanvas"></canvas>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Elementos UI
+    const scoreEl = document.getElementById('score');
+    const livesEl = document.getElementById('lives');
+    const gameOverScreen = document.getElementById('game-over-screen');
+    const finalScoreEl = document.getElementById('final-score');
+
+    // Configuración del juego
+    let width, height;
+    let animationId;
+    let isGameOver = false;
+
+    // Estado del juego
+    let score = 0;
+    let lives = 3;
+    let baseSpeed = 2;
+    let difficultyMultiplier = 1;
+    
+    // Inputs
+    const keys = {
+        ArrowLeft: false,
+        ArrowRight: false
+    };
+
+    // Objetos del juego
+    const basket = {
+        x: 0,
+        y: 0,
+        width: 60,
+        height: 40,
+        speed: 5,
+        color: '#f1c40f'
+    };
+
+    const chickens = [
+        { x: 0, y: 0, color: '#e74c3c', speed: 2 }, // Rojo
+        { x: 0, y: 0, color: '#2ecc71', speed: 2.5 }, // Verde
+        { x: 0, y: 0, color: '#f39c12', speed: 3 }   // Naranja
+    ];
+
+    let eggs = [];
+    let eggTimer = 0;
+    const EGG_SPAWN_RATE = 60; // Frames entre huevos (aprox 1 seg a 60fps)
+
+    // --- Inicialización y Redimensionamiento ---
+
+    function resize() {
+        width = window.innerWidth;
+        height = window.innerHeight;
+        canvas.width = width;
+        canvas.height = height;
+
+        // Posicionar canasta abajo centrada
+        basket.x = width / 2 - basket.width / 2;
+        basket.y = height - 100;
+
+        // Ajustar gallinas arriba
+        const gap = (height * 0.3) / 3;
+        chickens[0].y = height * 0.2 - gap;
+        chickens[1].y = height * 0.35 - gap;
+        chickens[2].y = height * 0.48 - gap;
+
+        // Ajustar posición X de gallinas para que estén separadas
+        const startX = width / 2 - (width * 0.6 / 3);
+        chickens.forEach((chicken, index) => {
+            chicken.x = startX + (index * (width * 0.15));
+        });
+    }
+
+    window.addEventListener('resize', resize);
+    resize();
+
+    // --- Lógica del Juego ---
+
+    function spawnEgg() {
+        const egg = {
+            x: Math.random() * (width - 20), // Posición aleatoria horizontal
+            y: height * 0.15, // Empiezan arriba
+            radius: 10,
+            speed: baseSpeed + (Math.random() * 1.5) + (difficultyMultiplier * 0.5),
+            color: '#fff'
+        };
+        eggs.push(egg);
+    }
+
+    function update() {
+        if (isGameOver) return;
+
+        // Mover gallinas de lado a lado suavemente
+        chickens.forEach((chicken, index) => {
+            chicken.x += chicken.speed * (Math.random() > 0.5 ? 1 : -1);
+            
+            // Rebotar en los bordes
+            if (chicken.x <= 0 || chicken.x + 40 >= width) {
+                chicken.speed *= -1;
+            }
+        });
+
+        // Mover canasta
+        if (keys.ArrowLeft && basket.x > 0) {
+            basket.x -= basket.speed;
+        }
+        if (keys.ArrowRight && basket.x + basket.width < width) {
+            basket.x += basket.speed;
+        }
+
+        // Generar huevos
+        eggTimer++;
+        if (eggTimer >= EGG_SPAWN_RATE) {
+            spawnEgg();
+            eggTimer = 0;
+        }
+
+        // Actualizar y dibujar huevos
+        for (let i = eggs.length - 1; i >= 0; i--) {
+            let e = eggs[i];
+            e.y += e.speed;
+
+            // Colisión con la canasta
+            if (
+                e.y + e.radius >= basket.y &&
+                e.x >= basket.x &&
+                e.x <= basket.x + basket.width
+            ) {
+                score++;
+                scoreEl.innerText = score;
+                
+                // Aumentar dificultad cada 10 puntos
+                if (score % 10 === 0) {
+                    difficultyMultiplier += 0.5;
+                }
+
+                eggs.splice(i, 1);
+                continue;
+            }
+
+            // Colisión con el suelo (Perder vida)
+            if (e.y >= height - 20) {
+                lives--;
+                livesEl.innerText = lives;
+                eggs.splice(i, 1);
+                
+                // Efecto visual simple de "bailar" o parpadear la pantalla podría ir aquí
+                if (lives <= 0) {
+                    endGame();
+                }
+            }
+        }
+    }
+
+    function draw() {
+        // Limpiar canvas
+        ctx.clearRect(0, 0, width, height);
+
+        // Dibujar Gallinas
+        chickens.forEach(chicken => {
+            // Cuerpo
+            ctx.fillStyle = chicken.color;
+            ctx.beginPath();
+            ctx.arc(chicken.x + 20, chicken.y + 20, 30, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Cabeza
+            ctx.fillStyle = '#fff';
+            ctx.beginPath();
+            ctx.arc(chicken.x + 15, chicken.y - 10, 15, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Ojos
+            ctx.fillStyle = 'black';
+            ctx.beginPath();
+            ctx.arc(chicken.x + 13, chicken.y - 12, 3, 0, Math.PI * 2);
+            ctx.arc(chicken.x + 17, chicken.y - 12, 3, 0, Math.PI * 2);
+            ctx.fill();
+
+            // Pico
+            ctx.fillStyle = '#f1c40f';
+            ctx.beginPath();
+            ctx.moveTo(chicken.x + 15, chicken.y - 8);
+            ctx.lineTo(chicken.x + 22, chicken.y - 5);
+            ctx.lineTo(chicken.x + 15, chicken.y - 2);
+            ctx.fill();
+
+            // Patas
+            ctx.fillStyle = '#333';
+            ctx.beginPath();
+            ctx.ellipse(chicken.x + 10, chicken.y + 40, 8, 5, Math.PI / 4, 0, Math.PI * 2);
+            ctx.ellipse(chicken.x + 30, chicken.y + 40, 8, 5, -Math.PI / 4, 0, Math.PI * 2);
+            ctx.fill();
+        });
+
+        // Dibujar Canasta
+        ctx.fillStyle = basket.color;
+        ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+        
+        // Borde canasta
+        ctx.strokeStyle = '#d4ac0d';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(basket.x, basket.y, basket.width, basket.height);
+
+        // Dibujar Huevos
+        eggs.forEach(e => {
+            ctx.fillStyle = e.color;
+            ctx.beginPath();
+            ctx.ellipse(e.x, e.y, e.radius, e.radius * 1.3, 0, 0, Math.PI * 2);
+            ctx.fill();
+            
+            // Brillo del huevo
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(e.x - 5, e.y - 3);
+            ctx.lineTo(e.x + 5, e.y - 8);
+            ctx.stroke();
+        });
+    }
+
+    function gameLoop() {
+        update();
+        draw();
+        if (!isGameOver) {
+            animationId = requestAnimationFrame(gameLoop);
+        }
+    }
+
+    // --- Manejo de Eventos ---
+
+    window.addEventListener('keydown', (e) => {
+        if (keys.hasOwnProperty(e.code)) {
+            keys[e.code] = true;
+        }
+    });
+
+    window.addEventListener('keyup', (e) => {
+        if (keys.hasOwnProperty(e.code)) {
+            keys[e.code] = false;
+        }
+    });
+
+    // Soporte para Mouse y Touch
+    canvas.addEventListener('mousemove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        const mouseX = e.clientX - rect.left;
+        
+        // Centrar canasta en el mouse
+        basket.x = mouseX - basket.width / 2;
+        
+        // Límites
+        if (basket.x < 0) basket.x = 0;
+        if (basket.x + basket.width > width) basket.x = width - basket.width;
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault(); // Prevenir scroll
+        const rect = canvas.getBoundingClientRect();
+        const touchX = e.touches[0].clientX - rect.left;
+        
+        basket.x = touchX - basket.width / 2;
+        
+        if (basket.x < 0) basket.x = 0;
+        if (basket.x + basket.width > width) basket.x = width - basket.width;
+    }, { passive: false });
+
+
+    // --- Fin del Juego ---
+
+    function endGame() {
+        isGameOver = true;
+        cancelAnimationFrame(animationId);
+        finalScoreEl.innerText = score;
+        gameOverScreen.style.display = 'flex';
+    }
+
+    function resetGame() {
+        score = 0;
+        lives = 3;
+        difficultyMultiplier = 1;
+        eggs = [];
+        
+        scoreEl.innerText = score;
+        livesEl.innerText = lives;
+        
+        gameOverScreen.style.display = 'none';
+        isGameOver = false;
+        
+        gameLoop();
+    }
+
+    // Iniciar
+    gameLoop();
+
+</script>
+</body>
+</html>

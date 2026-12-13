@@ -1,0 +1,40 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 13.85
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 10.07
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 8.12
+  }
+ ],
+ "salida": "1. **Calcular el volumen de lluvia:** $30 + 25 + 20 = 75 \\text{ m}^2$.\n2. **Convertir la profundidad a metros:** $12 \\text{ mm} = 0.012 \\text{ m}$.\n3. **Calcular el volumen total en metros cúbicos:** $75 \\times 0.012 = 0.9 \\text{ m}^3$.\n4. **Convertir a litros (1 m³ = 1000 L):** $0.9 \\times 1000 = 900 \\text{ L}$.\n5. **Aplicar el porcentaje aprovechado:** $900 \\times 0.80 = 720 \\text{ L}$.\n\nRESPUESTA: 720\n\n— — —\n\n1. Total de gallinas: 14 gallinas × 0,25 litros/gallina = 3,5 litros/día.\n2. Agua total disponible: 10.000 litros.\n3. Agua consumida por familia: 180 litros/día.\n4. Agua total consumido diario: 180 + 3,5 = 183,5 litros/día.\n5. Días completos: 10.000 ÷ 183,5 ≈ 54,6 días.\n\nRESPUESTA: 54\n\n— — —\n\nCálculo del precio total antes del descuento: 40 sacos × $5.490 = $219.600. Aplicación del descuento del 10% sobre este monto: $219.600 - ($219.600 × 0.10) = $197.640. Pago final: $197.640.\n\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "calculo",
+ "segundos": 32.0,
+ "fecha": "2026-12-12T18:47:36",
+ "carga_sistema": 5.24,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 32.042510986328125,
+  "carga_s": 0.0023661150000000002,
+  "tokens_entrada": 277,
+  "s_entrada": 4.08144,
+  "tokens_salida": 426,
+  "s_salida": 27.906977
+ },
+ "ram_mb": 2370
+}

@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Agua en el Campo Cartagenero: Entre la Esperanza del Aljibe y la Realidad del APR**\n\nEn los campos de Cartagena, donde el sol brilla con una intensidad que desafía a muchos vegetales y donde el viento sopla constantemente desde lo alto de las dunas hacia la costa, no existe un recurso tan vital como el agua. A pesar de la presencia de numerosos ríos y lagos en la región, la agricultura, la ga",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5:2b",
+ "prueba": "velocidad",
+ "segundos": 34.3,
+ "fecha": "2026-12-12T23:16:53",
+ "carga_sistema": 0.09,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 34.29072856903076,
+  "carga_s": 8.580817785,
+  "tokens_entrada": 843,
+  "s_entrada": 11.146702,
+  "tokens_salida": 128,
+  "s_salida": 14.55155
+ },
+ "ram_mb": 2910,
+ "velocidad": {
+  "carga_s": 8.58,
+  "tokens_entrada": 843,
+  "entrada_tps": 75.63,
+  "tokens_salida": 128,
+  "salida_tps": 8.8
+ }
+}

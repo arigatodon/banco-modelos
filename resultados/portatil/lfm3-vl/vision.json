@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.5714285714285714,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": false,
+   "nota": "2",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 8.51
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Marrón.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 6.99
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "No",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 6.31
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "No.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 6.16
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "Es un producto llamado Diazinon 60%, que se indica como una solución tópica.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 7.1
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta, se usan 20 gramos de planteles sanos por cada 100 litros de agua.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 7.4
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "El producto se llama \"BIOVIT FORTE\" y está diseñado para animales.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 6.89
+  }
+ ],
+ "salida": "La imagen muestra una estructura de madera con un techo de malla verde que parece ser un refugio para animales, posiblemente pollos o ratones. En el suelo de tierra hay un bolillo de plástico blanco sobre una base roja y otra fuente de agua o alimento.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "lfm3-vl",
+ "prueba": "vision",
+ "segundos": 63.8,
+ "fecha": "2026-12-12T17:21:53",
+ "carga_sistema": 8.08,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 63.76665115356445,
+  "carga_s": 2.487483952,
+  "tokens_entrada": 2632,
+  "s_entrada": 52.046592,
+  "tokens_salida": 142,
+  "s_salida": 9.058003
+ },
+ "ram_mb": 1564
+}

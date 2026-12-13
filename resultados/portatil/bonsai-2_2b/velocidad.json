@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "La historia del agua en el campo se desvanece rápidamente cuando se pone a ver el pasado de los datos falsos que te proporcionaste. En realidad, el agua no es un producto que se compra con un camión aljibe; es un recurso vital que se cultiva, se captura y se distribuye mediante sistemas naturales o tecnológicos realistas. La situación del \"concejo municipal\" en Cartagena es un ejemplo de la import",
+ "detalle": [],
+ "error": null,
+ "modelo": "bonsai-2:2b",
+ "prueba": "velocidad",
+ "segundos": 54.3,
+ "fecha": "2026-12-12T17:28:55",
+ "carga_sistema": 8.69,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 54.25798177719116,
+  "carga_s": 3.410124721,
+  "tokens_entrada": 843,
+  "s_entrada": 43.537321,
+  "tokens_salida": 128,
+  "s_salida": 7.304405
+ },
+ "ram_mb": 904,
+ "velocidad": {
+  "carga_s": 3.41,
+  "tokens_entrada": 843,
+  "entrada_tps": 19.36,
+  "tokens_salida": 128,
+  "salida_tps": 17.52
+ }
+}

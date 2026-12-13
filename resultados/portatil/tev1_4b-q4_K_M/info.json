@@ -1,0 +1,25 @@
+{
+ "tag": "tev1:4b-q4_K_M",
+ "capacidades": [
+  "decision"
+ ],
+ "detalles": {
+  "parent_model": "tev1:4b-q4_K_M",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.3B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "tev1:4b-q4_K_M",
+  "nombre": "Tev1 4B",
+  "autor": "Together AI",
+  "grupo": "decision",
+  "publicado": "2026-10-14",
+  "gb": 2.78
+ }
+}

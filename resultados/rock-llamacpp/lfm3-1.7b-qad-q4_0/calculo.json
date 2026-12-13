@@ -1,0 +1,40 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 20.4
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 17.19
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 12.27
+  }
+ ],
+ "salida": "La casa tiene tres techos de áreas:\n- 30 m²  \n- 25 m²  \n- 20 m²  \n\nPrimero calculamos la superficie total del techo:\n\n\\(30 + 25 + 20 = 75 \\text{ m}^2\\)\n\nCada metro cuadrado de techo, cuando llueve 12 mm de lluvia, recibe ese volumen de agua.  \nEl volumen por metro cuadrado es:\n\n\\[\n1 \\text{ m} = 1000 \\text{ mm}\n\\]\n\nPor tanto, 12 mm = \\(12/1000\\) m = 0.012 m.\n\nVolumen total de agua que caería en el techo (en metros cúbicos):\n\n\\[\n75 \\text{ m}^2 \\times 0.012 \\text{ m} = 0.9 \\text{ m}^3\n\\]\n\nSolo se aprovecha el 80 % del agua:\n\n\\[\n0.9 \\text{ m}^3 \\times 0.80 = 0.72 \\text{ m}^3\n\\]\n\nConvertimos metros cúbicos a litros (1 m³ = 1000 L):\n\n\\[\n0.72 \\text{ m}^3 \\times 1000 \\frac{\\text{L}}{\\text{m}^3} = 720 \\text{ L}\n\\]\n\n**Respuesta:** 720\n\nRESPUESTA: 720\n\n— — —\n\nEl consumo diario total de agua es:\n\n- Familia: 180 litros/día  \n- Gallinas: 14 gallinas × 0,25 litros/gallina = 3,5 litros/día  \n\nTotal por día = 180 + 3,5 = **183,5 litros/día**.\n\nPara saber cuántos días completos el agua dura, dividimos la capacidad total del estanque entre el consumo diario:\n\n\\[\n\\frac{10{,}000\\ \\text{litros}}{183.5\\ \\text{litros/día}} \\approx 54.44\\ \\text{días}\n\\]\n\nComo solo se cuentan **días completos**, tomamos la parte entera de 54,44.\n\n**RESPUESTA: 54**\n\n— — —\n\nPrimero calculamos el costo total sin descuento:  \n\\(5{,}490 \\times 40 = 219{,}600\\) pesos.\n\nAplicamos un descuento del 10 % sobre ese total:  \nDescuento = \\(0,10 \\times 219{,}600 = 21{,}960\\) pesos.\n\nPrecio final a pagar = costo total – descuento:  \n\\(219{,}600 - 21{,}960 = 197{,}640\\) pesos.\n\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "lfm3-1.7b-qad-q4_0",
+ "prueba": "calculo",
+ "segundos": 49.9,
+ "fecha": "2026-12-13T01:27:06",
+ "carga_sistema": 4.81,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 49.86918258666992,
+  "carga_s": 0.0,
+  "tokens_entrada": 274,
+  "s_entrada": 3.702297,
+  "tokens_salida": 569,
+  "s_salida": 46.146074999999996
+ },
+ "ram_mb": null
+}

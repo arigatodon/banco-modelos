@@ -1,0 +1,27 @@
+{
+ "tag": "lfm3",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools"
+ ],
+ "detalles": {
+  "parent_model": "LFM3-1.7B-Q4_K_M.gguf",
+  "format": "gguf",
+  "family": "lfm3",
+  "families": [
+   "lfm3"
+  ],
+  "parameter_size": "1.7B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "lfm3",
+  "nombre": "LFM3 1.7B",
+  "autor": "Liquid AI",
+  "grupo": "texto",
+  "publicado": "2026-10-29",
+  "gb": 1.1
+ }
+}

@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "184 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "El Concejo Municipal de Cartagena aprueba compra de camión aljibe para abastecimiento de comunidades  \nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la compra de un camión aljibe de 85 millones de pesos, financiado con fondos del Gobierno Regional. El camión permitirá abastecer a 120 familias de Lo Zárate y El Turco que no disponen de agua potable de manera segura. La decisión se basó en una votación cerrada, con 5 votos a favor y una abstención.  \n\nEl concejal Ana Pérez destacó que, aunque el camión representa un avance inmediato, no es una solución definitiva según ella. «Es un paso, pero la solución definitiva es el APR», aseguró la concejala, refiriéndose al Área Provisoria de Refuerzo de la Comunidad, que busca proyectos a largo plazo.  \n\nLa entrega del camión se prevé para marzo de 2027, una vez implementados los planes de reparación y mantenimiento. Si bien la initiative beneficia a una población vulnerable, la dependencia de soluciones temporales podría limitar su impacto. El proceso, aunque exitoso, plantea dudas sobre la sostenibilidad de este tipo de intervenciones sin planes de inversión sostenible.",
+ "error": null,
+ "modelo": "nemotron-3-nano:4b",
+ "prueba": "noticia",
+ "segundos": 41.9,
+ "fecha": "2026-12-12T19:02:26",
+ "carga_sistema": 4.47,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 41.892508029937744,
+  "carga_s": 0.001558827,
+  "tokens_entrada": 228,
+  "s_entrada": 13.211263,
+  "tokens_salida": 273,
+  "s_salida": 28.544817
+ },
+ "ram_mb": 3114
+}

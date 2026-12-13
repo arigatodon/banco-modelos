@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Atrapa los huevos</title>
+  <style>
+    body {
+      font-family: 'Arial', sans-serif;
+      background: #f0f0f0;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      color: #333;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      padding: 20px;
+      text-align: center;
+      position: relative;
+    }
+
+    .game-area {
+      position: relative;
+      width: 100%;
+      height: 600px;
+      overflow: hidden;
+      margin: 0 auto;
+      background: #000;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+    }
+
+    canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 1;
+    }
+
+    .controls {
+      margin: 20px 0;
+      text-align: left;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      margin: 0 5px;
+      width: 100%;
+      display: block;
+    }
+
+    .controls button:hover {
+      background: #45a049;
+    }
+
+    .score-info {
+      margin: 20px 0;
+      font-size: 18px;
+      color: #333;
+      text-align: left;
+    }
+
+    .score-info h3 {
+      margin: 0;
+      font-size: 24px;
+      color: #000;
+    }
+
+    .score-info p {
+      margin: 0;
+      font-size: 16px;
+      color: #666;
+    }
+
+    .game-over {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0, 0, 0, 0.8);
+      color: white;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      display: none;
+      z-index: 100;
+      box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .game-over h2 {
+      margin: 0;
+      font-size: 24px;
+      color: #fff;
+      font-weight: bold;
+    }
+
+    .game-over p {
+      margin: 10px 0;
+      font-size: 16px;
+    }
+
+    .restart-btn {
+      margin-top: 20px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      display: block;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-over button {
+      margin-top: 10px;
+      padding: 10px 20px;
+      background: #4CAF50;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 16px;
+      width: 100%;
+      display: block;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:focus {
+      outline: none;
+    }
+
+    .game-over button:active {
+      background: #45a049;
+    }
+
+    .game-over button:hover {
+      background: #45a049;

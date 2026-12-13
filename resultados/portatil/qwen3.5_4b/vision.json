@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 24.1
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 14.3
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 26.44
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 14.85
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto es **Diazinon**, y la caja indica un **60%** de concentración. Es una solución tópica, probablemente usada como insecticida o herbicida en aplicacio",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 26.65
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta del producto **BIOVIT FORTE**, para **planteles sanos** se recomienda:\n\n> **20 g / 100 L de agua**\n\nEsta información aparece en la sección “Do",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 53.42
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **Biovit Forte**, y está formulado como un **multivitamínico para aves y cerdos**. Es un suplemento veterinario dispersible en agua, indica",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 21.73
+  }
+ ],
+ "salida": "La imagen muestra un pequeño cobertizo de madera con una estructura de malla metálica, probablemente utilizado como gallinero o refugio para animales pequeños. En el suelo hay un comedero y un bebedor para aves, junto con algunos objetos dispersos que sugieren uso activo del espacio.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "vision",
+ "segundos": 215.2,
+ "fecha": "2026-12-12T17:04:59",
+ "carga_sistema": 5.96,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 215.15430974960327,
+  "carga_s": 11.638538841,
+  "tokens_entrada": 2638,
+  "s_entrada": 152.30238300000002,
+  "tokens_salida": 282,
+  "s_salida": 50.704561
+ },
+ "ram_mb": 3145
+}

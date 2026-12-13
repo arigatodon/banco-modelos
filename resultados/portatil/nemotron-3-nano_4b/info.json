@@ -1,0 +1,27 @@
+{
+ "tag": "nemotron-3-nano:4b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools"
+ ],
+ "detalles": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "nemotron_h",
+  "families": [
+   "nemotron_h"
+  ],
+  "parameter_size": "4.0B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "nemotron-3-nano:4b",
+  "nombre": "Nemotron 3 Nano 4B",
+  "autor": "NVIDIA",
+  "grupo": "texto",
+  "publicado": "2026-10-17",
+  "gb": 2.84
+ }
+}

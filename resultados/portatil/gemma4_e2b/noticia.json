@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "161 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "## Cartagena Aprueba Compra de Camión Aljibe para Abastecer a Familias\n\n**Cartagena, San Antonio.** El Concejo Municipal de Cartagena tomó una decisión crucial el martes 9 de diciembre, aprobando la compra de un camión aljibe destinado a solucionar la falta de agua potable para 120 familias de los sectores Lo Zárate y El Turco. La adquisición tiene un costo total de 85 millones de pesos, financiados a través de fondos provenientes del Gobierno Regional.\n\nLa votación para la compra fue estrecha, con 5 votos a favor y una abstención registrada. Este proyecto busca aliviar la situación de las familias beneficiadas que actualmente carecen de acceso a agua potable. Se informó que el camión llegará a la comuna durante el mes de marzo de 2027.\n\nRespecto al avance de la problemática, la concejala Ana Pérez manifestó su perspectiva sobre la solución. \"Es un paso, pero la solución definitiva es el APR\", declaró, enfatizando la necesidad de abordar las soluciones estructurales a largo plazo.",
+ "error": null,
+ "modelo": "gemma4:e2b",
+ "prueba": "noticia",
+ "segundos": 26.3,
+ "fecha": "2026-12-12T19:15:16",
+ "carga_sistema": 3.96,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 26.259421348571777,
+  "carga_s": 0.000755672,
+  "tokens_entrada": 210,
+  "s_entrada": 0.825328,
+  "tokens_salida": 225,
+  "s_salida": 25.421793
+ },
+ "ram_mb": 1083
+}

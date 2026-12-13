@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Despertar del Agua: Una Oda al Campo de Cartagena y sus Silencios Húmedos**\n\nEn el corazón del Litoral Caribe, donde el sol acaricia la tierra con una fuerza que a veces parece doradora pero también cruel, se encuentra un paisaje que ha sido testigo silencioso de las luchas humanas más profundas: la búsqueda de agua. En las zonas rurales de Lo Zárate y El Turco, en el municipio de Cartagena, ",
+ "detalle": [],
+ "error": null,
+ "modelo": "bonsai-2:4b",
+ "prueba": "velocidad",
+ "segundos": 102.7,
+ "fecha": "2026-12-12T17:41:02",
+ "carga_sistema": 4.59,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 102.6513946056366,
+  "carga_s": 17.420914558,
+  "tokens_entrada": 843,
+  "s_entrada": 70.885255,
+  "tokens_salida": 128,
+  "s_salida": 14.339171
+ },
+ "ram_mb": 1710,
+ "velocidad": {
+  "carga_s": 17.42,
+  "tokens_entrada": 843,
+  "entrada_tps": 11.89,
+  "tokens_salida": 128,
+  "salida_tps": 8.93
+ }
+}

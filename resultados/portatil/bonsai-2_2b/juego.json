@@ -1,0 +1,66 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <meta charset=\"UTF-8\">\n    <meta name=\"viewport\" content=\"width=device-width, initial-scale=1.0\">\n    <title>Atrapa los huevos</title>\n    <style>\n        body {\n            margin: 0;\n            padding: 0;\n            background-color: #222;\n   ",
+ "error": null,
+ "modelo": "bonsai-2:2b",
+ "prueba": "juego",
+ "segundos": 208.7,
+ "fecha": "2026-12-12T17:36:07",
+ "carga_sistema": 6.78,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 208.6798219680786,
+  "carga_s": 2.440420841,
+  "tokens_entrada": 205,
+  "s_entrada": 10.435893,
+  "tokens_salida": 2321,
+  "s_salida": 195.79948
+ },
+ "ram_mb": 1026,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

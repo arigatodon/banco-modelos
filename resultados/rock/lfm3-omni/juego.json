@@ -1,0 +1,56 @@
+{
+ "puntaje": 0.625,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false,
+   "nota": "se cortó al llegar al límite de 4000 tokens"
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Atrapa los huevos</title>\n<style>\n  body {\n    font-family: Arial, sans-serif;\n    background: #f0f0f0;\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 100vh;\n    margin: 0;\n  }\n  canva",
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "juego",
+ "segundos": 362.9,
+ "fecha": "2026-12-12T22:25:59",
+ "carga_sistema": 4.78,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 362.84701919555664,
+  "carga_s": 4.642666347,
+  "tokens_entrada": 213,
+  "s_entrada": 6.339351,
+  "tokens_salida": 4000,
+  "s_salida": 351.855111
+ },
+ "ram_mb": 2132,
+ "archivo": "juego.html"
+}

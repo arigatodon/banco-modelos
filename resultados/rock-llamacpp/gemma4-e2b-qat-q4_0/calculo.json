@@ -1,0 +1,40 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": true,
+   "nota": "dijo 720 (es 720)",
+   "segundos": 25.16
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 18.21
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 11.9
+  }
+ ],
+ "salida": "1. **Calcular el área total de los techos:** $30 \\text{ m}^2 + 25 \\text{ m}^2 + 20 \\text{ m}^2 = 75 \\text{ m}^2$.\n2. **Calcular el volumen total de agua que cae:** El agua cae $12 \\text{ mm}$ ($0.012 \\text{ m}$).\n   Volumen = Área $\\times$ Altura = $75 \\text{ m}^2 \\times 0.012 \\text{ m} = 0.9 \\text{ m}^3$.\n3. **Convertir el volumen a litros:** $1 \\text{ m}^3 = 1000 \\text{ litros}$.\n   Volumen en litros = $0.9 \\times 1000 = 900 \\text{ litros}$.\n4. **Calcular el agua aprovechada:** Se aprovecha el $80\\%$.\n   Agua aprovechada = $900 \\text{ litros} \\times 0.80 = 720 \\text{ litros}$.\n\nRESPUESTA: 720\n\n— — —\n\n**Paso 1: Calcular el consumo diario de la familia.**\nLa familia usa 180 litros al día.\n\n**Paso 2: Calcular el consumo diario de las gallinas.**\n14 gallinas $\\times$ 0,25 litros/gallina = 3,5 litros al día.\n\n**Paso 3: Calcular el consumo total diario.**\n180 litros (familia) + 3,5 litros (gallinas) = 183,5 litros al día.\n\n**Paso 4: Calcular la duración total en días.**\n10.000 litros / 183,5 litros/día $\\approx$ 54,58 días.\n\n**Paso 5: Determinar los días completos.**\nEl agua dura 54 días completos.\n\nRESPUESTA: 54\n\n— — —\n\n1. **Calcular el costo total sin descuento:** $5.490 \\times 40 = \\$219.600$\n2. **Calcular el descuento:** $219.600 \\times 0.10 = \\$21.960$\n3. **Calcular el precio final:** $219.600 - 21.960 = \\$197.640$\n\nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "gemma4-e2b-qat-q4_0",
+ "prueba": "calculo",
+ "segundos": 55.3,
+ "fecha": "2026-12-13T01:31:44",
+ "carga_sistema": 4.56,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 55.2650728225708,
+  "carga_s": 0.0,
+  "tokens_entrada": 262,
+  "s_entrada": 2.051602,
+  "tokens_salida": 556,
+  "s_salida": 53.202357
+ },
+ "ram_mb": null
+}

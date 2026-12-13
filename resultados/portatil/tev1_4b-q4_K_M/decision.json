@@ -1,0 +1,81 @@
+{
+ "puntaje": 0.95,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": true,
+   "segundos": 29.78,
+   "nota": "agua / urgente 97% (esperado agua / sí)"
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": false,
+   "segundos": 14.96,
+   "nota": "basura / urgente 73% (esperado basura / no)"
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": true,
+   "segundos": 11.29,
+   "nota": "seguridad / urgente 61% (esperado seguridad / sí)"
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": true,
+   "segundos": 7.53,
+   "nota": "caminos / urgente 58% (esperado caminos / sí)"
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": true,
+   "segundos": 7.63,
+   "nota": "otro / urgente 11% (esperado otro / no)"
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": true,
+   "segundos": 7.53,
+   "nota": "animales / urgente 95% (esperado animales / sí)"
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": true,
+   "segundos": 7.31,
+   "nota": "otro / urgente 2% (esperado otro / no)"
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": true,
+   "segundos": 9.62,
+   "nota": "agua / urgente 81% (esperado agua / sí)"
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": true,
+   "segundos": 13.76,
+   "nota": "basura / urgente 10% (esperado basura / no)"
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": true,
+   "segundos": 13.69,
+   "nota": "animales / urgente 19% (esperado animales / no)"
+  }
+ ],
+ "error": null,
+ "modelo": "tev1:4b-q4_K_M",
+ "prueba": "decision",
+ "segundos": 123.1,
+ "fecha": "2026-12-12T19:00:43",
+ "carga_sistema": 7.49,
+ "metricas": {
+  "llamadas": 10,
+  "segundos": 123.08618068695068,
+  "carga_s": 0.0,
+  "tokens_entrada": 4134,
+  "s_entrada": 0.0,
+  "tokens_salida": 0,
+  "s_salida": 0.0
+ },
+ "ram_mb": 3971
+}

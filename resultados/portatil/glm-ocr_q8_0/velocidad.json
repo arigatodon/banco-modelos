@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "- El Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la compra de un camión aljibe.\n- Costo: 85 millones de pesos, con fondos del Gobierno Regional.\n- Abastecerá a 120 familias de Lo Zárate y El Turco que no tienen agua potable.\n- Votación: 5 votos a favor y 1 abstencion.\n- El camión llegará en marzo de 2027.\n- La concejala Ana Pérez dijo: «Es un paso, pero la sol",
+ "detalle": [],
+ "error": null,
+ "modelo": "glm-ocr:q8_0",
+ "prueba": "velocidad",
+ "segundos": 18.2,
+ "fecha": "2026-12-12T18:14:59",
+ "carga_sistema": 7.76,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 18.178738355636597,
+  "carga_s": 4.47731013,
+  "tokens_entrada": 909,
+  "s_entrada": 7.982316,
+  "tokens_salida": 128,
+  "s_salida": 5.708392
+ },
+ "ram_mb": 1538,
+ "velocidad": {
+  "carga_s": 4.48,
+  "tokens_entrada": 909,
+  "entrada_tps": 113.88,
+  "tokens_salida": 128,
+  "salida_tps": 22.42
+ }
+}

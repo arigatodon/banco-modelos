@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "# El Agua como Vida: Una Oda al Campo Cartagenero entre Esperanza y Retos\n\nEn las extensas llanuras que rodean a Cartagena, donde el sol del Caribe despierta los campos con una intensidad casi sagrada, el agua no es solo un recurso natural; es la sangre de la tierra, el alma de la agricultura y el elemento más preciado para aquellos que han construido sus vidas bajo el cielo azul. Sin embargo, en ",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "velocidad",
+ "segundos": 73.7,
+ "fecha": "2026-12-12T22:38:06",
+ "carga_sistema": 4.65,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 73.74659419059753,
+  "carga_s": 9.33457468,
+  "tokens_entrada": 843,
+  "s_entrada": 41.800327,
+  "tokens_salida": 128,
+  "s_salida": 22.589146
+ },
+ "ram_mb": 3666,
+ "velocidad": {
+  "carga_s": 9.33,
+  "tokens_entrada": 843,
+  "entrada_tps": 20.17,
+  "tokens_salida": 128,
+  "salida_tps": 5.67
+ }
+}

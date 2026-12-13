@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "Claro, aquí tienes un texto largo y reflexivo sobre el agua en el campo, basado en los datos ficticios que proporcionaste. He usado los datos varias veces para enriquecer el contenido, manteniendo coherencia y profundidad temática.\n\n---\n\n**El agua en el campo: un paso hacia el futuro, pero no el final**\n\nEn el campo de Lo Zárate y El Turco, donde el ritmo de la vida se ríe bajo el sol de la sierra",
+ "detalle": [],
+ "error": null,
+ "modelo": "granite4.2:3b",
+ "prueba": "velocidad",
+ "segundos": 49.8,
+ "fecha": "2026-12-12T18:33:09",
+ "carga_sistema": 4.48,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 49.82261562347412,
+  "carga_s": 7.770434817,
+  "tokens_entrada": 903,
+  "s_entrada": 24.951056,
+  "tokens_salida": 128,
+  "s_salida": 17.096534
+ },
+ "ram_mb": 2657,
+ "velocidad": {
+  "carga_s": 7.77,
+  "tokens_entrada": 903,
+  "entrada_tps": 36.19,
+  "tokens_salida": 128,
+  "salida_tps": 7.49
+ }
+}

@@ -1,0 +1,81 @@
+{
+ "puntaje": 0.9,
+ "detalle": [
+  {
+   "caso": "Llevamos dos días sin agua en el pasaje Las Dunas, tenemos n…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 4.34
+  },
+  {
+   "caso": "El camión de la basura no pasó el lunes y ya hay perros romp…",
+   "ok": false,
+   "nota": "otro / False (esperado basura / False)",
+   "segundos": 1.61
+  },
+  {
+   "caso": "Anoche entraron a robar a la casa de la vecina, se llevaron …",
+   "ok": true,
+   "nota": "seguridad / True (esperado seguridad / True)",
+   "segundos": 2.17
+  },
+  {
+   "caso": "El camino a Lo Zárate tiene un hoyo enorme después del puent…",
+   "ok": true,
+   "nota": "caminos / True (esperado caminos / True)",
+   "segundos": 2.22
+  },
+  {
+   "caso": "¿Cuándo es la feria costumbrista de este año? Quiero inscrib…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 1.97
+  },
+  {
+   "caso": "Hay un perro atropellado en la berma frente al colegio, está…",
+   "ok": true,
+   "nota": "animales / True (esperado animales / True)",
+   "segundos": 1.63
+  },
+  {
+   "caso": "Felicitaciones al municipio por arreglar la plaza, quedó muy…",
+   "ok": true,
+   "nota": "otro / False (esperado otro / False)",
+   "segundos": 1.58
+  },
+  {
+   "caso": "Se rompió una matriz y el agua está corriendo por la calle E…",
+   "ok": true,
+   "nota": "agua / True (esperado agua / True)",
+   "segundos": 1.61
+  },
+  {
+   "caso": "Quiero saber si el punto limpio recibe vidrio y cuál es el h…",
+   "ok": false,
+   "nota": "otro / False (esperado basura / False)",
+   "segundos": 2.0
+  },
+  {
+   "caso": "Los perros del vecino se escapan y ladran toda la noche, no …",
+   "ok": true,
+   "nota": "animales / False (esperado animales / False)",
+   "segundos": 1.62
+  }
+ ],
+ "error": null,
+ "modelo": "qwen3.5-2b-q4_0",
+ "prueba": "clasificar",
+ "segundos": 20.8,
+ "fecha": "2026-12-13T01:28:31",
+ "carga_sistema": 4.57,
+ "metricas": {
+  "llamadas": 10,
+  "segundos": 20.754842281341553,
+  "carga_s": 0.0,
+  "tokens_entrada": 487,
+  "s_entrada": 8.269960000000001,
+  "tokens_salida": 163,
+  "s_salida": 12.429949000000002
+ },
+ "ram_mb": null
+}

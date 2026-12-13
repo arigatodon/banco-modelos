@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Atrapa los huevos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f0f0f0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    canvas {
+      background: #fff;
+      border: 1px solid #ccc;
+      display: block;
+      margin: 0 auto;
+    }
+    .score {
+      margin-top: 20px;
+      font-size: 14px;
+      color: #333;
+    }
+    .game {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #f9f9f9;
+      padding: 20px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    .hint {
+      margin-top: 5px;
+      font-size: 12px;
+      color: #555;
+    }
+  </style>
+</head>
+<body>
+  <div class="game">
+    <canvas id="gameCanvas" width="400" height="200"></canvas>
+    <div class="score">Puntuación: 0 | Vidas: 3</div>
+    <div class="hint">¡Juega!</div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const width = canvas.width;
+    const height = canvas.height;
+    let score = 0;
+    let lives = 3;
+    let speed = 1; // multiplicador de velocidad cuando se alcanza 10 puntos
+
+    function draw() {
+      ctx.clearRect(0, 0, width, height);
+
+      // Puntos
+      ctx.fillStyle = '#4caf50';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 20, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Vidas
+      ctx.fillStyle = '#f44336';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, lives, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Gallinas
+      ctx.fillStyle = '#d79a3a';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 30, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Canasta
+      ctx.fillStyle = '#f44336';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 60, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Huevos
+      ctx.fillStyle = '#ff9800';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 40, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Puntos por huevo
+      ctx.fillStyle = '#4caf50';
+      ctx.beginPath();
+      ctx.arc(width / 2, height / 2, 5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Puntos extra cada 10
+      if (score % 10 === 0) {
+        speed *= 1.2;
+      }
+    }
+
+    function update() {
+      // Movimiento de la canasta
+      ctx.save();
+      ctx.translate(width / 2, height / 2);
+      ctx.rotate(-Math.PI / 2); // invertir para que el movimiento sea hacia la derecha
+      ctx.translate(-width / 2, -height / 2);
+
+      // Mover la canasta
+      ctx.rotate(Math.PI / 2);
+      ctx.translate(width / 2, height / 2);
+      ctx.rotate(-Math.PI / 2);
+      ctx.translate(-width / 2, -height / 2);
+
+      // Mover los huevos
+      ctx.restore();
+
+      // Verificar si el huevo cayó al suelo
+      if (ctx.getImageData(0, 0, width, height).data[0] < 0) {
+        score--;
+        lives--;
+        if (lives <= 0) {
+          draw();
+          document.getElementById('game').innerText = 'Fin del juego';
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('span'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+          document.getElementById('game').appendChild(document.createElement('button'));
+         

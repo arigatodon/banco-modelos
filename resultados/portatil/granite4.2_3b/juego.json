@@ -1,0 +1,67 @@
+{
+ "puntaje": 0.8333333333333334,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": true
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false,
+   "nota": "se cortó al llegar al límite de 4000 tokens"
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": true
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Atrapa los huevos</title>\n  <style>\n    body {\n      margin: 0;\n      padding: 0;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      background-color: #f0f8ff;\n   ",
+ "error": null,
+ "modelo": "granite4.2:3b",
+ "prueba": "juego",
+ "segundos": 601.1,
+ "fecha": "2026-12-12T18:44:57",
+ "carga_sistema": 4.14,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 601.1453206539154,
+  "carga_s": 7.764926282,
+  "tokens_entrada": 229,
+  "s_entrada": 6.120952,
+  "tokens_salida": 4000,
+  "s_salida": 587.255147
+ },
+ "ram_mb": 3082,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

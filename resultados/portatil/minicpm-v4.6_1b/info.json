@@ -1,0 +1,27 @@
+{
+ "tag": "minicpm-v4.6:1b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "752.16M",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "minicpm-v4.6:1b",
+  "nombre": "MiniCPM-V 4.6 1B",
+  "autor": "OpenBMB",
+  "grupo": "vision",
+  "publicado": "2026-06-02",
+  "gb": 1.64
+ }
+}

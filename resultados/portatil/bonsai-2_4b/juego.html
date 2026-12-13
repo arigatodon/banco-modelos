@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Huevos</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #2c3e50;
+            color: white;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #game-container {
+            position: relative;
+            box-shadow: 0 0 20px rgba(0,0,0,0.5);
+            border-radius: 10px;
+            background-color: #ecf0f1;
+        }
+
+        canvas {
+            display: block;
+            border: 2px solid #34495e;
+            background-color: white;
+        }
+
+        #ui-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none; /* Let clicks pass through to canvas */
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .score-board {
+            display: flex;
+            justify-content: space-between;
+            font-size: 24px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .vitality-board {
+            font-size: 18px;
+            color: #7f8c8d;
+        }
+
+        #game-over-screen {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(44, 62, 80, 0.9);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: all;
+            transition: opacity 0.3s;
+        }
+
+        #game-over-screen.visible {
+            opacity: 1;
+        }
+
+        h1 {
+            font-size: 48px;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        p {
+            font-size: 20px;
+            color: #bdc3c7;
+            margin-bottom: 30px;
+        }
+
+        button {
+            padding: 15px 40px;
+            font-size: 24px;
+            font-weight: bold;
+            cursor: pointer;
+            background-color: #e74c3c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover {
+            background-color: #c0392b;
+        }
+    </style>
+</head>
+<body>
+
+<div id="game-container">
+    <canvas id="gameCanvas" width="800" height="600"></canvas>
+    
+    <div id="ui-layer">
+        <div class="score-board">
+            <span>Puntos:</span>
+            <span id="scoreDisplay">0</span>
+        </div>
+        <div class="vitality-board">
+            Vidas: <span id="livesDisplay">3</span>
+        </div>
+    </div>
+
+    <div id="game-over-screen">
+        <h1>Fin del Juego</h1>
+        <p>Puntaje final: <span id="finalScore">0</span></p>
+        <button onclick="resetGame()">Jugar de nuevo</button>
+    </div>
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // UI Elements
+    const scoreDisplay = document.getElementById('scoreDisplay');
+    const livesDisplay = document.getElementById('livesDisplay');
+    const gameOverScreen = document.getElementById('game-over-screen');
+    const finalScoreSpan = document.getElementById('finalScore');
+
+    // Game State
+    let isPlaying = true;
+    let score = 0;
+    let lives = 3;
+    let difficultyMultiplier = 1;
+    let gameSpeed = 5; // Base speed
+    
+    // Entities
+    const chickens = [];
+    const eggs = [];
+    
+    // Input
+    let isDragging = false;
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let mouseDown = false;
+
+    // Constants
+    const CHICKEN_SIZE = 40;
+    const EGG_SIZE = 25;
+    const CANVAS_WIDTH = canvas.width;
+    const CANVAS_HEIGHT = canvas.height;
+
+    // --- Classes ---
+
+    class Chicken {
+        constructor() {
+            this.x = Math.random() * (CANVAS_WIDTH - CHICKEN_SIZE) + CHICKEN_SIZE;
+            this.y = 50;
+            this.size = CHICKEN_SIZE;
+            this.color = '#e74c3c'; // Reddish
+            this.walkSpeed = (Math.random() * 2 + 1) * 2; // Random speed
+            this.direction = Math.random() > 0.5 ? 1 : -1;
+            
+            // Spawn logic: every 3 seconds roughly
+            if (this.x < 50) {
+                this.x = CANVAS_WIDTH - this.size;
+                this.y = 50;
+            }
+        }
+
+        update() {
+            this.x += this.direction * this.walkSpeed;
+            
+            // Bounce off walls
+            if (this.x <= 0) this.direction = -1;
+            if (this.x + this.size >= CANVAS_WIDTH) this.direction = 1;
+        }
+
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            
+            // Draw Body
+            ctx.beginPath();
+            ctx.ellipse(0, 0, this.size * 0.6, this.size * 0.4, -0.2, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+
+            // Draw Head
+            ctx.beginPath();
+            ctx.arc(-15, -15, 15, 0, Math.PI * 2);
+            ctx.fillStyle = '#d35400';
+            ctx.fill();
+
+            // Draw Beak
+            ctx.beginPath();
+            ctx.moveTo(-15, -15);
+            ctx.lineTo(15, -15);
+            ctx.lineTo(15, -25);
+            ctx.closePath();
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // Draw Legs
+            ctx.beginPath();
+            ctx.moveTo(-10, this.size * 0.6);
+            ctx.lineTo(-10, this.size + 15);
+            ctx.moveTo(10, this.size * 0.6);
+            ctx.lineTo(10, this.size + 15);
+            ctx.fillStyle = '#7f8c8d';
+            ctx.fill();
+
+            ctx.restore();
+        }
+    }
+
+    class Egg {
+        constructor() {
+            this.x = Math.random() * CANVAS_WIDTH;
+            this.y = -20; // Start above canvas
+            this.size = EGG_SIZE;
+            this.color = this.getColor();
+            this.speed = (Math.random() * 5 + 3) * difficultyMultiplier; // Speed increases with points
+            this.gravity = 0.8;
+            this.bounce = true;
+            this.landed = false;
+        }
+
+        getColor() {
+            const r = Math.floor(Math.random() * 255);
+            const g = Math.floor(Math.random() * 255);
+            const b = Math.floor(Math.random() * 255);
+            return `rgba(${r}, ${g}, ${b}, 0.8)`;
+        }
+
+        update() {
+            this.y += this.speed + this.gravity;
+
+            // Bounce off ceiling
+            if (this.y < -this.size) {
+                this.y = -this.size;
+                this.speed = -(this.speed + 0.2); // Speed increases slightly on bounce
+            }
+
+            // Collision with basket
+            if (this.y > CANVAS_HEIGHT - this.size - 50) {
+                this.landed = true;
+                score++;
+                updateUI();
+                spawnEgg(); // Spawn new egg immediately
+                return;
+            }
+
+            // Collision with floor
+            if (this.y > CANVAS_HEIGHT) {
+                lives--;
+                updateUI();
+                this.landed = true;
+                return;
+            }
+
+            // Collision with basket sides (optional, but let's keep it simple and just check y)
+            // Actually, the basket is a rectangle below. We need to check if x is within basket width.
+            // But for simplicity in this specific "trapezoid" movement, usually eggs fall into the moving box.
+            // Let's refine: The basket is at the bottom. If y > canvas height - basketHeight, we check collision.
+            
+            // Check if inside the basket area (before it moves)
+            // This is tricky because the basket moves. 
+            // Better approach: Draw everything. If egg overlaps basket rect, catch it.
+        }
+
+        draw() {
+            ctx.beginPath();
+            ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+            ctx.fillStyle = this.color;
+            ctx.fill();
+            
+            // Shine
+            ctx.beginPath();
+            ctx.arc(this.x + 5, this.y - 5, 4, 0, Math.PI * 2);
+            ctx.fillStyle = "white";
+            ctx.fill();
+        }
+    }
+
+    class Basket {
+        constructor() {
+            this.width = 200;
+            this.height = 100;
+            this.x = CANVAS_WIDTH / 2 - this.width / 2;
+            this.y = CANVAS_HEIGHT - 100;
+            this.speed = 0;
+        }
+
+        update(input) {
+            if (input.key === 'ArrowLeft') this.speed = -5;
+            if (input.key === 'ArrowRight') this.speed = 5;
+            
+            // Mouse drag logic
+            if (mouseDown && isDragging) {
+                this.x += (dragStartX - this.x) * (Math.random() - 0.5); // Simple friction/drag feel
+                this.y += (dragStartY - this.y) * (Math.random() - 0.5);
+            }
+
+            this.x += this.speed;
+
+            // Wrap around screen
+            if (this.x < 0) this.x = CANVAS_WIDTH + this.width;
+            if (this.x > CANVAS_WIDTH) this.x = 0;
+        }
+
+        draw() {
+            ctx.save();
+            ctx.translate(this.x, this.y);
+            
+            // Draw Basket Shape (Trapezoid)
+            ctx.beginPath();
+            ctx.moveTo(-this.width / 2, -this.height / 2);
+            ctx.lineTo(this.width / 2, -this.height / 2);
+            ctx.lineTo(this.width / 2 + 50, this.height / 2);
+            ctx.lineTo(-this.width / 2 - 50, this.height / 2);
+            ctx.closePath();
+            
+            ctx.fillStyle = '#8e44ad';
+            ctx.fill();
+
+            // Draw Rim
+            ctx.strokeStyle = '#2c3e50';
+            ctx.lineWidth = 4;
+            ctx.stroke();
+
+            ctx.restore();
+        }
+    }
+
+    // --- Game Logic ---
+
+    function spawnEgg() {
+        eggs.push(new Egg());
+    }
+
+    function updateUI() {
+        scoreDisplay.innerText = score;
+        livesDisplay.innerText = lives;
+        
+        // Difficulty logic: Every 10 points, speed increases
+        if (score % 10 === 0) {
+            difficultyMultiplier += 0.1;
+            gameSpeed *= 1.1;
+        }
+    }
+
+    function resetGame() {
+        isPlaying = true;
+        score = 0;
+        lives = 3;
+        difficultyMultiplier = 1;
+        gameSpeed = 5;
+        
+        chickens = [];
+        eggs = [];
+        basket = new Basket();
+        
+        updateUI();
+        
+        // Spawn first chicken
+        spawnChicken();
+
+        gameOverScreen.classList.remove('visible');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function spawnChicken() {
+        if (chickens.length > 3) return;
+        chickens.push(new Chicken());
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+        // Draw Basket
+        basket.draw();
+
+        // Draw Chickens
+        chickens.forEach(chicken => {
+            chicken.update();
+            chicken.draw();
+        });
+
+        // Draw Eggs
+        eggs.forEach(egg => {
+            egg.update();
+            egg.draw();
+        });
+    }
+
+    function loop() {
+        if (!isPlaying) return;
+
+        draw();
+        
+        // Spawn chickens every 3 seconds
+        if (chickens.length < 3 && Date.now() % 3000 < 1000) {
+            spawnChicken();
+        }
+
+        requestAnimationFrame(loop);
+    }
+
+    // --- Input Handling ---
+
+    window.addEventListener('keydown', (e) => {
+        if (!isPlaying) return;
+        
+        if (e.key === 'ArrowLeft' || e.key === 'a') {
+            basket.speed = -5;
+        } else if (e.key === 'ArrowRight' || e.key === 'd') {
+            basket.speed = 5;
+        }
+    });
+
+    window.addEventListener('mousedown', (e) => {
+        isDragging = true;
+        mouseDown = true;
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+        if (!isDragging || !mouseDown) return;
+        
+        // Calculate movement based on mouse delta
+        const dx = (e.clientX - dragStartX) * 0.05; // Sensitivity
+        const dy = (e.clientY - dragStartY) * 0.05;
+        
+        basket.x += dx;
+        basket.y += dy;
+        
+        dragStartX = e.clientX;
+        dragStartY = e.clientY;
+    });
+
+    window.addEventListener('mouseup', () => {
+        isDragging = false;
+        mouseDown = false;
+    });
+
+    // Start Game
+    resetGame();
+    loop();
+
+</script>
+
+</body>
+</html>

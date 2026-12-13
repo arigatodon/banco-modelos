@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "246 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena compra camión aljibe para dar agua a 120 familias**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición de un camión aljibe, un vehículo destinado a suministrar agua potable a las comunidades de Lo Zárate y El Turco, donde la falta de acceso a agua afecta a más de una centena de hogares. La compra, valorada en 85 millones de pesos, se financiará mediante fondos del Gobierno Regional y será la solución definitiva según la concejala Ana Pérez, quien destacó que el nuevo camión representa “un paso”, pero el verdadero objetivo es implementar el sistema de agua potable del Programa Nacional de Agua Potable Sustentable (APR).\n\nSegún los resultados de la votación, el proyecto obtuvo 5 votos a favor y solo una abstención, lo que refleja un respaldo mayoritario entre los concejales locales. El camión está programado para llegar a la zona en marzo de 2027, momento en que comenzarán las operaciones de distribución a las 120 familias sin servicio de agua. Ana Pérez subrayó que el avance es crucial, aunque reconoce que el éxito dependerá de la coordinación con las autoridades municipales y la comunidad.\n\nEste movimiento responde a la crisis de saneamiento que ha dejado a los residentes de Lo Zárate y El Turco sin acceso a agua potable durante semanas. Con la llegada del camión aljibe, se espera una mejora inmediata en la calidad y disponibilidad del recurso hídrico, reduciendo riesgos sanitarios y fomentando el desarrollo económico local.",
+ "error": null,
+ "modelo": "lfm3",
+ "prueba": "noticia",
+ "segundos": 14.3,
+ "fecha": "2026-12-12T17:14:33",
+ "carga_sistema": 3.8,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 14.271925449371338,
+  "carga_s": 0.000598157,
+  "tokens_entrada": 206,
+  "s_entrada": 1.32995,
+  "tokens_salida": 344,
+  "s_salida": 12.931707
+ },
+ "ram_mb": 1174
+}

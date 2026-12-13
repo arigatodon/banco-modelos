@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Atrapa los Huevos</title>
+<style>
+  body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #ADD8E6; /* Color azul claro */
+  }
+  canvas {
+    background-color: #FFFFFF; /* Fondo blanco */
+    display: block;
+  }
+</style>
+</head>
+<body>
+  <canvas id="gameCanvas" width="600" height="400"></canvas>
+  
+  <script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let eggs = [];
+    let basketX = canvas.width / 2;
+    let basketSpeed = 0;
+    let score = 0;
+    let lives = 3;
+    let gameRunning = true;
+    let increasing = false;
+    let eggInterval;
+
+    // Egg properties
+    const eggSize = 20;
+    const eggSpeeds = [3, 5, 7]; // Speeds for each egg
+    const eggColors = ['yellow', 'orange', 'brown'];
+
+    // Basket properties
+    const basketWidth = 60;
+    const basketHeight = 30;
+    const basketColor = 'brown';
+
+    // Game setup
+    canvas.width = 600;
+    canvas.height = 400;
+
+    // Egg creation
+    function createEgg() {
+      const speed = eggSpeeds[Math.floor(Math.random() * eggSpeeds.length)];
+      const color = eggColors[Math.floor(Math.random() * eggColors.length)];
+      const x = Math.random() * canvas.width;
+      const y = 0;
+
+      eggs.push({
+        x: x,
+        y: y,
+        speed: speed,
+        color: color,
+        size: eggSize
+      });
+    }
+
+    // Game loop
+    function gameLoop() {
+      if (!gameRunning) return;
+
+      // Update basket position
+      basketX += basketSpeed;
+      if (basketX > canvas.width - basketWidth || basketX < 0) {
+        basketSpeed *= -1;
+      }
+
+      // Update egg positions
+      for (let i = 0; i < eggs.length; i++) {
+        eggs[i].y += eggs[i].speed;
+        if (eggs[i].y > canvas.height) {
+          eggs.splice(i, 1);
+          i--; // Adjust index after removing an element
+        }
+      }
+
+      // Collision detection
+      for (let i = 0; i < eggs.length; i++) {
+        if (
+          eggs[i].x < basketWidth &&
+          eggs[i].x + eggs[i].size > basketX &&
+          eggs[i].y < basketHeight + basketHeight &&
+          eggs[i].y + eggs[i].size > basketHeight
+        ) {
+          score++;
+          eggs.splice(i, 1);
+          i--; // Adjust index after removing an element
+        }
+      }
+
+      // Increase egg speed every 10 points
+      if (score % 10 === 0 && !increasing) {
+        increasing = true;
+        eggInterval = setInterval(() => {
+          for (let i = 0; i < eggs.length; i++) {
+            eggs[i].speed = eggSpeeds[Math.floor(Math.random() * eggSpeeds.length)];
+          }
+        }, 1000);
+      }
+
+      // Draw everything
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Draw basket
+      ctx.fillStyle = basketColor;
+      ctx.fillRect(basketX, canvas.height - basketHeight, basketWidth, basketHeight);
+
+      // Draw eggs
+      for (let i = 0; i < eggs.length; i++) {
+        ctx.fillStyle = eggs[i].color;
+        ctx.beginPath();
+        ctx.arc(eggs[i].x, eggs[i].y, eggs[i].size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      // Draw score and lives
+      ctx.fillStyle = 'black';
+      ctx.font = '20px Arial';
+      ctx.fillText('Score: ' + score, 10, 20);
+      ctx.fillText('Lives: ' + lives, 10, 50);
+
+      requestAnimationFrame(gameLoop);
+    }
+
+    // Start the game
+    function startGame() {
+      score = 0;
+      lives = 3;
+      basketX = canvas.width / 2;
+      basketSpeed = 0;
+      increasing = false;
+      eggs = [];
+
+      for (let i = 0; i < 5; i++) {
+        createEgg();
+      }
+
+      gameLoop();
+    }
+
+    // Game over
+    function gameOver() {
+      gameRunning = false;
+      ctx.fillStyle = 'red';
+      ctx.font = '30px Arial';
+      ctx.textAlign = 'center';
+      ctx.fillText('Game Over', canvas.width / 2, canvas.height / 2);
+      ctx.font = '20px Arial';
+      ctx.fillText('Click to play again', canvas.width / 2, canvas.height / 2 + 40);
+    }
+
+    // Event listeners
+    canvas.addEventListener('click', startGame);
+    canvas.addEventListener('mousemove', function(e) {
+      if (gameRunning) {
+        basketX = e.clientX - canvas.width / 2;
+      }
+    });
+    canvas.addEventListener('keydown', function(e) {
+      if (gameRunning) {
+        if (e.key === 'ArrowLeft') {
+          basketSpeed = -5;
+        } else if (e.key === 'ArrowRight') {
+          basketSpeed = 5;
+        }
+      }
+    });
+    canvas.addEventListener('keyup', function(e) {
+      if (e.key === 'ArrowLeft') {
+        basketSpeed = 0;
+      } else if (e.key === 'ArrowRight') {
+        basketSpeed = 0;
+      }
+    });
+
+    // Start the game
+    startGame();
+  </script>
+</body>
+</html>

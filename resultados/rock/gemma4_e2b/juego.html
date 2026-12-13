@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los Huevos</title>
+    <style>
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background-color: #f0f0f0;
+            margin: 0;
+            padding: 10px;
+        }
+        canvas {
+            border: 2px solid #333;
+            background-color: #fff;
+            cursor: none; /* Ocultar el cursor por defecto, el juego lo manejará */
+        }
+        #info-panel {
+            width: 600px;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-size: 1.2em;
+            font-weight: bold;
+        }
+        #game-over-screen {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: rgba(0, 0, 0, 0.8);
+            color: white;
+            padding: 30px;
+            border-radius: 10px;
+            text-align: center;
+            display: none;
+        }
+        #game-over-screen button {
+            padding: 10px 20px;
+            margin-top: 15px;
+            font-size: 1.1em;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="info-panel">
+        <div>Puntuación: <span id="score">0</span></div>
+        <div>Vidas: <span id="lives">3</span></div>
+    </div>
+
+    <canvas id="gameCanvas" width="600" height="400"></canvas>
+
+    <div id="game-over-screen">
+        <h1>Fin del Juego</h1>
+        <p>Tu puntuación final fue: <span id="final-score">0</span></p>
+        <button onclick="startGame()">Jugar de Nuevo</button>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('gameCanvas');
+        const ctx = canvas.getContext('2d');
+        const scoreDisplay = document.getElementById('score');
+        const livesDisplay = document.getElementById('lives');
+        const gameOverScreen = document.getElementById('game-over-screen');
+        const finalScoreDisplay = document.getElementById('final-score');
+
+        // --- Configuración del Juego ---
+        const CANVAS_WIDTH = canvas.width;
+        const CANVAS_HEIGHT = canvas.height;
+
+        let score = 0;
+        let lives = 3;
+        let isGameOver = true;
+        let gameLoopId;
+
+        // Configuración de los huevos
+        const eggs = [];
+        const NUM_GALLINES = 3;
+        const EGG_RADIUS = 10;
+        let eggDropInterval = 1000; // Tiempo inicial en ms
+        let speedMultiplier = 1;
+
+        // Configuración de la canasta
+        const basket = {
+            x: CANVAS_WIDTH / 2 - 30,
+            y: CANVAS_HEIGHT - 30,
+            width: 60,
+            height: 15,
+            speed: 10,
+            dx: 0, // Dirección horizontal
+            dy: 0  // Dirección vertical
+        };
+
+        // --- Funciones de Dibujo ---
+
+        function drawGround() {
+            ctx.fillStyle = '#8B4513'; // Color de la tierra
+            ctx.fillRect(0, CANVAS_HEIGHT - 20, CANVAS_WIDTH, 20);
+        }
+
+        function drawGallinas() {
+            ctx.fillStyle = '#FFD700'; // Amarillo para las gallinas
+            const gallinaY = 50;
+            const gallinaWidth = 20;
+            const gallinaHeight = 30;
+
+            for (let i = 0; i < NUM_GALLINES; i++) {
+                // Cuerpo
+                ctx.fillRect(50 + i * 100, gallinaY, gallinaWidth, gallinaHeight);
+                // Pico (pequeño detalle)
+                ctx.beginPath();
+                ctx.moveTo(50 + i * 100 + gallinaWidth / 2, gallinaY);
+                ctx.lineTo(50 + i * 100 + gallinaWidth / 2 + 5, gallinaY - 5);
+                ctx.lineTo(50 + i * 100 + gallinaWidth / 2 + 5, gallinaY);
+                ctx.fill();
+            }
+        }
+
+        function drawBasket() {
+            ctx.fillStyle = '#4682B4'; // Azul para la canasta
+            ctx.fillRect(basket.x, basket.y, basket.width, basket.height);
+        }
+
+        function drawEggs() {
+            ctx.fillStyle = '#FF6347'; // Rojo para los huevos
+            eggs.forEach(egg => {
+                ctx.beginPath();
+                ctx.arc(egg.x, egg.y, EGG_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+            });
+        }
+
+        // --- Lógica del Juego ---
+
+        function createEgg() {
+            const x = Math.random() * (CANVAS_WIDTH - 2 * EGG_RADIUS) + EGG_RADIUS;
+            const y = -EGG_RADIUS;
+            const speed = 2 + Math.random() * 2; // Velocidad base
+            const dropTime = eggDropInterval / speedMultiplier;
+
+            eggs.push({
+                x: x,
+                y: y,
+                radius: EGG_RADIUS,
+                speed: speed,
+                dropTime: dropTime
+            });
+        }
+
+        function updateEggs(deltaTime) {
+            for (let i = eggs.length - 1; i >= 0; i--) {
+                const egg = eggs[i];
+                egg.y += egg.speed * (deltaTime / 16.66); // Ajuste por delta time (aproximado)
+
+                // Comprobar si el huevo ha pasado la canasta
+                if (egg.y > basket.y - basket.height) {
+                    // Comprobar si fue atrapado
+                    if (egg.x > basket.x && egg.x < basket.x + basket.width) {
+                        score++;
+                        scoreDisplay.textContent = score;
+                        eggs.splice(i, 1); // Eliminar huevo atrapado
+                    } else {
+                        // Huevo cayó al suelo
+                        lives--;
+                        livesDisplay.textContent = lives;
+                        if (lives <= 0) {
+                            endGame();
+                        }
+                        eggs.splice(i, 1); // Eliminar huevo caído
+                    }
+                }
+            }
+        }
+
+        function updateBasket() {
+            // Aplicar movimiento basado en la velocidad
+            basket.x += basket.dx;
+            basket.y += basket.dy;
+
+            // Limitar el movimiento dentro del canvas
+            if (basket.x < 0) basket.x = 0;
+            if (basket.x + basket.width > CANVAS_WIDTH) basket.x = CANVAS_WIDTH - basket.width;
+            if (basket.y < 0) basket.y = 0;
+            if (basket.y + basket.height > CANVAS_HEIGHT) basket.y = CANVAS_HEIGHT - basket.height;
+        }
+
+        function updateDifficulty() {
+            // Aumentar la velocidad cada 10 puntos
+            const newMultiplier = 1 + Math.floor(score / 10) * 0.5;
+            if (newMultiplier > speedMultiplier) {
+                speedMultiplier = newMultiplier;
+                console.log(`Velocidad aumentada. Multiplicador: ${speedMultiplier.toFixed(1)}`);
+            }
+        }
+
+        function updateGame() {
+            if (isGameOver) return;
+
+            // 1. Generar huevos
+            const currentDropTime = eggDropInterval / speedMultiplier;
+            if (Date.now() % currentDropTime < 10) { // Lógica simple para generar huevos periódicamente
+                createEgg();
+            }
+
+            // 2. Actualizar huevos
+            updateEggs();
+
+            // 3. Actualizar canasta (si hay movimiento)
+            updateBasket();
+
+            // 4. Actualizar dificultad
+            updateDifficulty();
+
+            // 5. Redibujar
+            draw();
+
+            gameLoopId = requestAnimationFrame(updateGame);
+        }
+
+        function draw() {
+            // Limpiar canvas
+            ctx.clearRect(0, 0, CANVAS_WIDTH, CANVAS_HEIGHT);
+
+            // Dibujar elementos
+            drawGround();
+            drawGallinas();
+            drawBasket();
+            drawEggs();
+        }
+
+        function endGame() {
+            isGameOver = true;
+            cancelAnimationFrame(gameLoopId);
+            finalScoreDisplay.textContent = score;
+            gameOverScreen.style.display = 'block';
+        }
+
+        function resetGame() {
+            score = 0;
+            lives = 3;
+            scoreDisplay.textContent = score;
+            livesDisplay.textContent = lives;
+            eggs.length = 0;
+            eggDropInterval = 1000;
+            speedMultiplier = 1;
+            basket.x = CANVAS_WIDTH / 2 - 30;
+            basket.y = CANVAS_HEIGHT - 30;
+            basket.dx = 0;
+            basket.dy = 0;
+            isGameOver = false;
+            gameOverScreen.style.display = 'none';
+            gameLoopId = requestAnimationFrame(updateGame);
+        }
+
+        // --- Control de Entrada (Teclado y Mouse/Touch) ---
+
+        let isDragging = false;
+        let lastMouseX = 0;
+
+        function handleMouseMove(e) {
+            if (isGameOver) return;
+
+            const rect = canvas.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            // Lógica de arrastre (si se está arrastrando)
+            if (isDragging) {
+                basket.x = mouseX - basket.width / 2;
+                basket.y = mouseY - basket.height / 2;
+            }
+        }
+
+        function handleMouseDown(e) {
+            if (isGameOver) return;
+            isDragging = true;
+            lastMouseX = e.clientX;
+        }
+
+        function handleMouseUp() {
+            isDragging = false;
+        }
+
+        function handleKeyDown(e) {
+            if (isGameOver) return;
+            switch (e.key) {
+                case 'ArrowLeft':
+                    basket.dx = -basket.speed;
+                    break;
+                case 'ArrowRight':
+                    basket.dx = basket.speed;
+                    break;
+                case 'ArrowUp':
+                    basket.dy = -basket.speed;
+                    break;
+                case 'ArrowDown':
+                    basket.dy = basket.speed;
+                    break;
+            }
+        }
+
+        function handleKeyUp(e) {
+            switch (e.key) {
+                case 'ArrowLeft':
+                case 'ArrowRight':
+                    basket.dx = 0;
+                    break;
+                case 'ArrowUp':
+                case 'ArrowDown':
+                    basket.dy = 0;
+                    break;
+            }
+        }
+
+        // Asignar eventos
+        canvas.addEventListener('mousemove', handleMouseMove);
+        canvas.addEventListener('mousedown', handleMouseDown);
+        document.addEventListener('mouseup', handleMouseUp); // Escuchar en el documento para soltar el clic fuera del canvas
+        document.addEventListener('keydown', handleKeyDown);
+        document.addEventListener('keyup', handleKeyUp);
+
+        // Soporte para Touch (Móvil)
+        canvas.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            if (isGameOver) return;
+            const touch = e.touches[0];
+            handleMouseDown({ clientX: touch.clientX, clientY: touch.clientY });
+        });
+        canvas.addEventListener('touchmove', (e) => {
+            e.preventDefault();
+            if (isDragging) {
+                const touch = e.touches[0];
+                handleMouseMove({ clientX: touch.clientX, clientY: touch.clientY });
+            }
+        });
+        canvas.addEventListener('touchend', handleMouseUp);
+
+
+        // --- Inicialización ---
+
+        function startGame() {
+            resetGame();
+        }
+
+        // Inicializar el juego al cargar la página
+        window.onload = () => {
+            // Dibujar el estado inicial antes de empezar
+            draw();
+            // Mostrar instrucciones (implícitas por el diseño, pero se podría añadir un texto inicial)
+            console.log("Juego cargado. Presiona una tecla o arrastra para empezar.");
+        };
+
+    </script>
+</body>
+</html>

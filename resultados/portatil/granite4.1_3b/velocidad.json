@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El Papel Crucial del Agua en el Campo y la Comunidad de Cartagena**\n\nEl agua es sinónimo de vida y vitalidad en cualquier ecosistema, y el campo de Cartagena no es la excepción. Este territorio, conocido por sus vastos campos agrícolas y su rica biodiversidad, depende en gran medida de un suministro constante y confiable de agua potable para sostener su agricultura y mantener el equilibrio de su",
+ "detalle": [],
+ "error": null,
+ "modelo": "granite4.1:3b",
+ "prueba": "velocidad",
+ "segundos": 31.7,
+ "fecha": "2026-12-12T19:52:44",
+ "carga_sistema": 4.01,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 31.67945623397827,
+  "carga_s": 7.279061543,
+  "tokens_entrada": 858,
+  "s_entrada": 13.856917,
+  "tokens_salida": 128,
+  "s_salida": 10.537828
+ },
+ "ram_mb": 2513,
+ "velocidad": {
+  "carga_s": 7.28,
+  "tokens_entrada": 858,
+  "entrada_tps": 61.92,
+  "tokens_salida": 128,
+  "salida_tps": 12.15
+ }
+}

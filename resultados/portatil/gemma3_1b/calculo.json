@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.3333333333333333,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": false,
+   "nota": "dijo 0.72 (es 720)",
+   "segundos": 26.01
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 53.68 (es 54)",
+   "segundos": 10.03
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": false,
+   "nota": "dijo 19764 (es 197640)",
+   "segundos": 5.96
+  }
+ ],
+ "salida": "1. **Calcular el área total de las casas:** 30 m² + 25 m² + 20 m² = 75 m²\n2. **Calcular el volumen total de agua:** 75 m² * 12 mm = 900 mm³\n3. **Calcular el volumen de agua que se puede aprovechar:** 900 mm³ * 0.80 = 720 mm³\n4. **Convertir el volumen de agua a litros:** 720 mm³ / 1000 mm³/m³ = 0.72 m³\n\nRESPUESTA: 0.72\n\n— — —\n\n1.  Cantidad de gallinas: 14 gallinas * 0.25 litros/gallina = 3.5 litros/día.\n2.  Cantidad total de agua utilizada al día: 180 litros + 3.5 litros/día = 183.5 litros/día.\n3.  Número de días: 10.000 litros / 183.5 litros/día = 53.68 días.\n4.  Respuesta: 53.68\n\n— — —\n\nAquí está el desglose paso a paso:\n\n1. **Costo total:** 40 sacos * $5.490/saco = $21960\n2. **Descuento:** $21960 * 0.10 = $2196\n3. **Precio final:** $21960 - $2196 = $19764\n\nRESPUESTA: $19764",
+ "error": null,
+ "modelo": "gemma3:1b",
+ "prueba": "calculo",
+ "segundos": 42.0,
+ "fecha": "2026-12-12T17:06:41",
+ "carga_sistema": 8.5,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 41.99855995178223,
+  "carga_s": 8.884922482,
+  "tokens_entrada": 265,
+  "s_entrada": 3.819582,
+  "tokens_salida": 366,
+  "s_salida": 29.272102
+ },
+ "ram_mb": 883
+}

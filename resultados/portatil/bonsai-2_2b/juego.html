@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Atrapa los huevos</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #222;
+            color: white;
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        #ui-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            width: 300px;
+            background: rgba(0, 0, 0, 0.7);
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        h1 { margin-top: 0; }
+        .stats { margin-bottom: 10px; font-size: 1.2rem; }
+        #score { color: #ff4444; font-weight: bold; }
+        #lives { color: #ff6666; font-weight: bold; }
+
+        #game-board {
+            position: absolute;
+            bottom: 20px;
+            left: 20px;
+            width: 300px;
+            height: 400px;
+            background-color: rgba(0, 0, 0, 0.5);
+            border-radius: 8px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-top: 10px;
+            z-index: 10;
+        }
+
+        #canvas {
+            display: block;
+            background-color: #333;
+            border-radius: 4px;
+        }
+
+        .controls {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            width: 150px;
+            height: 150px;
+            background-color: rgba(0, 0, 0, 0.6);
+            border-radius: 50%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.2rem;
+            text-align: center;
+            z-index: 20;
+        }
+
+        button {
+            background-color: #4CAF50;
+            border: none;
+            padding: 10px 20px;
+            color: white;
+            font-size: 1rem;
+            cursor: pointer;
+            border-radius: 5px;
+            margin-top: 5px;
+            transition: background 0.2s;
+        }
+
+        button:hover { background-color: #45a049; }
+    </style>
+</head>
+<body>
+
+<div id="ui-container">
+    <h1>Atrapa los huevos</h1>
+    <div class="stats">
+        <span id="score">Puntos: 0</span>
+        <span id="lives">Vidas: 3</span>
+    </div>
+</div>
+
+<canvas id="gameCanvas" width="300" height="400"></canvas>
+
+<div class="controls" id="controls">
+    Flechas: Mueve la canasta
+    Doble clic: Atrapa huevo
+</div>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    
+    // Elementos del UI
+    const scoreEl = document.getElementById('score');
+    const livesEl = document.getElementById('lives');
+    const controls = document.getElementById('controls');
+
+    // Inicialización
+    let score = 0;
+    let lives = 3;
+    let gameActive = true;
+    let eggs = [];
+    let mouse = { x: canvas.width / 2, y: canvas.height - 50 };
+    let isDragging = false;
+    let dragStartX = null;
+    let dragStartY = null;
+
+    // Velocidad base
+    let speed = 3;
+    let speedMultiplier = 1;
+
+    function update() {
+        if (!gameActive) return;
+
+        // Lógica de velocidad
+        speed *= speedMultiplier;
+
+        // Movimiento de la canasta
+        let dx = mouse.x - canvas.width / 2;
+        let dy = mouse.y - canvas.height / 2;
+        
+        // Detectar si se está arrastrando (clic izquierdo)
+        if (isDragging) {
+            const rect = canvas.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            if (mouse.x < centerX || mouse.x > canvas.width / 2) isDragging = false;
+            else if (mouse.y < centerY - 50 || mouse.y > centerY + 50) isDragging = false;
+        }
+
+        // Si se está arrastrando, mover la canasta
+        if (isDragging) {
+            const rect = canvas.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+            
+            const deltaX = mouse.x - centerX;
+            const deltaY = mouse.y - centerY;
+            
+            // Aplicar movimiento con suavidad (simple)
+            canvas.width -= deltaX * speed;
+            canvas.height -= deltaY * speed;
+
+            // Limpiar arrastrado
+            if (Math.abs(dxlay) > 0.1 || Math.abs(dylay) > 0.1) isDragging = false;
+        }
+
+        // Colisiones
+        for (let egg of eggs) {
+            const cx = egg.x + egg.w / 2;
+            const cy = egg.y + egg.h / 2;
+
+            // Colisión con suelo
+            if (cy >= canvas.height) {
+                loseHueve();
+                continue;
+            }
+
+            // Colisión con canasta
+            const rect = canvas.getBoundingClientRect();
+            const centerX = rect.left + rect.width / 2;
+            const centerY = rect.top + rect.height / 2;
+
+            if (mouse.x < cx - egg.w / 2 || mouse.x > cx + egg.w / 2 ||
+                mouse.y < cy - egg.h / 2 || mouse.y > cy + egg.h / 2) {
+                
+                score += 10;
+                lives--;
+                updateUI();
+                if (lives <= 0) {
+                    gameActive = false;
+                }
+            }
+        }
+
+        // Cálculo de velocidad para el siguiente huevo
+        if (score % 10 === 0 && score > 0) {
+            speedMultiplier = 1.1;
+        }
+
+        // Limpiar huevos que ya no están en la canasta
+        eggs = eggs.filter(egg => egg.y + egg.h / 2 > canvas.height);
+    }
+
+    function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Dibujar el suelo (opcional, solo para estética)
+        ctx.fillStyle = '#333';
+        ctx.fillRect(0, canvas.height - 50, canvas.width, 50);
+
+        // Dibujar huevos
+        for (let egg of eggs) {
+            ctx.fillStyle = '#ff9800';
+            ctx.beginPath();
+            ctx.arc(egg.x, egg.y, egg.h / 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        // Dibujar canasta
+        if (isDragging) {
+            const rect = canvas.getBoundingClientRect();
+            ctx.fillStyle = '#4CAF50';
+            ctx.fillRect(rect.left, rect.top - 50, rect.width, rect.height);
+        } else {
+            ctx.fillStyle = '#999';
+            ctx.fillRect(20, 200, 300, 200);
+        }
+
+        // Dibujar mouse
+        if (isDragging) {
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.5)';
+            ctx.beginPath();
+            ctx.arc(mouse.x, mouse.y, 10, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        requestAnimationFrame(update);
+    }
+
+    function loseHueve() {
+        lives--;
+        updateUI();
+        if (lives <= 0) {
+            gameActive = false;
+        }
+    }
+
+    function updateUI() {
+        scoreEl.innerText = score;
+        livesEl.innerText = lives;
+    }
+
+    // Eventos
+    canvas.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX;
+        mouse.y = e.clientY;
+    });
+
+    canvas.addEventListener('mousedown', () => {
+        isDragging = true;
+        dragStartX = mouse.x;
+        dragStartY = mouse.y;
+    });
+
+    canvas.addEventListener('mouseup', () => {
+        isDragging = false;
+    });
+
+    canvas.addEventListener('wheel', (e) => {
+        e.preventDefault();
+        const dy = e.deltaY * 0.05;
+        mouse.y -= dy;
+    });
+
+    // Bucle principal
+    document.addEventListener('click', () => {
+        if (gameActive) {
+            gameActive = false;
+        }
+    });
+
+    function startGame() {
+        score = 0;
+        lives = 3;
+        speed = 3;
+        speedMultiplier = 1;
+        eggs = [];
+        mouse = { x: canvas.width / 2, y: canvas.height - 50 };
+        gameActive = true;
+        updateUI();
+    }
+
+    startGame();
+    draw();
+
+</script>
+</body>
+</html>

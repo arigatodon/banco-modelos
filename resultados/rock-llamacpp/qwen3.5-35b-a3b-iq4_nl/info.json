@@ -1,0 +1,21 @@
+{
+ "tag": "qwen3.5-35b-a3b-iq4_nl",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {},
+ "catalogo": {
+  "tag": "qwen3.5-35b-a3b-iq4_nl",
+  "nombre": "Qwen3.5 35B-A3B MoE IQ4_NL (llama.cpp)",
+  "autor": "Alibaba",
+  "grupo": "texto",
+  "gb": 17.8,
+  "gguf": "Qwen3.5-35B-A3B-UD-IQ4_NL.gguf",
+  "openai": "http://127.0.0.1:8096",
+  "capacidades": [
+   "completion",
+   "tools"
+  ]
+ }
+}

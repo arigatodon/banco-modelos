@@ -1,0 +1,68 @@
+{
+ "puntaje": 0.3333333333333333,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": true
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": false
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": false,
+   "nota": "CanvasCircle is not defined"
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Atrapa los Huevos</title>\n<style>\n  body {\n    font-family: sans-serif;\n    margin: 0;\n    overflow: hidden;\n  }\n\n  canvas {\n    margin: 10px;\n  }\n\n  #game-container {\n    position: absolute;\n    bottom: 20px;\n    left: 20px;\n  }\n\n  #score {\n    font-size",
+ "error": null,
+ "modelo": "gemma3:1b",
+ "prueba": "juego",
+ "segundos": 62.8,
+ "fecha": "2026-12-12T17:07:44",
+ "carga_sistema": 8.37,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 62.772223472595215,
+  "carga_s": 1.475511575,
+  "tokens_entrada": 199,
+  "s_entrada": 2.008877,
+  "tokens_salida": 862,
+  "s_salida": 59.280663
+ },
+ "ram_mb": 964,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": [
+  "CanvasCircle is not defined"
+ ]
+}

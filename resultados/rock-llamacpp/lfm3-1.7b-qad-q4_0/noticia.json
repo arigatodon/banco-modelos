@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "173 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena compra camión aljibe para dar agua potable a familias de Lo Zárate y El Turco**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición del camión aljibe, un gasto de **85 millones de pesos chilenos** financiado por fondos del Gobierno Regional. La compra busca resolver la carencia de agua potable en **120 familias** de los barrios de Lo Zárate y El Turco, áreas que carecen de acceso a suministro seguro. Según el concejala Ana Pérez, «Es un paso, pero la solución definitiva es el APR», señalando que el camión será parte de una estrategia más amplia para mejorar la infraestructura hídrica local.\n\nEl vehículo, que llegará en **marzo de 2027**, está destinado a distribuir agua potable de forma continua y garantizando el abastecimiento diario a los residentes afectados. La votación del concejo dio **5 votos a favor** y una sola abstención, reflejando un apoyo mayoritario a la medida. Con este proyecto, Cartagena espera reducir las crisis sanitarias y mejorar la calidad de vida en sus zonas más vulnerables.",
+ "error": null,
+ "modelo": "lfm3-1.7b-qad-q4_0",
+ "prueba": "noticia",
+ "segundos": 19.3,
+ "fecha": "2026-12-13T01:25:59",
+ "carga_sistema": 4.75,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 19.28742265701294,
+  "carga_s": 0.0,
+  "tokens_entrada": 206,
+  "s_entrada": 2.463739,
+  "tokens_salida": 255,
+  "s_salida": 16.810821
+ },
+ "ram_mb": null
+}

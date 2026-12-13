@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "El agua es un recurso vital para la vida y la salud de las comunidades, y en el campo de Cartagena, su acceso ha sido un problema que ha afectado a las familias de la región. A partir del martes 9 de diciembre, el Concejo Municipal de Cartagena aprobó la compra de un camión aljibe con un costo de 85 millones de pesos, financiado por el Gobierno Regional. Este importante paso, que dará acceso a 120",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3-vl:2b-instruct",
+ "prueba": "velocidad",
+ "segundos": 10.8,
+ "fecha": "2026-12-12T19:59:31",
+ "carga_sistema": 2.56,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 10.848723888397217,
+  "carga_s": 1.535157921,
+  "tokens_entrada": 882,
+  "s_entrada": 4.706082,
+  "tokens_salida": 128,
+  "s_salida": 4.602144
+ },
+ "ram_mb": 2019,
+ "velocidad": {
+  "carga_s": 1.54,
+  "tokens_entrada": 882,
+  "entrada_tps": 187.42,
+  "tokens_salida": 128,
+  "salida_tps": 27.81
+ }
+}

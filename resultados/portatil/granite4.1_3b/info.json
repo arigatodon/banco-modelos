@@ -1,0 +1,25 @@
+{
+ "tag": "granite4.1:3b",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {
+  "parent_model": "/Users/runner/.ollama/models/blobs/sha256-662b0626cd58f443baea23559b469df6576a81d349649c59413b36a9fb32eb29",
+  "format": "gguf",
+  "family": "granite",
+  "families": [
+   "granite"
+  ],
+  "parameter_size": "3.4B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "granite4.1:3b",
+  "nombre": "Granite 4.1 3B (el de agent-btc)",
+  "autor": "IBM",
+  "grupo": "referencia",
+  "publicado": "2026-05-19",
+  "gb": 2.1
+ }
+}

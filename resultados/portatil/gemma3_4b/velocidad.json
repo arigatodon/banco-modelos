@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "## El Agua, Alma del Campo: Una Reflexión sobre Necesidades, Desafíos y Esperanzas\n\nEl sol golpea implacable sobre el horizonte, tiñendo de naranja y púrpura los campos que se extienden hasta donde alcanza la vista. El aire, denso y cargado de aromas a tierra húmeda, heno y flores silvestres, es un recordatorio constante de la vitalidad que late en el corazón del campo. Y en el centro de esa vital",
+ "detalle": [],
+ "error": null,
+ "modelo": "gemma3:4b",
+ "prueba": "velocidad",
+ "segundos": 61.6,
+ "fecha": "2026-12-12T19:40:29",
+ "carga_sistema": 8.49,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 61.638057708740234,
+  "carga_s": 10.926167979,
+  "tokens_entrada": 836,
+  "s_entrada": 38.44577,
+  "tokens_salida": 128,
+  "s_salida": 12.2581
+ },
+ "ram_mb": 2888,
+ "velocidad": {
+  "carga_s": 10.93,
+  "tokens_entrada": 836,
+  "entrada_tps": 21.74,
+  "tokens_salida": 128,
+  "salida_tps": 10.44
+ }
+}

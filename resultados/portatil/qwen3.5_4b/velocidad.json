@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "# El Agua en el Campo: Una Esperanza Tardía para Lo Zárate y El Turco\n\nEn los campos extensos de Lo Zárate y El Turco, donde el sol golpea con fuerza sobre las tierras fértiles pero también sobre la desesperación de quienes han perdido el acceso básico a un recurso vital, se ha movido una noticia que, si bien no resuelve todos los problemas, marca un punto de inflexión en la lucha por el agua pota",
+ "detalle": [],
+ "error": null,
+ "modelo": "qwen3.5:4b",
+ "prueba": "velocidad",
+ "segundos": 40.0,
+ "fecha": "2026-12-12T16:34:08",
+ "carga_sistema": 4.25,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 39.958093881607056,
+  "carga_s": 11.710779218,
+  "tokens_entrada": 843,
+  "s_entrada": 15.924905,
+  "tokens_salida": 128,
+  "s_salida": 12.309973
+ },
+ "ram_mb": 3145,
+ "velocidad": {
+  "carga_s": 11.71,
+  "tokens_entrada": 843,
+  "entrada_tps": 52.94,
+  "tokens_salida": 128,
+  "salida_tps": 10.4
+ }
+}

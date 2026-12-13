@@ -1,0 +1,67 @@
+{
+ "puntaje": 0.4166666666666667,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": false
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false,
+   "nota": "se cortó al llegar al límite de 4000 tokens"
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"en\">\n<head>\n  <meta charset=\"UTF-8\">\n  <title>Atrapa los huevos</title>\n  <style>\n    body {\n      font-family: Arial, sans-serif;\n      background: #f0f0f0;\n      display: flex;\n      justify-content: center;\n      align-items: center;\n      height: 100vh;\n      ",
+ "error": null,
+ "modelo": "lfm3-audio",
+ "prueba": "juego",
+ "segundos": 196.7,
+ "fecha": "2026-12-12T20:13:49",
+ "carga_sistema": 4.03,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 196.73764038085938,
+  "carga_s": 2.375797734,
+  "tokens_entrada": 213,
+  "s_entrada": 1.847419,
+  "tokens_salida": 4000,
+  "s_salida": 192.509126
+ },
+ "ram_mb": 1917,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

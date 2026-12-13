@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "El agua en el campo no es solo un recurso natural; es un elemento fundamental que sostiene la vida, la agricultura, la industria y la cultura de las comunidades rurales. En muchos lugares del mundo, especialmente en zonas remotas o marginadas geográficamente, el acceso al agua potable ha sido históricamente desigual, y en algunos casos, prácticamente nulo. Lo que se conoce como \"el campo\" suele as",
+ "detalle": [],
+ "error": null,
+ "modelo": "nemotron-3-nano:4b",
+ "prueba": "velocidad",
+ "segundos": 60.1,
+ "fecha": "2026-12-12T19:01:44",
+ "carga_sistema": 5.16,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 60.102145195007324,
+  "carga_s": 8.024585079,
+  "tokens_entrada": 866,
+  "s_entrada": 27.993683,
+  "tokens_salida": 128,
+  "s_salida": 24.070001
+ },
+ "ram_mb": 3114,
+ "velocidad": {
+  "carga_s": 8.02,
+  "tokens_entrada": 866,
+  "entrada_tps": 30.94,
+  "tokens_salida": 128,
+  "salida_tps": 5.32
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "tag": "gemma3:1b",
+ "capacidades": [
+  "completion"
+ ],
+ "detalles": {
+  "parent_model": "",
+  "format": "gguf",
+  "family": "gemma3",
+  "families": [
+   "gemma3"
+  ],
+  "parameter_size": "999.89M",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "gemma3:1b",
+  "nombre": "Gemma 3 1B (el de gemma-json)",
+  "autor": "Google",
+  "grupo": "referencia",
+  "publicado": "2025-03-12",
+  "gb": 0.82
+ }
+}

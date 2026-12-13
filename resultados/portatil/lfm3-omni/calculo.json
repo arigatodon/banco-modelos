@@ -1,0 +1,40 @@
+{
+ "puntaje": 0.6666666666666666,
+ "detalle": [
+  {
+   "caso": "La casa tiene tres techos de 30 m², 25 m² y 20 m². Caen 12 mm de lluvi…",
+   "ok": false,
+   "nota": "dijo 7.2 (es 720)",
+   "segundos": 9.18
+  },
+  {
+   "caso": "Un estanque tiene 10.000 litros. La familia usa 180 litros al día y la…",
+   "ok": true,
+   "nota": "dijo 54 (es 54)",
+   "segundos": 4.35
+  },
+  {
+   "caso": "Una ferretería vende el saco de cemento a $5.490. Si compro 40 sacos y…",
+   "ok": true,
+   "nota": "dijo 197640 (es 197640)",
+   "segundos": 3.95
+  }
+ ],
+ "salida": "Total área = 30 + 25 + 20 = 75 m²  \nLluvia = 12 mm = 0.012 m  \nÁrea húmeda = 75 m² × 0.012 m = 0.9 m²  \nVolumen de agua = 0.9 m² × 0.01 m³/m² = 0.009 m³  \nConvertir a litros: 0.009 m³ × 1000 L/m³ = 9 L  \nÁrea húmeda aprovechada = 0.9 m² × 0.80 = 0.72 m²  \nVolumen total = 0.72 m² × 0.01 m³/m² = 0.0072 m³  \nConvertir a litros: 0.0072 m³ × 1000 L/m³ = 7.2 L  \n\nRESPUESTA: 7.2\n\n— — —\n\n1. Usuarios: 180 L/día  \n2. Gallinas: 14 × 0.25 L/día = 3.5 L/día  \n3. Total consumo: 180 + 3.5 = 183.5 L/día  \n4. Días completos: 10 000 ÷ 183.5 ≈ 54.45 → 54 días completos  \n\nRESPUESTA: 54\n\n— — —\n\nCosto total sin descuento: 5 490 × 40 = 219 600 pesos  \nDescuento: 10 % de 219 600 = 0,10 × 219 600 = 21 960 pesos  \nPago final: 219 600 − 21 960 = 197 640 pesos  \nRESPUESTA: 197640",
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "calculo",
+ "segundos": 17.5,
+ "fecha": "2026-12-12T16:47:50",
+ "carga_sistema": 3.6,
+ "metricas": {
+  "llamadas": 3,
+  "segundos": 17.478181838989258,
+  "carga_s": 2.047905576,
+  "tokens_entrada": 274,
+  "s_entrada": 2.058886,
+  "tokens_salida": 407,
+  "s_salida": 13.354915
+ },
+ "ram_mb": 1614
+}

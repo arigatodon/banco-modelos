@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "**El agua en el campo: una necesidad vital y un paso hacia la solución definitiva**\n\nEn el corazón de Cartagena, donde el sol se refleja en los campos de maíz y el viento susurra entre los árboles, el agua es más que un recurso: es la base sobre la que se construye la vida. Para muchas familias en los barrios de Lo Zárate y El Turco, la falta de agua potable no es solo una carencia, sino una barre",
+ "detalle": [],
+ "error": null,
+ "modelo": "lfm3-omni",
+ "prueba": "velocidad",
+ "segundos": 31.2,
+ "fecha": "2026-12-12T22:18:02",
+ "carga_sistema": 0.35,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 31.157572746276855,
+  "carga_s": 5.69126516,
+  "tokens_entrada": 807,
+  "s_entrada": 16.082203,
+  "tokens_salida": 128,
+  "s_salida": 9.371541
+ },
+ "ram_mb": 1829,
+ "velocidad": {
+  "carga_s": 5.69,
+  "tokens_entrada": 807,
+  "entrada_tps": 50.18,
+  "tokens_salida": 128,
+  "salida_tps": 13.66
+ }
+}

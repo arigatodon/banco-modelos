@@ -1,0 +1,67 @@
+{
+ "puntaje": 0.4166666666666667,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": false
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": false
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": false
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": false
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": false,
+   "nota": "se cortó al llegar al límite de 4000 tokens"
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": false
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n    <title>Atrapa los huevos</title>\n    <style>\n        body { background: #f0f8ff; }\n        #container { max-width: 600px; margin: auto; }\n        canvas { border: 2px solid #ccc; }\n    </style>\n</head>\n<body>\n    <div id=\"container\">\n        <canva",
+ "error": null,
+ "modelo": "minicpm-v4.6:1b",
+ "prueba": "juego",
+ "segundos": 197.5,
+ "fecha": "2026-12-12T18:12:18",
+ "carga_sistema": 6.91,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 197.5162799358368,
+  "carga_s": 11.661720443,
+  "tokens_entrada": 205,
+  "s_entrada": 0.867527,
+  "tokens_salida": 4000,
+  "s_salida": 184.979713
+ },
+ "ram_mb": 766,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

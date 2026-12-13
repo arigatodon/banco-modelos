@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Atrapa los huevos</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #f0f0f0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+  }
+  canvas {
+    display: block;
+    background: #fff;
+  }
+  #score, #lives {
+    margin-top: 20px;
+    font-size: 24px;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+<div id="score">0</div>
+<div id="lives">3</div>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  const width = canvas.width;
+  const height = canvas.height;
+
+  // Configuración del juego
+  const H = 400, W = 300;
+  const HW = 30, HW2 = 20, HW3 = 10;
+  const CANASTRA_WIDTH = 40;
+  const CANASTRA_HEIGHT = 20;
+  const CANASTRA_X = (W - CANASTRA_WIDTH) / 2;
+  const CANASTRA_Y = height - CANASTRA_HEIGHT / 2;
+  const FLECHA_UP = 0.5, FLECHA_DOWN = -0.5, FLECHA_LEFT = -0.5, FLECHA_RIGHT = 0.5;
+
+  // Variables del juego
+  let eggs = 3;
+  let eggsSpeed = 1; // velocidad base de los huevos
+  let eggSpeed = 1; // velocidad base de los huevos
+  let eggColor = '#ff0000';
+  let eggSize = 6;
+  let eggOffset = 10; // offset horizontal de cada huevo
+  let eggOffsetY = 10; // offset vertical de cada huevo
+  let eggOffsetX = 0; // offset horizontal del huevo central
+  let eggOffsetY = 0; // offset vertical del huevo central
+
+  let canastraX = CANASTRA_X;
+  let canastraY = CANASTRA_Y;
+  let canastraSpeed = 0.5; // velocidad base de la canasta
+  let canastraSpeed2 = 0.3; // velocidad base de arrastrar con el dedo
+  let canastraSpeed3 = 0.2; // velocidad base de arrastrar con el mouse
+
+  let eggsSpeed = 1; // velocidad base de los huevos
+  let eggSpeed = 1; // velocidad base de los huevos
+  let eggColor = '#ff0000';
+  let eggSize = 6;
+  let eggOffset = 10;
+  let eggOffsetY = 10;
+  let eggOffsetX = 0;
+  let eggOffsetY = 0;
+
+  let score = 0;
+  let lives = 3;
+  let gameOver = false;
+
+  // Función para dibujar un huevo
+  function drawEgg(x, y, color, size, offsetX, offsetY) {
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    ctx.arc(x, y, size, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar la canasta
+  function drawCanastra(x, y, speed, speed2, speed3) {
+    ctx.fillStyle = '#000';
+    ctx.beginPath();
+    ctx.ellipse(x, y, CANASTRA_WIDTH, CANASTRA_HEIGHT, 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // Función para dibujar el puntaje
+  function drawScore() {
+    ctx.fillStyle = '#000';
+    ctx.font = '20px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(score, width / 2, 20);
+  }
+
+  // Función para dibujar las vidas
+  function drawLives() {
+    ctx.fillStyle = '#000';
+    ctx.font = '18px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText(lives, width / 2, 40);
+  }
+
+  // Función para dibujar el botón de volver a jugar
+  function drawGameOver() {
+    ctx.fillStyle = '#ff0000';
+    ctx.font = '24px Arial';
+    ctx.textAlign = 'center';
+    ctx.fillText('Fin del juego', width / 2, height - 30);
+    ctx.fillStyle = '#fff';
+    ctx.font = '12px Arial';
+    ctx.fillText('Jugar de nuevo', width / 2, height - 50);
+  }
+
+  // Función para actualizar el puntaje
+  function updateScore() {
+    score += eggsSpeed;
+    drawScore();
+  }
+
+  // Función para actualizar las vidas
+  function updateLives() {
+    lives -= eggsSpeed;
+    drawLives();
+    if (lives <= 0) {
+      gameOver = true;
+    }
+  }
+
+  // Función para actualizar la velocidad de la canasta
+  function updateCanastra() {
+    canastraSpeed += canastraSpeed2;
+    canastraSpeed += canastraSpeed3;
+    canastraSpeed = Math.min(canastraSpeed, 1); // no exceder 1
+    drawCanastra(canastraX, canastraY, canastraSpeed, canastraSpeed2, canastraSpeed3);
+  }
+
+  // Función para actualizar la velocidad de los huevos
+  function updateEggs() {
+    eggsSpeed += eggSpeed;
+    eggSpeed += eggSpeed;
+    eggSpeed = Math.min(eggSpeed, 1); // no exceder 1
+    drawEgg(eggOffsetX + (eggOffsetX + eggOffsetY * eggSpeed), eggOffsetY + eggSpeed, eggColor, eggSize, eggOffset, eggOffsetY);
+  }
+
+  // Función para manejar la entrada del teclado
+  function handleKeyDown(e) {
+    if (e.key === 'ArrowUp') {
+      canastraX += FLECHA_UP;
+    } else if (e.key === 'ArrowDown') {
+      canastraX -= FLECHA_DOWN;
+    } else if (e.key === 'ArrowLeft') {
+      canastraX -= FLECHA_LEFT;
+    } else if (e.key === 'ArrowRight') {
+      canastraX += FLECHA_RIGHT;
+    }
+  }
+
+  // Función para manejar el arrastrar con el dedo
+  function handleMouseDown(e) {
+    const rect = canvas.getBoundingClientRect();
+    const mouseX = e.clientX - rect.left;
+    const mouseY = e.clientY - rect.top;
+    const mouseWidth = CANASTRA_WIDTH;
+    const mouseHeight = CANASTRA_HEIGHT;
+
+    const startX = mouseX - mouseWidth / 2;
+    const startY = mouseY - mouseHeight / 2;
+
+    const dragStartX = startX;
+    const dragStartY = startY;
+
+    const dragStartSize = CANASTRA_WIDTH;
+    const dragStartHeight = CANASTRA_HEIGHT;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartSize = CANASTRA_WIDTH;
+    const dragStartHeight = CANASTRA_HEIGHT;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const dragStartY = mouseY - mouseHeight / 2;
+
+    const dragStartX = mouseX - mouseWidth / 2;
+    const

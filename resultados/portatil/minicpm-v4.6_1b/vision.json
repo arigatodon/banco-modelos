@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.7142857142857143,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 23.42
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "roja y blanca.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 12.34
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": true,
+   "nota": "sí",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 9.4
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 9.33
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto mostrado en la caja es **Diazinon 60%**, que es una solución tópica. La caja indica que es un producto con un porcentaje de Diazinon de 60%.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 10.5
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": false,
+   "nota": "Según la etiqueta, los planteles sanos se usan en 100 gramos de agua por cada 100 litros de agua. Por lo tanto, los gramos por cada 100 litros de agua son de 10",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 16.94
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": false,
+   "nota": "El producto se llama **Multivitaminico para Animales** (Multivitaminico para Animales). Es un suplemento vitaminico diseñado para animales, que contiene una com",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 24.32
+  }
+ ],
+ "salida": "La imagen muestra un pequeño结构, probablemente para aves, con materials simples y un entorno natural. En la parte inferior, se observa un animal, posiblemente un pollo, en el suelo.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "minicpm-v4.6:1b",
+ "prueba": "vision",
+ "segundos": 119.7,
+ "fecha": "2026-12-12T18:14:18",
+ "carga_sistema": 8.17,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 119.6634111404419,
+  "carga_s": 3.7271164050000003,
+  "tokens_entrada": 1927,
+  "s_entrada": 105.326829,
+  "tokens_salida": 234,
+  "s_salida": 10.043753999
+ },
+ "ram_mb": 667
+}
