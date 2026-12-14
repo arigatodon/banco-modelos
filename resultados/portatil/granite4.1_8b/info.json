@@ -1,0 +1,25 @@
+{
+ "tag": "granite4.1:8b",
+ "capacidades": [
+  "completion",
+  "tools"
+ ],
+ "detalles": {
+  "parent_model": "/Users/runner/.ollama/models/blobs/sha256-ed902ac9eb6adce5a90c6a08c8ea201b50e23fdc5976d1cd0362006afac5309e",
+  "format": "gguf",
+  "family": "granite",
+  "families": [
+   "granite"
+  ],
+  "parameter_size": "8.8B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "granite4.1:8b",
+  "nombre": "Granite 4.1 8B (fuera de concurso: 8.8B)",
+  "autor": "IBM",
+  "grupo": "referencia",
+  "publicado": "2026-05-19",
+  "gb": 5.35
+ }
+}

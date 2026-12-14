@@ -1,0 +1,28 @@
+{
+ "tag": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "Qwen3_5-4B-UD-Q4_K_XL-Non_Thinking.gguf",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.2B",
+  "quantization_level": "Q4_K_M",
+  "runner": "llamacpp"
+ },
+ "catalogo": {
+  "tag": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking",
+  "nombre": "Qwen3.5 4B UD-Q4_K_XL sin pensar (unsloth, SmallLLM)",
+  "autor": "SmallLLM (sobre unsloth/Alibaba)",
+  "grupo": "referencia",
+  "publicado": "2026-12-13",
+  "gb": 3.6
+ }
+}

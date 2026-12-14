@@ -1,7 +1,7 @@
 # Banco de modelos chicos
 
 **Tablero con los resultados, las respuestas y los juegos para jugar: https://arigatodon.github.io/banco-modelos/**
-(26 modelos en un notebook i7-1165G7 de 16 GB sin tarjeta gráfica, 12-dic-2026; y los mejores en un Rock 5B+).
+(26 modelos en un notebook i7-1165G7 de 16 GB sin tarjeta gráfica, 12-dic-2026, más 3 el 14-dic; y los mejores en un Rock 5B+).
 Para verlo en local: `./servir.py` y abrir http://127.0.0.1:8775. Licencia MIT.
 
 Prueba los modelos nuevos de Ollama de **≤ 6B parámetros** (o «efectivos» e2b/e4b) con las tareas que

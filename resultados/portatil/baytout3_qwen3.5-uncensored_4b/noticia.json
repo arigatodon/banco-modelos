@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "170 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena adquiere camión aljibe con fondos regionales**\n\nEl Concejo Municipal de Cartagena aprobó el martes 9 de diciembre la adquisición de un camión aljibe por valor de 85 millones de pesos, utilizando los recursos transferidos por el Gobierno Regional. La iniciativa contó con cinco votos a favor y una abstención como resultado final de la votación en sesión plenaria.\n\nLa flota adquirida permitirá mejorar la infraestructura básica abasteciendo a 120 familias residentes en las comunas de Lo Zárate y El Turco, las cuales actualmente no disponen de acceso a agua potable segura. Según lo planeado, el nuevo camión ingresará operativamente al territorio municipal en marzo de 2027 para comenzar sus tareas de repartición diaria.\n\nDurante la sesión, la concejala Ana Pérez destacó la medida como un avance necesario hacia la saneamiento urbano, aunque advirtió que esta solución temporal no reemplaza a la grande: «Es un paso adelante, pero la verdadera solución definitiva es el Aprovechamiento de Recursos (APR)», recordando la importancia del tratamiento adecuado de las aguas para la región.",
+ "error": null,
+ "modelo": "baytout3/qwen3.5-uncensored:4b",
+ "prueba": "noticia",
+ "segundos": 32.2,
+ "fecha": "2026-12-14T11:32:39",
+ "carga_sistema": 5.18,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 32.15676689147949,
+  "carga_s": 0.003193459,
+  "tokens_entrada": 219,
+  "s_entrada": 5.222986,
+  "tokens_salida": 246,
+  "s_salida": 26.876279
+ },
+ "ram_mb": 3206
+}

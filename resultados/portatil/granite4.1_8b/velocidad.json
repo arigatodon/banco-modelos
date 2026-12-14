@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "### La Importancia del Agua en el Campo: Un Análisis Basado en la Iniciativa de Cartagena\n\nEl agua es un recurso vital, esencial para la vida y el desarrollo de cualquier comunidad, especialmente en áreas rurales donde el campo sigue siendo el pilar de la economía y la cultura. En Cartagena, una decisión reciente del Concejo Municipal ilustra el compromiso de abordar una necesidad urgente: el acce",
+ "detalle": [],
+ "error": null,
+ "modelo": "granite4.1:8b",
+ "prueba": "velocidad",
+ "segundos": 106.5,
+ "fecha": "2026-12-14T11:22:05",
+ "carga_sistema": 1.35,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 106.46249222755432,
+  "carga_s": 16.840876254,
+  "tokens_entrada": 858,
+  "s_entrada": 56.339578,
+  "tokens_salida": 128,
+  "s_salida": 33.257338
+ },
+ "ram_mb": 6141,
+ "velocidad": {
+  "carga_s": 16.84,
+  "tokens_entrada": 858,
+  "entrada_tps": 15.23,
+  "tokens_salida": 128,
+  "salida_tps": 3.85
+ }
+}

@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 19.98
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Marrón.",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 13.9
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 14.72
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 15.35
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto que ves en la imagen es **Diazinon 60% Solución Tópica**.\n\n### ¿Qué es?\nEl **Diazinon** es un **insecticida organofosforado** de amplio espectro, ut",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 31.49
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta del producto **Biovit Forte**, en la sección de \"Dosificación y uso\", se indica:\n\n> **Planteles sanos: 20 g / 100 L de agua**\n\nPor lo tanto, p",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 23.71
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **Biovit Forte**.\n\nEs un **multivitamínico para animales**, específicamente formulado para **aves y cerdos** (como indica en el texto: “esp",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 31.21
+  }
+ ],
+ "salida": "La foto muestra una pequeña estructura de madera con techo verde, probablemente un gallinero o cobertizo para animales, construido en un terreno exterior con suelo de tierra. Dentro se observan elementos como una mesa de madera, jaulas de alambre y algunos objetos que podrían ser herramientas o suministros, mientras que fuera hay un comedero y un bebedero para aves, junto con un nido de pájaros en el suelo.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking",
+ "prueba": "vision",
+ "segundos": 175.9,
+ "fecha": "2026-12-14T12:20:06",
+ "carga_sistema": 6.89,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 175.8965344429016,
+  "carga_s": 6.399832748000001,
+  "tokens_entrada": 2639,
+  "s_entrada": 108.907368,
+  "tokens_salida": 494,
+  "s_salida": 60.123886
+ },
+ "ram_mb": 3410
+}

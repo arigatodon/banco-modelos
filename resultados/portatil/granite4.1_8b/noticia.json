@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "251 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Concejo Municipal aprueba la compra de un camión aljibe para garantizar el suministro de agua potable en Lo Zárate y El Turco**\n\nEl Concejo Municipal de Cartagena dio luz verde el martes 9 de diciembre a la adquisición de un camión aljibe, que costará 85 millones de pesos financiados por el Gobierno Regional. Este vehículo tendrá la misión crucial de abastecer a 120 familias en las comunidades de Lo Zárate y El Turco, áreas que actualmente carecen de acceso a agua potable. La decisión fue tomada con una votación contundente de 5 votos a favor y una abstención.\n\nLa llegada del camión aljibe se espera para marzo de 2027, ofreciendo un alivio temporal a los habitantes afectados por la falta de agua. Durante la sesión, la concejala Ana Pérez expresó optimismo pero también realismo al respecto, comentando: «Es un paso importante, pero la solución definitiva pasa por la construcción del Agua Potable y Saneamiento Regional (APR) en la zona». Esta iniciativa refleja el compromiso del municipio de enfrentar de frente los desafíos hídricos que enfrentan estas comunidades, aunque se reconoce que la solución completa aún está en tránsito.\n\nLa aprobación del camión aljibe ha sido recibida con alivio por los residentes de Lo Zárate y El Turco, quienes esperan que este esfuerzo mitigue, al menos temporalmente, las dificultades que enfrentan diariamente sin acceso a agua potable. La comunidad ahora espera con impaciencia la llegada del vehículo y, más aún, la implementación del APR, que promete una solución sostenible a largo plazo.",
+ "error": null,
+ "modelo": "granite4.1:8b",
+ "prueba": "noticia",
+ "segundos": 96.1,
+ "fecha": "2026-12-14T11:23:41",
+ "carga_sistema": 8.4,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 96.08011507987976,
+  "carga_s": 0.013842374,
+  "tokens_entrada": 218,
+  "s_entrada": 11.681311,
+  "tokens_salida": 409,
+  "s_salida": 84.247253
+ },
+ "ram_mb": 6141
+}

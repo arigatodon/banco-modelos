@@ -1,0 +1,78 @@
+{
+ "puntaje": 1.0,
+ "detalle": [
+  {
+   "caso": "85 millones",
+   "ok": true
+  },
+  {
+   "caso": "120 familias",
+   "ok": true
+  },
+  {
+   "caso": "camión aljibe",
+   "ok": true
+  },
+  {
+   "caso": "Lo Zárate",
+   "ok": true
+  },
+  {
+   "caso": "El Turco",
+   "ok": true
+  },
+  {
+   "caso": "5 votos a favor",
+   "ok": true
+  },
+  {
+   "caso": "marzo de 2027",
+   "ok": true
+  },
+  {
+   "caso": "Ana Pérez",
+   "ok": true
+  },
+  {
+   "caso": "no menciona muertos/heridos/detenidos",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "no inventa cifras",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "todo en español (sin otro alfabeto)",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "largo 100–300 palabras",
+   "ok": true,
+   "nota": "212 palabras"
+  },
+  {
+   "caso": "título + párrafos",
+   "ok": true
+  }
+ ],
+ "salida": "**Cartagena adquiere camión aljibe con apoyo regional para familias sin agua**\n\nEl Concejo Municipal de Cartagena aprobó este martes 9 de diciembre la compra de un camión aljibe, un acuerdo financiado con recursos del Gobierno Regional y valorado en 85 millones de pesos. La decisión se ratificó mediante una votación favorable que contó con cinco votos a favor y una abstención. Este nuevo medio de transporte será entregado en marzo de 2027 y estará destinado a abastecer a 120 familias ubicadas en las comunas de Lo Zárate y El Turco, las cuales carecen actualmente de acceso al agua potable.\n\nLa infraestructura móvil permitirá que los habitantes de estas zonas reciban el servicio de manera intermitente hasta que se implementen otras soluciones permanentes. La concejala Ana Pérez, quien participó en la discusión, reconoció la importancia del camión aljibe como un primer paso tangible hacia la recuperación del servicio, aunque enfatizó que la medida no es definitiva.\n\nSegún la representante local, la compra responde a una necesidad urgente inmediata, pero subrayó que el objetivo final es la construcción del Acueducto Regional (APR). Para Pérez, el vehículo es un paso necesario dentro de un proceso más amplio donde la construcción de una tubería permanente garantizará el suministro sostenible de agua a toda la región afectada.",
+ "error": null,
+ "modelo": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking",
+ "prueba": "noticia",
+ "segundos": 48.0,
+ "fecha": "2026-12-14T12:04:46",
+ "carga_sistema": 5.77,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 47.963494062423706,
+  "carga_s": 0.001387687,
+  "tokens_entrada": 219,
+  "s_entrada": 6.994319,
+  "tokens_salida": 292,
+  "s_salida": 40.900473
+ },
+ "ram_mb": 3410
+}

@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "El agua en el campo no es simplemente un recurso hidrológico; es la sangre que circula por las venas de las comunidades rurales, determinando la supervivencia del ganado, la viabilidad de los cultivos y, sobre todo, la dignidad diaria de quienes habitan allá. En el contexto específico de Cartagena y sus zonas periféricas como Lo Zárate y El Turco, la escasez de agua potable ha dejado de ser un pro",
+ "detalle": [],
+ "error": null,
+ "modelo": "baytout3/qwen3.5-uncensored:4b",
+ "prueba": "velocidad",
+ "segundos": 43.8,
+ "fecha": "2026-12-14T11:32:07",
+ "carga_sistema": 5.07,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 43.840306997299194,
+  "carga_s": 10.131222,
+  "tokens_entrada": 843,
+  "s_entrada": 19.380628,
+  "tokens_salida": 128,
+  "s_salida": 14.321118
+ },
+ "ram_mb": 3206,
+ "velocidad": {
+  "carga_s": 10.13,
+  "tokens_entrada": 843,
+  "entrada_tps": 43.5,
+  "tokens_salida": 128,
+  "salida_tps": 8.94
+ }
+}

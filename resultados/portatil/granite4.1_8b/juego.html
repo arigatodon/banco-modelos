@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Atrapar los Huevos</title>
+<style>
+    body { background-color: #f0f8ff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: Arial, sans-serif; }
+    canvas { border: 2px solid #000; }
+    #score { margin: 10px; font-size: 20px; }
+    #lives { margin: 10px; font-size: 20px; }
+    #restart { display: none; margin: 10px; font-size: 20px; }
+</style>
+</head>
+<body>
+<canvas id="gameCanvas" width="400" height="600"></canvas>
+<div id="score">Puntos: 0</div>
+<div id="lives">Vidas: 3</div>
+<button id="restartBtn">Reiniciar</button>
+
+<script>
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+    const restartBtn = document.getElementById('restartBtn');
+
+    let score = 0;
+    let lives = 3;
+    let eggSpeed = 2;
+    let basketY = canvas.height - 50;
+    let keys = {};
+
+    const eggs = [
+        { x: 50, y: 0, speed: eggSpeed * Math.random() * 2 + eggSpeed },
+        { x: 200, y: 0, speed: eggSpeed * Math.random() * 2 + eggSpeed },
+        { x: 350, y: 0, speed: eggSpeed * Math.random() * 2 + eggSpeed }
+    ];
+    const basketWidth = 40;
+    const basketHeight = 40;
+
+    function drawEgg(egg) {
+        ctx.fillStyle = 'yellow';
+        ctx.beginPath();
+        ctx.arc(egg.x, egg.y, 15, 0, Math.PI * 2);
+        ctx.fill();
+    }
+
+    function drawBasket() {
+        ctx.fillStyle = 'brown';
+        ctx.fillRect(basketX, basketY, basketWidth, basketHeight);
+    }
+
+    let basketX = (canvas.width - basketWidth) / 2;
+
+    function moveBasket() {
+        if (keys.left && basketX > 0) {
+            basketX -= 10;
+        } else if (keys.right && basketX < canvas.width - basketWidth) {
+            basketX += 10;
+        }
+    }
+
+    function updateEggs() {
+        for (let i = 0; i < eggs.length; i++) {
+            eggs[i].y += eggs[i].speed;
+            if (eggs[i].y > canvas.height) {
+                lives--;
+                eggs.splice(i, 1);
+                i--;
+                if (lives === 0) {
+                    alert('Fin del juego');
+                    score = 0;
+                    lives = 3;
+                    restart();
+                }
+            }
+        }
+    }
+
+    function checkCollision() {
+        eggs.forEach(egg => {
+            if (egg.y + 15 > basketY && egg.x > basketX && egg.x < basketX + basketWidth) {
+                score++;
+                if (score % 10 === 0) {
+                    eggSpeed += 0.5;
+                }
+                eggs.splice(eggs.indexOf(egg), 1);
+            }
+        });
+    }
+
+    function drawScoreAndLives() {
+        ctx.fillStyle = 'black';
+        ctx.font = '20px Arial';
+        ctx.fillText(`Puntos: ${score}`, 10, 30);
+        ctx.fillText(`Vidas: ${lives}`, 10, 60);
+    }
+
+    function restart() {
+        score = 0;
+        lives = 3;
+        eggSpeed = 2;
+        basketY = canvas.height - 50;
+        basketX = (canvas.width - basketWidth) / 2;
+        eggs.forEach(egg => {
+            egg.y = 0;
+            egg.x = [50, 200, 350][Math.floor(Math.random() * 3)];
+            egg.speed = eggSpeed * Math.random() * 2 + eggSpeed;
+        });
+        restartBtn.style.display = 'none';
+    }
+
+    restartBtn.addEventListener('click', restart);
+
+    document.addEventListener('keydown', e => {
+        keys[e.key] = true;
+    });
+    document.addEventListener('keyup', e => {
+        keys[e.key] = false;
+    });
+
+    function gameLoop() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        moveBasket();
+        updateEggs();
+        checkCollision();
+        drawBasket();
+        eggs.forEach(drawEgg);
+        drawScoreAndLives();
+        requestAnimationFrame(gameLoop);
+    }
+
+    gameLoop();
+</script>
+</body>
+</html>

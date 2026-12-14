@@ -1,12 +1,19 @@
 {
   "titulo": "Qwen3.5 4B es el que mejor responde; lfm3-omni es el todo terreno rápido",
-  "bajada": "26 modelos de 6B o menos, 11 pruebas con tareas nuestras, medidos el 12-dic-2026 en el portátil (i7-1165G7, 16 GB, sin tarjeta gráfica). En el Rock 5B+ todo va más o menos a la mitad de velocidad (gemma3 4B escribe ~5 t/s allá y 10 acá).",
+  "bajada": "26 modelos de 6B o menos, 11 pruebas con tareas nuestras, medidos el 12-dic-2026 en el portátil (i7-1165G7, 16 GB, sin tarjeta gráfica); el 14-dic se sumaron granite4.1 8B y dos versiones retocadas de Qwen3.5 4B. En el Rock 5B+ todo va más o menos a la mitad de velocidad (gemma3 4B escribe ~5 t/s allá y 10 acá).",
   "usos": [
     {
       "tarea": "Para todo, si no apura",
       "usar": "Qwen3.5 4B · 3,3 GB",
       "por_que": "97 % de promedio: 100 % en noticia, cálculo, herramientas, juego y cotización; 86 % en fotos. Escribe a 10 t/s: una noticia toma ~35 s.",
       "alternativa": "Qwen3.5 2B (95 %), aunque no es más rápido: 7,6 t/s."
+    },
+    {
+      "tarea": "¿Y las versiones retocadas de Qwen3.5 4B? (agregadas el 14-dic)",
+      "usar": "El qwen3.5:4b original, sin pensar (think:false, o /set nothink en la consola)",
+      "por_que": "Probé dos versiones retocadas y granite4.1 8B con las mismas pruebas. El banco ya le pide a todos que no piensen, así que la versión «sin pensar» no gana tiempo: medidos uno tras otro, los tres Qwen 4B escriben a ~10 t/s. Las dos versiones retocadas sacan lo mismo en fotos (86 %) y cotización (100 %), pero redactan peor.",
+      "alternativa": "granite4.1 8B saca 96 % automático, pero escribe a 3,9 t/s (2,5 veces más lento) y no ve imágenes.",
+      "evitar": "Qwen3.5 4B UD-Q4_K_XL «Non_Thinking» de SmallLLM: su juego tiene un error y no parte, y en la noticia no cita a la concejala y llama «Acueducto Regional» al APR. Qwen3.5 4B «uncensored» de baytout3: cambia la cita y dice «Aprovechamiento de Recursos (APR)». granite4.1 8B: cambia la cita, lo llama «Agua Potable y Saneamiento Regional» e inventa el alivio de los vecinos."
     },
     {
       "tarea": "Para el Rock (medido allá)",

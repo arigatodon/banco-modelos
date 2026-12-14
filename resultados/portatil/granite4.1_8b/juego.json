@@ -1,0 +1,66 @@
+{
+ "puntaje": 0.9166666666666666,
+ "detalle": [
+  {
+   "caso": "tiene <canvas>",
+   "ok": true
+  },
+  {
+   "caso": "tiene <script>",
+   "ok": true
+  },
+  {
+   "caso": "escucha el teclado",
+   "ok": true
+  },
+  {
+   "caso": "escucha toque o mouse",
+   "ok": false
+  },
+  {
+   "caso": "bucle de animación",
+   "ok": true
+  },
+  {
+   "caso": "vidas y puntaje",
+   "ok": true
+  },
+  {
+   "caso": "fin del juego + reinicio",
+   "ok": true
+  },
+  {
+   "caso": "archivo completo (cierra </html>)",
+   "ok": true
+  },
+  {
+   "caso": "arranca sin errores de JavaScript",
+   "ok": true,
+   "nota": ""
+  },
+  {
+   "caso": "hay animación (la pantalla cambia)",
+   "ok": true
+  }
+ ],
+ "salida": "```html\n<!DOCTYPE html>\n<html lang=\"es\">\n<head>\n<meta charset=\"UTF-8\">\n<title>Atrapar los Huevos</title>\n<style>\n    body { background-color: #f0f8ff; display: flex; justify-content: center; align-items: center; height: 100vh; margin: 0; font-family: Arial, sans-serif; }\n    canvas { border: 2px sol",
+ "error": null,
+ "modelo": "granite4.1:8b",
+ "prueba": "juego",
+ "segundos": 233.8,
+ "fecha": "2026-12-14T11:31:23",
+ "carga_sistema": 5.48,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 233.8432161808014,
+  "carga_s": 15.483076484,
+  "tokens_entrada": 213,
+  "s_entrada": 11.169501,
+  "tokens_salida": 1028,
+  "s_salida": 207.184928
+ },
+ "ram_mb": 6945,
+ "archivo": "juego.html",
+ "captura": "juego.png",
+ "errores_js": []
+}

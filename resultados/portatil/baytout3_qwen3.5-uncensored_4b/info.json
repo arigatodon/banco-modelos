@@ -1,0 +1,27 @@
+{
+ "tag": "baytout3/qwen3.5-uncensored:4b",
+ "capacidades": [
+  "completion",
+  "thinking",
+  "tools",
+  "vision"
+ ],
+ "detalles": {
+  "parent_model": "/models/ollama/blobs/sha256-277de74612390580bd2045ecee4b189dc060763bf9640a04c847967b15b3262d",
+  "format": "gguf",
+  "family": "qwen35",
+  "families": [
+   "qwen35"
+  ],
+  "parameter_size": "4.7B",
+  "quantization_level": "Q4_K_M"
+ },
+ "catalogo": {
+  "tag": "baytout3/qwen3.5-uncensored:4b",
+  "nombre": "Qwen3.5 4B sin censura (baytout3)",
+  "autor": "baytout3 (sobre Alibaba)",
+  "grupo": "referencia",
+  "publicado": "2026-10",
+  "gb": 3.45
+ }
+}

@@ -30,6 +30,9 @@
   {"tag": "gemma4:e4b", "nombre": "Gemma 4 E4B", "autor": "Google", "grupo": "audio", "publicado": "2026-10-12", "gb": 6.58},
   {"tag": "gemma3:4b", "nombre": "Gemma 3 4B (referencia)", "autor": "Google", "grupo": "referencia", "publicado": "2025-03-12", "gb": 3.34},
   {"tag": "granite4.1:3b", "nombre": "Granite 4.1 3B (el de agent-btc)", "autor": "IBM", "grupo": "referencia", "publicado": "2026-05-19", "gb": 2.1},
-  {"tag": "gemma3:1b", "nombre": "Gemma 3 1B (el de gemma-json)", "autor": "Google", "grupo": "referencia", "publicado": "2025-03-12", "gb": 0.82}
+  {"tag": "gemma3:1b", "nombre": "Gemma 3 1B (el de gemma-json)", "autor": "Google", "grupo": "referencia", "publicado": "2025-03-12", "gb": 0.82},
+  {"tag": "granite4.1:8b", "nombre": "Granite 4.1 8B (fuera de concurso: 8.8B)", "autor": "IBM", "grupo": "referencia", "publicado": "2026-05-19", "gb": 5.35},
+  {"tag": "baytout3/qwen3.5-uncensored:4b", "nombre": "Qwen3.5 4B sin censura (baytout3)", "autor": "baytout3 (sobre Alibaba)", "grupo": "referencia", "publicado": "2026-10", "gb": 3.45},
+  {"tag": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking", "nombre": "Qwen3.5 4B UD-Q4_K_XL sin pensar (unsloth, SmallLLM)", "autor": "SmallLLM (sobre unsloth/Alibaba)", "grupo": "referencia", "publicado": "2026-12-13", "gb": 3.6}
  ]
 }

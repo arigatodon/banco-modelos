@@ -1,0 +1,28 @@
+{
+ "puntaje": null,
+ "salida": "# La Lucha Silenciosa por el Agua: Entre la Esperanza del Aljibe y la Urgencia del Campo\n\nEl campo, a menudo descrito como el corazón de la tierra, es en realidad uno de los ecosistemas más vulnerables a las crisis hídricas. En las zonas rurales de Cartagena, donde la geografía se encuentra a menudo desafiada por la sequía y la lejanía de las redes de distribución, el agua potable deja de ser un d",
+ "detalle": [],
+ "error": null,
+ "modelo": "SmallLLM/Qwen3.5-4B-UD-Q4_K_XL-Non_Thinking",
+ "prueba": "velocidad",
+ "segundos": 52.3,
+ "fecha": "2026-12-14T12:03:58",
+ "carga_sistema": 1.12,
+ "metricas": {
+  "llamadas": 1,
+  "segundos": 52.32011365890503,
+  "carga_s": 6.34845576,
+  "tokens_entrada": 843,
+  "s_entrada": 26.15234,
+  "tokens_salida": 128,
+  "s_salida": 19.812218
+ },
+ "ram_mb": 3410,
+ "velocidad": {
+  "carga_s": 6.35,
+  "tokens_entrada": 843,
+  "entrada_tps": 32.23,
+  "tokens_salida": 128,
+  "salida_tps": 6.46
+ }
+}

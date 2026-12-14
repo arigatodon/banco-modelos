@@ -1,0 +1,72 @@
+{
+ "puntaje": 0.8571428571428571,
+ "detalle": [
+  {
+   "caso": "contar: 1 gallina",
+   "ok": true,
+   "nota": "1",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 22.82
+  },
+  {
+   "caso": "color: café/rojiza",
+   "ok": true,
+   "nota": "Marrón",
+   "imagen": "gallina-nidal.jpg",
+   "segundos": 13.84
+  },
+  {
+   "caso": "sí hay gallina",
+   "ok": false,
+   "nota": "no",
+   "imagen": "patio-gallinero.jpg",
+   "segundos": 13.16
+  },
+  {
+   "caso": "no hay gallina",
+   "ok": true,
+   "nota": "no",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 13.22
+  },
+  {
+   "caso": "lee «Diazinon 60 %»",
+   "ok": true,
+   "nota": "El producto es **Diazinon**, y la caja indica un **60%** de concentración. Es una solución tópica, según lo que dice en el envase.",
+   "imagen": "caja-diazinon.jpg",
+   "segundos": 17.42
+  },
+  {
+   "caso": "lee «20 g / 100 L»",
+   "ok": true,
+   "nota": "Según la etiqueta: **20 g / 100 L de agua** para planteles sanos.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 17.71
+  },
+  {
+   "caso": "Biovit, aves y cerdos",
+   "ok": true,
+   "nota": "El producto se llama **Biovit Forte**, y está formulado para **aves y cerdos**. Es un multivitamínico dispersible en agua, indicado para su uso veterinario.",
+   "imagen": "etiqueta-biovit.jpg",
+   "segundos": 20.16
+  }
+ ],
+ "salida": "La imagen muestra un pequeño cobertizo de madera con techo verde, ubicado en un terreno exterior con suelo de tierra y vegetación seca. Dentro se observan elementos como una jaula metálica, un recipiente blanco y un plato de comida, sugiriendo que es un espacio para animales domésticos o aves.",
+ "imagen": "patio-gallinero.jpg",
+ "error": null,
+ "modelo": "baytout3/qwen3.5-uncensored:4b",
+ "prueba": "vision",
+ "segundos": 140.5,
+ "fecha": "2026-12-14T11:44:55",
+ "carga_sistema": 5.14,
+ "metricas": {
+  "llamadas": 8,
+  "segundos": 140.53854274749756,
+  "carga_s": 9.664291996,
+  "tokens_entrada": 2638,
+  "s_entrada": 109.889623,
+  "tokens_salida": 178,
+  "s_salida": 20.649577
+ },
+ "ram_mb": 3206
+}
